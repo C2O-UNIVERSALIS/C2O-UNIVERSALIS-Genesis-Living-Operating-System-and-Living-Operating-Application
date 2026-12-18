@@ -9,3 +9,6 @@ This is a proposed design direction, not a new implemented capability or legal g
 
 ## Complementary perspectives
 Two people may reach the same conclusion using the same original survey. Agreement can be useful, but it does not establish independently collected evidence. In the fictional shade project, ask whether reports reflect different observations or repeat one source, and preserve differing views rather than hide them in an average. The philosophical inspiration of Yin-Yang concerns relationships and complementarity; it is not itself a scientific or software validation claim. Public background: [Internet Encyclopedia of Philosophy, Yinyang](https://iep.utm.edu/yinyang/). This is an educational reflection, not a new software capability.
+
+## Unity without losing individuality
+A shared digital workspace should let people coordinate while remaining distinguishable and able to understand which contributions originate from whom. For example, combining two fictional community reports should not remove the original questions, differing observations or the context in which each report was prepared. Integration should preserve meaningful distinctions, choice and privacy. This describes a proposed design goal, not a new implemented feature, verified identity system, or permission to disclose anyone's information.
