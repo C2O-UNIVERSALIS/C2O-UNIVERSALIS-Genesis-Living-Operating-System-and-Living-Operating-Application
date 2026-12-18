@@ -38,3 +38,6 @@ A useful digital assistant should distinguish proposed benefits, potential harms
 
 ## Bounded repeatable work
 A digital assistant should make a proposed task's dependencies, review points, effort limits and stopping conditions understandable. Repetitions should be explicitly governed, with no indefinite retries or hidden expansion of permissions. A person should be able to stop future work and inspect prior results. Adapting a work plan should preserve required safeguards and evidence, not silently sacrifice quality. These are proposed design principles, not an implemented autonomous workflow or measured energy/cost reduction.
+
+## Resource-conscious assistance
+Digital assistance should avoid unnecessary repeated preparation when consent, scope and equivalent results are preserved. Separate safety, privacy and human oversight reviews must not be removed merely to save time. Resource comparisons should count both coordination overhead and quality; unknown energy, cost or material impacts should be described as unknown, not zero. Optimization should support human work, choice, accessibility and recovery rather than assume worker displacement or maximum utilization. These are proposed principles, not a promise of operational savings or workforce outcomes.
