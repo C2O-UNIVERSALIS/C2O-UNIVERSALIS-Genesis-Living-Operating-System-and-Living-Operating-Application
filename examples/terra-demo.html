@@ -7,7 +7,7 @@ body{background:#f6f5ec;color:#103933;max-width:820px;margin:auto;padding:5vw;fo
 <p>Explore one question from each subject. Then try a fictional example about the difference between a prediction and an observation.</p>
 <article><label for="subject">Subject</label><select id="subject"></select><p aria-live="polite" id="question"></p></article>
 <label for="record">What had we learned?</label>
-<select id="record"><option>First visit</option><option>Follow-up forecast</option><option>Corrected count</option><option>Count withdrawn</option></select>
+<select id="record"><option>First visit</option><option>Follow-up forecast</option><option>Corrected count</option><option>Count withdrawn</option><option>Earlier count arrives late</option><option>Combined claim lacks evidence</option></select>
 <div aria-live="polite"><div id="answer"></div><p id="why"></p></div>
 <footer>Kyle Alexander Steen · Original project author · AI-assisted draft. Fictional example. No field results, personal data or saved history.</footer>
 <script>
@@ -16,7 +16,9 @@ const visits=[
 ['4 shaded seats','The first visitor counted four seats in the shade.'],
 ['4 shaded seats','A design predicts eight seats after construction. The prediction leaves the observed count unchanged.'],
 ['2 shaded seats','A second check found that two of the four seats were outside the marked waiting area.'],
-['Count unknown','The location of the observation could not be verified. Withdrawing the count does not restore the original four.']]
+['Count unknown','The location of the observation could not be verified. Withdrawing the count does not restore the original four.'],
+['Count unknown','An earlier count arrives after a later-effective withdrawal. The earlier count cannot remove that withdrawal.'],
+['Review required','A combined claim about seats and shade needs current evidence for both. One missing observation prevents acceptance.']]
 const subject=document.getElementById('subject'),record=document.getElementById('record')
 for(const [name] of topics)subject.add(new Option(name))
 subject.onchange=()=>document.getElementById('question').textContent=topics[subject.selectedIndex][1]
