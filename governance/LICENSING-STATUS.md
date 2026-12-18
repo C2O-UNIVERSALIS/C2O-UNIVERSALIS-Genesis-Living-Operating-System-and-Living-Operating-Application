@@ -17,3 +17,7 @@ This repository is the public C2O-UNIVERSALIS Yin-Yang Living Operating System a
 Reference: https://opensource.org/definition-annotated ; https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository ; https://www.licenses.ai/faq-2 .
 
 See [Responsible-Use Proposal](RESPONSIBLE-USE-PROPOSAL.md) and [Contribution and Attribution](CONTRIBUTION-AND-ATTRIBUTION.md). No other project material is licensed by this proposal.
+
+## Drafting checkpoint — 18 December 2026
+
+Candidate community and commercial instruments have been prepared for qualified legal review. Terms and schedules are still proposed, unsigned and not published as effective licenses; no fees, permissions, medical authorization, or repository merge are approved. The review will address attribution, eligibility, commercial terms, responsible use, contributor rights and assent. This notice makes no change to existing permissions or third-party rights. The educational example remains a research prototype.
