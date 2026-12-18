@@ -12,3 +12,6 @@ Two people may reach the same conclusion using the same original survey. Agreeme
 
 ## Unity without losing individuality
 A shared digital workspace should let people coordinate while remaining distinguishable and able to understand which contributions originate from whom. For example, combining two fictional community reports should not remove the original questions, differing observations or the context in which each report was prepared. Integration should preserve meaningful distinctions, choice and privacy. This describes a proposed design goal, not a new implemented feature, verified identity system, or permission to disclose anyone's information.
+
+## Names, roles and human choice
+A customizable digital assistant name should be distinguishable from its underlying system role, so people can understand what capability they are interacting with. Our proposed design respects human review of suggested name changes, stable account relationships, accessibility, privacy, and the owner's ability to recover or remove their data. Personalization must never expand access to other people's information or disable protection. This describes goals, not an adopted naming policy, functional identity system, or operational permission.
