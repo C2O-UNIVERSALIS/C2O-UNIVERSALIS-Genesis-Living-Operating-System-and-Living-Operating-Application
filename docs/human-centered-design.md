@@ -15,3 +15,5 @@ A shared digital workspace should let people coordinate while remaining distingu
 
 ## Names, roles and human choice
 A customizable digital assistant name should be distinguishable from its underlying system role, so people can understand what capability they are interacting with. Our proposed design respects human review of suggested name changes, stable account relationships, accessibility, privacy, and the owner's ability to recover or remove their data. Personalization must never expand access to other people's information or disable protection. This describes goals, not an adopted naming policy, functional identity system, or operational permission.
+
+[Proposed avatar registration and name catalogue](avatar-registration.md)
