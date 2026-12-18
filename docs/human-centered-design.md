@@ -23,3 +23,6 @@ A user's digital world should remain private by default. Voluntary collaboration
 
 ## Review before, during and after a change
 A collaborative digital workspace should make its intended changes understandable before they occur, check that the relevant permissions and starting conditions still apply during the activity, and let people examine what actually resulted. An expired or withdrawn permission, unexpected change, or uncertain evidence should not be quietly ignored. Previewing a result is not the same as committing it. This is a proposed educational principle, not an implemented workflow, security guarantee or transfer permission.
+
+## Deliberate and background assistance
+A digital assistant should keep a person's active request distinct from any explicitly chosen background preparation. Background work should have visible progress, clear limits, meaningful cancellation, privacy protection and no hidden authority to act. Suggestions should remain distinguishable from accepted decisions; users should be able to review changes without surrendering control. These are proposed functional design principles for all assistant roles, not claims of awareness, machine emotion, autonomous activity or an implemented background-work feature.
