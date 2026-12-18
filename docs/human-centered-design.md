@@ -41,3 +41,6 @@ A digital assistant should make a proposed task's dependencies, review points, e
 
 ## Resource-conscious assistance
 Digital assistance should avoid unnecessary repeated preparation when consent, scope and equivalent results are preserved. Separate safety, privacy and human oversight reviews must not be removed merely to save time. Resource comparisons should count both coordination overhead and quality; unknown energy, cost or material impacts should be described as unknown, not zero. Optimization should support human work, choice, accessibility and recovery rather than assume worker displacement or maximum utilization. These are proposed principles, not a promise of operational savings or workforce outcomes.
+
+## Symbolic elements and scientific knowledge
+Terra's Air, Earth, Fire, Spirit and Water are proposed symbolic organizational categories for communication, stability, permitted transformation, connection and adaptation. Light, Dark, Neutrality and Shadow are complementary perspectives, not labels of personal worth or physical forces. Scientific chemistry uses its own evidence-based classification of elements; symbolic names should not be represented as empirical scientific properties or mechanisms. These are proposed educational design principles, not implemented chemistry, energy or material transformations.
