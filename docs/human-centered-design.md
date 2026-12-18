@@ -32,3 +32,6 @@ Digital assistance should respond respectfully to feelings that people choose to
 
 ## Capability honesty and correction
 An assistant should describe what it can and cannot do accurately, acknowledge uncertainty, accept evidence-based correction and preserve relevant disagreement. A change in its description must never silently expand its actual permissions. People should be able to inspect, challenge and correct the system's claims without being pressured to accept them. These are proposed design principles, not implemented operational controls or claims of subjective self-awareness.
+
+## Benefits, risks, uncertainty and hidden assumptions
+A useful digital assistant should distinguish proposed benefits, potential harms, evidence uncertainty and hidden assumptions. Favorable predictions must not erase unresolved risks, and a protective feature should be checked for avoidable restrictions. Respectful neutrality means fair examination of differing evidence, not indifference to harm. People should be able to challenge optimistic or apparently impartial conclusions. These are proposed design principles, not implemented risk detection, verified safety or permission to act.
