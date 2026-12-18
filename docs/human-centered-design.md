@@ -20,3 +20,6 @@ A customizable digital assistant name should be distinguishable from its underly
 
 ## Connections between Terra worlds
 A user's digital world should remain private by default. Voluntary collaboration should have clear purpose, direction, scope and duration, with understandable controls for both participants to stop future sharing. Existing access to one world should not imply access to another. Revocation must not be advertised as a way to recall copies already disclosed. No global directory or cross-world connection feature is presently implemented in the public example. These are proposed design principles for review, not permission, privacy or security certification.
+
+## Review before, during and after a change
+A collaborative digital workspace should make its intended changes understandable before they occur, check that the relevant permissions and starting conditions still apply during the activity, and let people examine what actually resulted. An expired or withdrawn permission, unexpected change, or uncertain evidence should not be quietly ignored. Previewing a result is not the same as committing it. This is a proposed educational principle, not an implemented workflow, security guarantee or transfer permission.
