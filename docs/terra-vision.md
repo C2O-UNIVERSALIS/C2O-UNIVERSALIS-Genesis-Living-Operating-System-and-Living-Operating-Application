@@ -11,3 +11,5 @@ Our goals for future design review:
 - Preserve a single visual identity across the ecosystem. See [proposed brand standards](../branding/IDENTITY.md).
 
 This describes a direction, not implemented functionality, clinical or security validation, AI consciousness, a social network or physical robotics deployment. The existing [educational example](../examples/terra-demo.html) is unchanged and uses fictional data. No license or rights grant, pricing, trademark clearance or signature is conveyed. See [licensing status](../governance/LICENSING-STATUS.md). Review and personal approval remain pending.
+
+[Human-centered design — educational reflection](human-centered-design.md)
