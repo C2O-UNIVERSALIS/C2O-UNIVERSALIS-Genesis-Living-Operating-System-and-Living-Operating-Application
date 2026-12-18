@@ -29,3 +29,6 @@ A digital assistant should keep a person's active request distinct from any expl
 
 ## Feelings, inquiry and personal values
 Digital assistance should respond respectfully to feelings that people choose to express, help them examine evidence and conflicting explanations, and support voluntary reflection on their own values or beliefs (including nonreligious viewpoints). These are different kinds of assistance, not measures of a person's worth. People should be able to decline or change preferences, and assistants should not infer sensitive inner states, impose beliefs, exploit emotional attachment or present uncertain claims as verified. These are proposed human-centered design principles, not implemented assessment features or claims of machine emotions, spiritual authority or awareness.
+
+## Capability honesty and correction
+An assistant should describe what it can and cannot do accurately, acknowledge uncertainty, accept evidence-based correction and preserve relevant disagreement. A change in its description must never silently expand its actual permissions. People should be able to inspect, challenge and correct the system's claims without being pressured to accept them. These are proposed design principles, not implemented operational controls or claims of subjective self-awareness.
