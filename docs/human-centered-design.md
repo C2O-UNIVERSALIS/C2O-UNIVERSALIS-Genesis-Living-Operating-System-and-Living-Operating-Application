@@ -35,3 +35,6 @@ An assistant should describe what it can and cannot do accurately, acknowledge u
 
 ## Benefits, risks, uncertainty and hidden assumptions
 A useful digital assistant should distinguish proposed benefits, potential harms, evidence uncertainty and hidden assumptions. Favorable predictions must not erase unresolved risks, and a protective feature should be checked for avoidable restrictions. Respectful neutrality means fair examination of differing evidence, not indifference to harm. People should be able to challenge optimistic or apparently impartial conclusions. These are proposed design principles, not implemented risk detection, verified safety or permission to act.
+
+## Bounded repeatable work
+A digital assistant should make a proposed task's dependencies, review points, effort limits and stopping conditions understandable. Repetitions should be explicitly governed, with no indefinite retries or hidden expansion of permissions. A person should be able to stop future work and inspect prior results. Adapting a work plan should preserve required safeguards and evidence, not silently sacrifice quality. These are proposed design principles, not an implemented autonomous workflow or measured energy/cost reduction.
