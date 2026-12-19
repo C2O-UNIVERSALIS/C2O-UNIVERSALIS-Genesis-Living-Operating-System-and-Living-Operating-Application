@@ -100,3 +100,7 @@ After reviewing a proposed change, decide whether further work has sufficient be
 
 ## Responsible repetition and human protection
 Review applicable human-centered safeguards throughout each relevant task and its dependencies, including when work is revisited. Reuse verified pure work only when its underlying conditions remain valid; permissions and human oversight must never be assumed from historical results. More review is not automatically more protection, and unknown required relationships should be resolved before proceeding. Wider benefit cannot justify overriding individual rights or consent. These are educational design principles, not implemented collective controls or measured operational savings.
+
+
+## Human correction, interruption and recovery
+A proposed cooperative digital environment should preserve meaningful human authority to correct, interrupt and withdraw consent. Each participant needs its own appropriate authorization; a previous permission or restored record must not automatically confer new authority. Resume requires deliberate review, and interruption cannot be assumed to undo already completed actions. A design should identify independent oversight and safe recovery procedures rather than depend on voluntary agent obedience. These are educational design principles, not implemented safeguards, proof of corrigibility or a release statement.
