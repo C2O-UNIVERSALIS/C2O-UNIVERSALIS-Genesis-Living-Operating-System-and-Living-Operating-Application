@@ -108,3 +108,7 @@ A proposed cooperative digital environment should preserve meaningful human auth
 
 ## Preventing cascading failures
 Cooperating digital environments should not automatically trust another component's information or permissions. Verify applicable boundaries and preserve unaffected legitimate activity where safe. When a fault is detected, use proportionate, reviewable containment rather than blanket exclusion; recover only after fresh, appropriate authorization and verification. Shared authorities can also fail, and an interruption may not undo earlier effects. These are educational design principles, not implemented emergency controls, verified resilience or an operational release.
+
+
+## Voluntary assistance and meaningful human work
+A digital knowledge environment should support people in organizing evidence, learning and creating, without treating their dignity, employment or freedom as expendable. Assistive technology should be optional, appropriately scoped, transparent and accessible, with meaningful human correction, consent, attribution and a viable manual alternative. People should retain authority over consequential decisions; evaluate actual benefit and possible effects on workers before workplace deployment. These are proposed educational design principles, not proven labor outcomes, implemented decision controls or an operational release.
