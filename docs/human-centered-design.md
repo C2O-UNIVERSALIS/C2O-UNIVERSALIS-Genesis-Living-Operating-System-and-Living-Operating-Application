@@ -56,3 +56,6 @@ Distinguish the date to which a claim applies from the date or revision at which
 
 ## Responsible creation, construction and integration
 Convert a design into small testable components, reuse established functionality without removing safety checks, and preserve earlier valid records during changes. Local data storage should make failure and recovery understandable; avoid silent resets, unauthorized sharing or loss of user control. Test failed writes, outdated state, privacy boundaries and accessibility before connecting components. These are proposed user-facing principles; they do not claim an implemented public journal, verified identity, secure storage, or operational readiness.
+
+## Representation, protection and trustworthy knowledge
+Letters, symbols and numbers should have understandable, context-appropriate representations; distinguish written notation from meaning or measured quantity. Design should distinguish protecting users from securing access, recording evidence from preserving its source, verifying requirements from validating intended use, independent assurance from self-assessment, and safe recovery from restoration of a reviewed prior state. Do not restore withdrawn information or consent automatically. These are proposed educational principles, not claims of implemented functionality or proof of reliability.
