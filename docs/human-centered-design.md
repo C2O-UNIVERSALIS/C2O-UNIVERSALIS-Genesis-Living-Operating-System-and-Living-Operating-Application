@@ -112,3 +112,7 @@ Cooperating digital environments should not automatically trust another componen
 
 ## Voluntary assistance and meaningful human work
 A digital knowledge environment should support people in organizing evidence, learning and creating, without treating their dignity, employment or freedom as expendable. Assistive technology should be optional, appropriately scoped, transparent and accessible, with meaningful human correction, consent, attribution and a viable manual alternative. People should retain authority over consequential decisions; evaluate actual benefit and possible effects on workers before workplace deployment. These are proposed educational design principles, not proven labor outcomes, implemented decision controls or an operational release.
+
+
+## Degrees of evidence and responsible energy use
+A knowledge environment can communicate uncertainty, evidence quality, possible benefit and risk separately without allowing one favorable score to override human consent, rights or safeguards. Research can explore both structured software and physical material properties while distinguishing metaphor from established science. Faster computation is not necessarily lower energy use; evaluate actual resource requirements alongside verified benefit and human protection. These are educational design principles, not validated risk scores, material capabilities, implemented controls or an operational release.
