@@ -96,3 +96,7 @@ The Heart of Terra can symbolize the shared ethical purpose connecting distinct 
 
 ## Balance and responsible continuation
 After reviewing a proposed change, decide whether further work has sufficient benefit to justify its total resource cost. Set boundaries before work, respect them during work, and retain mandatory verification, consent, dignity and peaceful civilian safeguards throughout. Avoid redundant work where verified and appropriately scoped information can be reused; stop or seek review when uncertainty, revoked permission or a resource boundary requires it. These are proposed educational principles, not implemented controls or measured usage savings.
+
+
+## Responsible repetition and human protection
+Review applicable human-centered safeguards throughout each relevant task and its dependencies, including when work is revisited. Reuse verified pure work only when its underlying conditions remain valid; permissions and human oversight must never be assumed from historical results. More review is not automatically more protection, and unknown required relationships should be resolved before proceeding. Wider benefit cannot justify overriding individual rights or consent. These are educational design principles, not implemented collective controls or measured operational savings.
