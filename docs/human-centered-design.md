@@ -92,3 +92,7 @@ A human-centered digital knowledge environment should connect only the responsib
 
 ## Ethical purpose throughout a digital world's lifecycle
 The Heart of Terra can symbolize the shared ethical purpose connecting distinct informational responsibilities, without treating a visual symbol as a physical structure, a source of truth or an authorization mechanism. Human dignity, consent, peaceful civilian use, evidence, privacy and accountability should guide decisions from the beginning through review and correction, not merely at the end. Review summaries should preserve access to their underlying evidence; a restored record must not automatically restore withdrawn permission. People retain meaningful correction and stopping authority. These are educational design principles, not implemented controls, scientific findings, license terms or operational readiness.
+
+
+## Balance and responsible continuation
+After reviewing a proposed change, decide whether further work has sufficient benefit to justify its total resource cost. Set boundaries before work, respect them during work, and retain mandatory verification, consent, dignity and peaceful civilian safeguards throughout. Avoid redundant work where verified and appropriately scoped information can be reused; stop or seek review when uncertainty, revoked permission or a resource boundary requires it. These are proposed educational principles, not implemented controls or measured usage savings.
