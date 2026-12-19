@@ -88,3 +88,7 @@ An educational knowledge workspace can connect complementary perspectives throug
 
 ## Connecting complementary responsibilities
 A human-centered digital knowledge environment should connect only the responsibilities needed for a task, preserve their distinct purposes, and recheck relevant evidence and consent before, during and after a proposed change. A relationship is not permission; missing or withdrawn authorization should prevent automatic continuation. Shared organizational structures can help avoid redundant work, but reducing effort must not weaken safeguards. People must remain able to review, correct and stop activity. These are proposed educational design principles, not a claim of implemented controls, proven efficiency, scientific novelty or operational readiness.
+
+
+## Ethical purpose throughout a digital world's lifecycle
+The Heart of Terra can symbolize the shared ethical purpose connecting distinct informational responsibilities, without treating a visual symbol as a physical structure, a source of truth or an authorization mechanism. Human dignity, consent, peaceful civilian use, evidence, privacy and accountability should guide decisions from the beginning through review and correction, not merely at the end. Review summaries should preserve access to their underlying evidence; a restored record must not automatically restore withdrawn permission. People retain meaningful correction and stopping authority. These are educational design principles, not implemented controls, scientific findings, license terms or operational readiness.
