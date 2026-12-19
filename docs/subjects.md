@@ -26,3 +26,8 @@ This working index organizes a community shade project. Each discipline supplies
 | Transportation and Infrastructure | Which stops have the most unshaded waiting time? |
 | Agriculture, Food, and Resource Sciences | How much irrigation supports usable shade over time? |
 | Meta-Knowledge Sciences | Do apparently independent maps share a source? |
+
+## Learning example: choices and changing evidence
+**Formal Sciences:** Two imaginary sites A and B have scores of 4 and 4. Maximizing score alone does not distinguish them. A declared tie rule can select either one, but does not prove its score is better. If the scores change to 5 and 2, the maximum-score choice becomes A regardless of the tie rule.
+
+**Computer and Information Sciences:** Distinguish when a map observation applies from when its correction is recorded. [Bitemporal data](https://www.ibm.com/docs/en/ias?topic=tables-bitemporal) provides a way of representing both application and recording history. For example, a correction learned later may change a retrospective view without changing what was known earlier. [Provenance](https://www.w3.org/TR/prov-overview/) helps describe where information comes from. A changed source should prompt review of dependent conclusions. This example is entirely hypothetical, not field research or a claim of operational software.

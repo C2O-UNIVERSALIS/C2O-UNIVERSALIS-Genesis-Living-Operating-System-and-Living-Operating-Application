@@ -50,3 +50,6 @@ The proposed Essential relationship considers constructive purpose alongside pro
 
 ## Clarity, color and transparency
 Present information in plain language, with explicit evidence status and visible uncertainty. Color should complement readable labels, not be the only way of communicating meaning. Evaluate text contrast against [WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) and review real interfaces for accessibility. Informational transparency means explaining relevant decisions and limits without unnecessarily disclosing personal or confidential records. Separate scientific color and optical phenomena from symbolic interpretations. These are proposed design principles, not a guarantee of accessibility, evidence verification, privacy, or operational functionality.
+
+## Knowledge, memory and time
+Distinguish the date to which a claim applies from the date or revision at which it became known. Preserve the correction history when appropriate and lawful, distinguish proposals and disputes from observations, and explain when a conclusion depends on outdated or withdrawn information. Provide understandable uncertainty and privacy-respecting source references. These are proposed design principles, not implemented storage, authentication or independent verification.
