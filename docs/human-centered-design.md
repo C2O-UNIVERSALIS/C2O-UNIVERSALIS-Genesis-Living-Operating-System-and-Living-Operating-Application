@@ -104,3 +104,7 @@ Review applicable human-centered safeguards throughout each relevant task and it
 
 ## Human correction, interruption and recovery
 A proposed cooperative digital environment should preserve meaningful human authority to correct, interrupt and withdraw consent. Each participant needs its own appropriate authorization; a previous permission or restored record must not automatically confer new authority. Resume requires deliberate review, and interruption cannot be assumed to undo already completed actions. A design should identify independent oversight and safe recovery procedures rather than depend on voluntary agent obedience. These are educational design principles, not implemented safeguards, proof of corrigibility or a release statement.
+
+
+## Preventing cascading failures
+Cooperating digital environments should not automatically trust another component's information or permissions. Verify applicable boundaries and preserve unaffected legitimate activity where safe. When a fault is detected, use proportionate, reviewable containment rather than blanket exclusion; recover only after fresh, appropriate authorization and verification. Shared authorities can also fail, and an interruption may not undo earlier effects. These are educational design principles, not implemented emergency controls, verified resilience or an operational release.
