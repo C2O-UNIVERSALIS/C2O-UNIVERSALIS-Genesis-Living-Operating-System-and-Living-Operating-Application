@@ -1,0 +1,55 @@
+{
+  "edition": "public",
+  "groups": 12,
+  "passed": 12,
+  "outcomes": [
+    {
+      "name": "two-dimensional movement and boundaries",
+      "pass": true
+    },
+    {
+      "name": "fixture denial and edition isolation",
+      "pass": true
+    },
+    {
+      "name": "authorized transfer retains identity and independent surface pose",
+      "pass": true
+    },
+    {
+      "name": "unknown surface refused without changing state",
+      "pass": true
+    },
+    {
+      "name": "visibility is local to current surface",
+      "pass": true
+    },
+    {
+      "name": "reversible planar reflection",
+      "pass": true
+    },
+    {
+      "name": "representation identity and scoped reference",
+      "pass": true
+    },
+    {
+      "name": "bounded 3D navigation and wrong-mode rejection",
+      "pass": true
+    },
+    {
+      "name": "return restores planar pose and active checkpoint resumes",
+      "pass": true
+    },
+    {
+      "name": "expiry returns and recreation starts fresh",
+      "pass": true
+    },
+    {
+      "name": "snapshots cannot mutate avatar, checkpoint or origin",
+      "pass": true
+    },
+    {
+      "name": "new session resets state; no durable storage claimed",
+      "pass": true
+    }
+  ]
+}
