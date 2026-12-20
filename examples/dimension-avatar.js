@@ -3,7 +3,7 @@
 'use strict';
 const copy=x=>JSON.parse(JSON.stringify(x));
 function createAvatar(model,interaction){
- const worlds=new Map(['garden','studio'].map(id=>{const m=model.createDemo(),s=m.source();return [id,{m,s,nav:interaction.interaction(m,{edition:s.edition,page:'surface',selection:s.id,cursor:[0,0]})}]}));
+ const worlds=new Map(['garden','studio'].map(id=>{const m=model.createDemo(),s=m.source(),raw=interaction.interaction(m,{edition:s.edition,page:'surface',selection:s.id,cursor:[0,0]});let generation=0;const nav={...raw,enter:(...args)=>{const ok=raw.enter(...args);if(ok)generation++;return ok;}};return [id,{m,s,nav,generation:()=>generation}]}));
  const edition=worlds.get('garden').s.edition,identity=Object.freeze({id:'avatar-001',edition});
  let surface='garden',positions={garden:[0,0],studio:[0,0]};
  const current=()=>worlds.get(surface),inside=()=>current().nav.state().context.page==='virtual-representation';
@@ -37,7 +37,7 @@ function createAvatar(model,interaction){
   const id=current().m.recreate(ref.id);return id?{surface,id}:null;
  }
  return {edition,state,move,transfer,reflect,create,enter,recreate,
-  panel:()=>({model:current().m,nav:current().nav}),
+  panel:()=>({model:current().m,nav:current().nav}), lifecycle:()=>current().generation(),
   step:(dx,dy,dz,e,a)=>permit(e,a)&&current().nav.step(dx,dy,dz,e,a),
   exit:(e,a)=>permit(e,a)&&current().nav.exit(),
   tick:(e,a)=>permit(e,a)&&current().nav.advance(),

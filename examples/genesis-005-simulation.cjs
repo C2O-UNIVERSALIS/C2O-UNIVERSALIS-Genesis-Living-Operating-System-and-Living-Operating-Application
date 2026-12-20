@@ -10,29 +10,7 @@ const add=(a,b)=>a.map((x,i)=>x+b[i]);
 const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
 // Abstract geometric components, not a human or mechanical joint model.
 const geometry=Object.freeze({head:Object.freeze([0,0,0.9]),chest:Object.freeze([0,0,0.45]),panel:Object.freeze([0.25,0,0]),vertices:Object.freeze([[-0.25,-0.15,0],[0.25,-0.15,0],[0.25,0.15,0],[-0.25,0.15,0]].map(Object.freeze))});
-function rig(avatar){
- const edition=avatar.edition;let attached=null,committed=0,preview=null;
- const allowed=(e,a)=>e===edition&&a===true;
- const key=s=>JSON.stringify([s.identity.id,s.identity.edition,s.view.surface,s.view.id]);
- function sync(){
-  const s=avatar.state(edition,true);
-  if(s.dimension!==3){attached=null;committed=0;preview=null;return null;}
-  const k=key(s);if(attached!==k){attached=k;committed=0;preview=null;}return s;
- }
- function snapshot(e,a){
-  const s=sync();if(!s||!allowed(e,a))return null;
-  const yaw=preview===null?committed:preview,chest=add(s.position,geometry.chest),head=add(s.position,geometry.head);
-  return copy({identity:s.identity,view:s.view,root:s.position,angleTicks:yaw,committedTicks:committed,preview:preview!==null,
-   head:{id:'head',center:head,yaw:0},chest:{id:'chest',center:chest,yaw,vertices:geometry.vertices.map(v=>add(chest,rotate(v,yaw)))},
-   panel:{id:'chest-panel',center:add(chest,rotate(geometry.panel,yaw)),yaw}});
- }
- function start(e,a){if(!sync()||!allowed(e,a)||preview!==null)return false;preview=committed;return true;}
- function turn(delta,e,a){if(!sync()||!allowed(e,a)||preview===null||!valid(delta))return false;preview=normalize(preview+delta);return true;}
- function commit(e,a){if(!sync()||!allowed(e,a)||preview===null)return false;committed=preview;preview=null;return true;}
- function cancel(e,a){if(!sync()||!allowed(e,a)||preview===null)return false;preview=null;return true;}
- function neutral(e,a){if(!sync()||!allowed(e,a))return false;committed=0;preview=null;return true;}
- return {snapshot,start,turn,commit,cancel,neutral};
-}
+const {rig}=require('./dimension-rig.js');
 function simulate(){
  const outcomes=[];let maxDistanceError=0,closureError=0;
  const assert=(x,m='expectation failed')=>{if(!x)throw Error(m);};
@@ -53,6 +31,8 @@ function simulate(){
  test('observed expiration cancels preview and clears active context',()=>{const {av,e,v,r,s}=fixture(1);assert(r.start(e,true));assert(r.turn(90000,e,true));assert(av.tick(e,true));eq(s(),null);assert(!r.commit(e,true));const fresh=av.recreate(v,e,true);assert(av.enter(fresh,e,true));eq(s().angleTicks,0);eq(s().preview,false);});
  test('observed exit then new surface with same local view ID starts neutral',()=>{const {av,e,v,r,s}=fixture();assert(r.start(e,true));assert(r.turn(90000,e,true));assert(r.commit(e,true));assert(av.exit(e,true));eq(s(),null);assert(av.transfer('studio',e,true));const w=av.create(3,3,e,true);eq(w.id,v.id);assert(av.enter(w,e,true));eq(s().angleTicks,0);eq(s().view.surface,'studio');});
  test('returned snapshots do not mutate underlying component state',()=>{const {e,r,s}=fixture(),before=s(),leak=s();leak.head.center[0]=99;leak.identity.id='other';leak.chest.vertices[0][0]=99;eq(s(),before);});
+ test('unobserved same-view exit and re-entry invalidates pending articulation',()=>{const {av,e,v,r,s}=fixture();assert(r.start(e,true));assert(r.turn(90000,e,true));assert(av.exit(e,true));assert(av.enter(v,e,true));assert(!r.commit(e,true));eq(s().angleTicks,0);eq(s().preview,false);});
+ test('panel bridge tracks successful entry generations',()=>{const {av,e,v,r,s}=fixture(),{nav}=av.panel();const prev=av.lifecycle();assert(r.start(e,true));assert(r.turn(45000,e,true));assert(nav.exit());assert(nav.enter(v.id,e,true));eq(av.lifecycle(),prev+1);eq(s().angleTicks,0);assert(!r.commit(e,true));});
  return {edition:model.createDemo().source().edition,groups:outcomes.length,passed:outcomes.filter(x=>x.pass).length,maxDistanceError,closureError,angleResolutionDegrees:0.001,repeatedSteps:3600,outcomes};
 }
 const result=simulate();console.log(JSON.stringify(result,null,2));if(result.passed!==result.groups)throw Error('GEN-005 simulation failed');

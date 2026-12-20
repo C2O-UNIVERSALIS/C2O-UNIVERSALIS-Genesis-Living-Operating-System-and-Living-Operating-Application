@@ -22,14 +22,26 @@ function drawSurface(canvas,avatar,source){
  else{ctx.fillStyle='#d9e9df';ctx.textAlign='center';ctx.font='15px system-ui';ctx.fillText('Avatar inside 3D view',W/2,H/2);}
  canvas.setAttribute('aria-label',avatar.surface+' surface, '+source.width+' by '+source.height+' units. '+(avatar.dimension===2?'Avatar at '+avatar.position.join(', '):'Avatar in 3D view.'));
 }
-function mount(doc,api,navApi,avatarApi){
- const e=id=>doc.getElementById(id);let m,nav,avatar,selected=null,edition;const selections=new Map();
+function drawRig(canvas,pose){
+ const ctx=canvas.getContext('2d');if(!ctx)return;const W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#102923';ctx.fillRect(0,0,W,H);
+ if(!pose){canvas.setAttribute('aria-label','Articulation unavailable until entering a 3D representation');ctx.fillStyle='#d9e9df';ctx.textAlign='center';ctx.font='16px system-ui';ctx.fillText('Enter a 3D view to articulate',W/2,H/2);return;}
+ const scale=Math.min(W/1.8,H/1.7),cx=W/2,hy=H*.22,cy=H*.68;
+ const point=v=>[cx+(v[0]-pose.chest.center[0])*scale,cy-(v[1]-pose.chest.center[1])*scale];
+ ctx.fillStyle='#d9f0e3';ctx.textAlign='center';ctx.font='15px system-ui';ctx.fillText('Head · fixed direction',cx,24);
+ ctx.beginPath();ctx.arc(cx,hy,16,0,Math.PI*2);ctx.fillStyle='#a8eac9';ctx.fill();ctx.beginPath();ctx.moveTo(cx,hy);ctx.lineTo(cx+24,hy);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+ ctx.fillStyle='#d9f0e3';ctx.fillText('Chest · independent yaw',cx,H*.43);
+ ctx.beginPath();pose.chest.vertices.forEach((v,i)=>{const xy=point(v);if(i===0)ctx.moveTo(...xy);else ctx.lineTo(...xy);});ctx.closePath();ctx.fillStyle='#2c826c';ctx.fill();ctx.strokeStyle='#a8eac9';ctx.lineWidth=2;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(...point(pose.panel.center));ctx.strokeStyle='#f6c66d';ctx.stroke();ctx.beginPath();ctx.arc(...point(pose.panel.center),7,0,Math.PI*2);ctx.fillStyle='#f6c66d';ctx.fill();
+ canvas.setAttribute('aria-label','Local component diagram: head yaw 0 degrees; chest yaw '+pose.angleTicks/1000+' degrees; gold marker rotates with chest.');
+}
+function mount(doc,api,navApi,avatarApi,rigApi){
+ const e=id=>doc.getElementById(id);let m,nav,avatar,rig,selected=null,edition;const selections=new Map();
  const moves={'move-x-minus':[-1,0,0],'move-x-plus':[1,0,0],'move-y-minus':[0,-1,0],'move-y-plus':[0,1,0],'move-z-minus':[0,0,-1],'move-z-plus':[0,0,1]};
  const planeMoves={'plane-x-minus':[-1,0],'plane-x-plus':[1,0],'plane-y-minus':[0,-1],'plane-y-plus':[0,1]};
- const fields=['avatar-id','avatar-surface','avatar-position','surface-map','transfer','reflect',...Object.keys(planeMoves),'depth','life','create','step','restore','reset','history','clock','origin','dimensions','volume','state','notice','solid','enter','return','inspect','location','checkpoint','nav-state',...Object.keys(moves)];
+ const fields=['rig-canvas','rig-state','rig-head','rig-chest','rig-committed','rig-angle','rig-start','rig-minus','rig-plus','rig-commit','rig-cancel','rig-neutral','avatar-id','avatar-surface','avatar-position','surface-map','transfer','reflect',...Object.keys(planeMoves),'depth','life','create','step','restore','reset','history','clock','origin','dimensions','volume','state','notice','solid','enter','return','inspect','location','checkpoint','nav-state',...Object.keys(moves)];
  if(fields.some(id=>!e(id)))throw Error('dimension view missing control');
  function bindSurface(){const panel=avatar.panel();m=panel.model;nav=panel.nav;selected=selections.get(avatar.state(edition,true).surface)||null;}
- function setup(){avatar=avatarApi.createAvatar(api,navApi);edition=avatar.edition;selections.clear();bindSurface();}
+ function setup(){avatar=avatarApi.createAvatar(api,navApi);edition=avatar.edition;rig=rigApi.rig(avatar);selections.clear();bindSurface();}
  const inside=()=>nav.state().context.page==='virtual-representation';
  function render(message=''){
   const source=m.source(),records=m.records(),rec=records.find(x=>x.id===selected)||null,active=selected?m.view(selected):null,ns=nav.state(),inView=ns.context.page==='virtual-representation',checkpoint=selected?nav.checkpoint(selected,edition,true):null;
@@ -44,6 +56,7 @@ function mount(doc,api,navApi,avatarApi){
   e('location').textContent=inView?'('+ns.context.position.join(', ')+')':'Surface ('+av.surfacePosition.join(', ')+')';
   e('checkpoint').textContent=checkpoint?'Saved at ('+checkpoint.position.join(', ')+') · '+checkpoint.inspections+' inspections':'No saved checkpoint for this view';
   e('notice').textContent=message||(!inView&&ns.lastReturn?.reason==='expired'&&ns.lastReturn.id===selected?'View expired. Returned to original surface; checkpoint preserved.':!active&&rec?'The original 2D source and its lineage are preserved. Recreate the view to see a new representation.':'');
+  const articulation=rig.snapshot(edition,true),editing=!!articulation?.preview;e('rig-state').textContent=articulation?(editing?'Preview':'Committed pose'):'Enter a 3D view';e('rig-head').textContent=articulation?'0°':'—';e('rig-chest').textContent=articulation?articulation.angleTicks/1000+'°':'—';e('rig-committed').textContent=articulation?articulation.committedTicks/1000+'°':'—';e('rig-start').disabled=!articulation||editing;e('rig-angle').disabled=!editing;for(const id of ['rig-minus','rig-plus','rig-commit','rig-cancel'])e(id).disabled=!editing;e('rig-neutral').disabled=!articulation;drawRig(e('rig-canvas'),articulation);
   const pos=inView?ns.context.position:null;
   e('solid').setAttribute('aria-label',active?'Isometric rectangular prism, '+source.width+' by '+source.height+' by '+active.depth+' units. Volume '+active.mesh.volume+' cubic units.'+(pos?' Cursor ('+pos.join(', ')+'), marker (1, 1, 1).':''):'No active 3D representation');draw(e('solid'),active,pos);
  }
@@ -59,9 +72,15 @@ function mount(doc,api,navApi,avatarApi){
  for(const [id,delta] of Object.entries(planeMoves))e(id).addEventListener('click',()=>render(avatar.move(...delta,edition,true)?'':'Movement refused: stay within the active surface.'));
  e('reflect').addEventListener('click',()=>render(avatar.reflect(edition,true)?'Planar position reflected.':'Return to the surface first.'));
  e('transfer').addEventListener('click',()=>{const from=avatar.state(edition,true).surface,to=from==='garden'?'studio':'garden';if(!avatar.transfer(to,edition,true)){render('Return to the surface before travelling.');return;}selections.set(from,selected);bindSurface();render('Travelled to '+to+'. Local position restored.');});
- e('reset').addEventListener('click',()=>{nav.exit();setup();e('depth').value='1';e('life').value='3';render('Exercise reset.');});
+ e('rig-start').addEventListener('click',()=>render(rig.start(edition,true)?'Articulation preview started.':'Enter an active view before editing.'));
+ function rotateRig(sign){const raw=e('rig-angle').value,n=Number(raw),ticks=Math.round(n*1000);if(!raw.trim()||!Number.isFinite(n)||n<0.001||n>360||Math.abs(n*1000-ticks)>1e-7){render('Choose an angle from 0.001 to 360 degrees, with at most three decimal places.');return;}render(rig.turn(sign*ticks,edition,true)?'':'Start an articulation preview first.');}
+ e('rig-minus').addEventListener('click',()=>rotateRig(-1));e('rig-plus').addEventListener('click',()=>rotateRig(1));
+ e('rig-commit').addEventListener('click',()=>render(rig.commit(edition,true)?'Articulation committed for this entry.':'No active preview.'));
+ e('rig-cancel').addEventListener('click',()=>render(rig.cancel(edition,true)?'Preview cancelled. Previous pose restored.':'No active preview.'));
+ e('rig-neutral').addEventListener('click',()=>render(rig.neutral(edition,true)?'Neutral articulation restored.':'Enter a 3D view first.'));
+ e('reset').addEventListener('click',()=>{nav.exit();setup();e('depth').value='1';e('life').value='3';e('rig-angle').value='45';render('Exercise reset.');});
  setup();create();
- return {snapshot:()=>({now:m.now(),records:m.records(),selected,navigation:nav.state(),avatar:avatar.state(edition,true)})};
+ return {snapshot:()=>({now:m.now(),records:m.records(),selected,navigation:nav.state(),avatar:avatar.state(edition,true),articulation:rig.snapshot(edition,true)})};
 }
 const api={mount,draw};if(typeof module==='object'&&module.exports)module.exports=api;else root.terraDimensionView=api;
 })(globalThis);
