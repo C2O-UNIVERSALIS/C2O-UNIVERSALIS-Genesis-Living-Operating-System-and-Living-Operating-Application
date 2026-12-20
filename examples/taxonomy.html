@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terra · Knowledge families</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;background:#f6f5ec;color:#103933;padding:clamp(18px,4vw,48px);font:16px/1.55 system-ui}h1{font:clamp(34px,5vw,55px)/1.08 Georgia;margin:16px 0}h2{margin:28px 0 10px}a{color:#155f51}label{display:block;font-weight:600}input,select,button{color:#103933;background:white;border:1px solid #739087;border-radius:8px;padding:10px;width:100%;font:inherit;margin:5px 0 12px}button{cursor:pointer;width:auto}*:focus-visible{outline:3px solid #a46b1a;outline-offset:2px}.filters,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}.grid article{border:1px solid #bccdc5;background:#fffdf7;border-radius:10px;padding:14px;overflow-wrap:anywhere}.grid h3{margin:0 0 4px}.grid p{margin:.5em 0}.grid small{font-weight:600;color:#38645d}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fffdf7}th,td{border:1px solid #c0cdc4;padding:8px;font-size:14px;text-align:center}th[scope=row]{text-align:left}footer{border-top:1px solid #9db8ad;margin-top:30px;padding-top:16px;font-size:14px}small{display:block}details{margin-top:18px}summary{cursor:pointer}
+</style>
+<nav><a href="terra-demo.html">← Terra</a></nav><h1>Knowledge families</h1>
+<p id="edition">Public educational examples</p>
+<p>Explore candidate terms across families, meanings and responsibilities. These are illustrative classifications, not historical schools, verified powers, or permission to act. Unresolved concepts remain held.</p>
+<div class="filters">
+<label>Find a concept<input id="query" type="search"></label>
+<label>Family<select id="family"><option value="">All families</option></select></label>
+<label>Responsibility<select id="responsibility"><option value="">All responsibilities</option></select></label>
+<label>Context type<select id="type"><option value="">All contexts</option></select></label>
+<label>Classification<select id="disposition"><option value="">All statuses</option></select></label>
+</div><button id="reset" type="button">Reset filters</button>
+<p id="count" role="status"></p><div id="records" class="grid"></div>
+<h2>Family and responsibility relationships</h2><p>Counts describe the matching examples only. A zero does not mean impossible.</p>
+<div class="table"><table><thead><tr><th scope="col">Family</th><th scope="col">Transformation</th><th scope="col">Observation</th><th scope="col">Interaction</th><th scope="col">Control</th><th scope="col">Creation</th><th scope="col">Verification</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<details><summary>Candidate family definitions</summary><ul id="families"></ul></details>
+<footer>Kyle Alexander Steen · Original project founder and research author · AI-assisted, unsigned draft. No operational claim, saved user data, licensing grant or release approval.</footer>
+<script src="taxonomy-data.js"></script><script src="taxonomy.js"></script><script>terraTaxonomy.mount(document,terraTaxonomyData)</script></html>

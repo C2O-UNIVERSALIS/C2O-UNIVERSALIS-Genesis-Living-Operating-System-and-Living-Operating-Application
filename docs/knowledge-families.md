@@ -1,0 +1,5 @@
+# Candidate knowledge families
+
+Kyle Alexander Steen · Original project founder and research author. AI-assisted unsigned draft.
+
+[Educational Terra explorer](../examples/taxonomy.html) presents illustrative contexts under twelve candidate family labels and six responsibilities: transformation, observation, interaction, control, creation, and verification. These labels are not twelve historically recognized schools, proven abilities or scientific classifications. Concepts may belong to multiple families and have different meanings in different contexts. Maturgies is an unresolved label, held for definition and source review. Historical, fictional, philosophical, scientific and technical meanings remain distinct; no term establishes a supernatural effect. The browser is a static local demonstration with no collection of personal information, operational authority, or actual effects. No confidential research, operational methodology, authentic evidence or private records are included. No release or effective license is granted. Existing responsible-use and human authority safeguards remain.

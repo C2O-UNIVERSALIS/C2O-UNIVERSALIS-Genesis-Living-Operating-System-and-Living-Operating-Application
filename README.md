@@ -10,6 +10,8 @@ Kyle Alexander Steen · Original project founder and author. AI-assisted develop
 
 [Proposed Terra direction](docs/terra-vision.md) · [Avatar naming and registration proposal](docs/avatar-registration.md)
 
+[Explore candidate knowledge families](examples/taxonomy.html) · [Educational classification scope](docs/knowledge-families.md)
+
 ## Licensing and responsible-use review
 The public repository previously described its intended edition as open-source. A responsible-use licensing arrangement is now proposed for review; no effective license is granted by these draft documents. 
 - [Public Licensing Status](governance/LICENSING-STATUS.md)
