@@ -13,23 +13,35 @@ function draw(canvas,v,position){
  visible.forEach((face,i)=>{ctx.beginPath();face.forEach((idx,j)=>{const p=points[idx];if(j===0)ctx.moveTo(...p);else ctx.lineTo(...p);});ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle='#d9f0e3';ctx.lineWidth=2;ctx.stroke();});
  if(position){const screen=([x,y,z])=>[cx+(x-y)*0.866*scale,cy+((x+y)*0.5-z)*scale];const marker=screen([1,1,1]),cursor=screen(position);ctx.beginPath();ctx.arc(...marker,8,0,Math.PI*2);ctx.fillStyle='#f6c66d';ctx.fill();ctx.strokeStyle='#102923';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(...cursor,11,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();}
 }
-function mount(doc,api,navApi){
- const e=id=>doc.getElementById(id);let m,nav,selected=null,edition;
+function drawSurface(canvas,avatar,source){
+ const ctx=canvas.getContext('2d');if(!ctx)return;const W=canvas.width,H=canvas.height,pad=24,s=Math.min((W-pad*2)/source.width,(H-pad*2)/source.height),left=(W-source.width*s)/2,top=(H-source.height*s)/2;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#102923';ctx.fillRect(0,0,W,H);ctx.fillStyle=avatar.surface==='garden'?'#21543f':'#294e59';ctx.fillRect(left,top,source.width*s,source.height*s);ctx.strokeStyle='#b4d5c0';ctx.lineWidth=1;
+ for(let x=0;x<=source.width;x++){ctx.beginPath();ctx.moveTo(left+x*s,top);ctx.lineTo(left+x*s,top+source.height*s);ctx.stroke();}
+ for(let y=0;y<=source.height;y++){ctx.beginPath();ctx.moveTo(left,top+y*s);ctx.lineTo(left+source.width*s,top+y*s);ctx.stroke();}
+ if(avatar.dimension===2){ctx.beginPath();ctx.arc(left+avatar.position[0]*s,top+avatar.position[1]*s,9,0,Math.PI*2);ctx.fillStyle='#f6c66d';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();}
+ else{ctx.fillStyle='#d9e9df';ctx.textAlign='center';ctx.font='15px system-ui';ctx.fillText('Avatar inside 3D view',W/2,H/2);}
+ canvas.setAttribute('aria-label',avatar.surface+' surface, '+source.width+' by '+source.height+' units. '+(avatar.dimension===2?'Avatar at '+avatar.position.join(', '):'Avatar in 3D view.'));
+}
+function mount(doc,api,navApi,avatarApi){
+ const e=id=>doc.getElementById(id);let m,nav,avatar,selected=null,edition;const selections=new Map();
  const moves={'move-x-minus':[-1,0,0],'move-x-plus':[1,0,0],'move-y-minus':[0,-1,0],'move-y-plus':[0,1,0],'move-z-minus':[0,0,-1],'move-z-plus':[0,0,1]};
- const fields=['depth','life','create','step','restore','reset','history','clock','origin','dimensions','volume','state','notice','solid','enter','return','inspect','location','checkpoint','nav-state',...Object.keys(moves)];
+ const planeMoves={'plane-x-minus':[-1,0],'plane-x-plus':[1,0],'plane-y-minus':[0,-1],'plane-y-plus':[0,1]};
+ const fields=['avatar-id','avatar-surface','avatar-position','surface-map','transfer','reflect',...Object.keys(planeMoves),'depth','life','create','step','restore','reset','history','clock','origin','dimensions','volume','state','notice','solid','enter','return','inspect','location','checkpoint','nav-state',...Object.keys(moves)];
  if(fields.some(id=>!e(id)))throw Error('dimension view missing control');
- function setup(){m=api.createDemo();const s=m.source();edition=s.edition;nav=navApi.interaction(m,{edition,page:'surface',selection:s.id,cursor:[1,2]});selected=null;}
+ function bindSurface(){const panel=avatar.panel();m=panel.model;nav=panel.nav;selected=selections.get(avatar.state(edition,true).surface)||null;}
+ function setup(){avatar=avatarApi.createAvatar(api,navApi);edition=avatar.edition;selections.clear();bindSurface();}
  const inside=()=>nav.state().context.page==='virtual-representation';
  function render(message=''){
   const source=m.source(),records=m.records(),rec=records.find(x=>x.id===selected)||null,active=selected?m.view(selected):null,ns=nav.state(),inView=ns.context.page==='virtual-representation',checkpoint=selected?nav.checkpoint(selected,edition,true):null;
-  e('clock').textContent='Tick '+m.now();e('origin').textContent=source.id+' · revision '+source.version;
+  const av=avatar.state(edition,true);e('avatar-id').textContent=av.identity.id;e('avatar-surface').textContent=av.surface==='garden'?'Garden':'Studio';e('avatar-position').textContent=(av.dimension===2?'2D':'3D')+' ('+av.position.join(', ')+')';e('transfer').textContent=av.surface==='garden'?'Travel to Studio':'Travel to Garden';e('transfer').disabled=inView;e('reflect').disabled=inView;for(const id of Object.keys(planeMoves))e(id).disabled=inView;drawSurface(e('surface-map'),av,source);
+  e('clock').textContent='Surface tick '+m.now();e('origin').textContent=source.id+' · revision '+source.version;
   e('history').replaceChildren();for(const row of records){const option=doc.createElement('option');option.value=row.id;option.textContent=row.id+' — '+row.status;e('history').append(option);}e('history').value=selected||'';
   e('history').disabled=inView||!records.length;e('restore').disabled=inView||!rec||records.length>=16;e('create').disabled=inView||records.length>=16;e('depth').disabled=inView;e('life').disabled=inView;
   e('dimensions').textContent=active?source.width+' × '+source.height+' × '+active.depth:'—';e('volume').textContent=active?String(active.mesh.volume)+' cubic units':'—';
   e('state').textContent=rec?(rec.status==='active'?'Active · expires at tick '+rec.expires:'Expired at tick '+rec.expires):'No representation';
   e('enter').disabled=inView||!active;e('return').disabled=!inView;e('inspect').disabled=!inView;for(const id of Object.keys(moves))e(id).disabled=!inView;
   e('nav-state').textContent=inView?'Inside '+ns.context.viewId:'At original 2D surface';
-  e('location').textContent=inView?'('+ns.context.position.join(', ')+')':'Surface ('+ns.context.cursor.join(', ')+')';
+  e('location').textContent=inView?'('+ns.context.position.join(', ')+')':'Surface ('+av.surfacePosition.join(', ')+')';
   e('checkpoint').textContent=checkpoint?'Saved at ('+checkpoint.position.join(', ')+') · '+checkpoint.inspections+' inspections':'No saved checkpoint for this view';
   e('notice').textContent=message||(!inView&&ns.lastReturn?.reason==='expired'&&ns.lastReturn.id===selected?'View expired. Returned to original surface; checkpoint preserved.':!active&&rec?'The original 2D source and its lineage are preserved. Recreate the view to see a new representation.':'');
   const pos=inView?ns.context.position:null;
@@ -44,9 +56,12 @@ function mount(doc,api,navApi){
  e('return').addEventListener('click',()=>{if(nav.exit())render('Returned to the original surface. Checkpoint saved.');else render();});
  for(const [id,delta] of Object.entries(moves))e(id).addEventListener('click',()=>{if(nav.step(...delta,edition,true))render();else render('Movement refused: stay within the active view boundaries.');});
  e('inspect').addEventListener('click',()=>{const value=nav.interact('inspect',edition,true);render(value?'Marker inspected: '+value.originId+' · revision '+value.sourceVersion+'.':'Move to marker (1, 1, 1) to inspect it.');});
+ for(const [id,delta] of Object.entries(planeMoves))e(id).addEventListener('click',()=>render(avatar.move(...delta,edition,true)?'':'Movement refused: stay within the active surface.'));
+ e('reflect').addEventListener('click',()=>render(avatar.reflect(edition,true)?'Planar position reflected.':'Return to the surface first.'));
+ e('transfer').addEventListener('click',()=>{const from=avatar.state(edition,true).surface,to=from==='garden'?'studio':'garden';if(!avatar.transfer(to,edition,true)){render('Return to the surface before travelling.');return;}selections.set(from,selected);bindSurface();render('Travelled to '+to+'. Local position restored.');});
  e('reset').addEventListener('click',()=>{nav.exit();setup();e('depth').value='1';e('life').value='3';render('Exercise reset.');});
  setup();create();
- return {snapshot:()=>({now:m.now(),records:m.records(),selected,navigation:nav.state()})};
+ return {snapshot:()=>({now:m.now(),records:m.records(),selected,navigation:nav.state(),avatar:avatar.state(edition,true)})};
 }
 const api={mount,draw};if(typeof module==='object'&&module.exports)module.exports=api;else root.terraDimensionView=api;
 })(globalThis);
