@@ -1,0 +1,63 @@
+{
+  "edition": "public",
+  "groups": 13,
+  "passed": 13,
+  "maxDistanceError": 2.220446049250313e-16,
+  "closureError": 0,
+  "angleResolutionDegrees": 0.001,
+  "repeatedSteps": 3600,
+  "outcomes": [
+    {
+      "name": "identity and fixed head through 90 degree component turn",
+      "pass": true
+    },
+    {
+      "name": "full turn returns canonical orientation",
+      "pass": true
+    },
+    {
+      "name": "negative and positive wraparound are reversible",
+      "pass": true
+    },
+    {
+      "name": "component dimensions and rigid distance preserved across 360 angles",
+      "pass": true
+    },
+    {
+      "name": "hierarchy moves chest child but not sibling head",
+      "pass": true
+    },
+    {
+      "name": "repeated rotations have no cumulative position drift",
+      "pass": true
+    },
+    {
+      "name": "cancel restores last committed orientation",
+      "pass": true
+    },
+    {
+      "name": "neutral restoration discards pending and committed rotation",
+      "pass": true
+    },
+    {
+      "name": "fixture denial and invalid input leave geometry unchanged",
+      "pass": true
+    },
+    {
+      "name": "translation moves both components without changing local orientation",
+      "pass": true
+    },
+    {
+      "name": "observed expiration cancels preview and clears active context",
+      "pass": true
+    },
+    {
+      "name": "observed exit then new surface with same local view ID starts neutral",
+      "pass": true
+    },
+    {
+      "name": "returned snapshots do not mutate underlying component state",
+      "pass": true
+    }
+  ]
+}
