@@ -1,0 +1,584 @@
+{
+  "baselineHead": "da9af68c3d55a1b14276cc99eca70b47d9c3aafa4785ae8427e0194348942281",
+  "node": "v24.24.0",
+  "sourceBlobIdentifiers": {
+    "examples/dimension-avatar.js": "f2a62d709b8391b2d9fd3c4709ce00bb69fd3cd67ebdfe09e7c9817ac79143f8",
+    "examples/dimension-interaction.js": "f6816dd5ec063d7d8e328f62b30d93ec4bdea821d7a1e4e72923932b7026c4ef",
+    "examples/dimension-model.js": "b0431133be8f16cdcf4f82ffea1bd317de0d0e616019330d7f922354268a6445",
+    "examples/dimension-orientation.js": "b77e2573e4284758c954abc7f9d02b06e3cb26ba95ac410d4e74196487f0d2f0",
+    "examples/dimension-rig.js": "8df9d2e4b2e6fe50ec45acc2e4399d850655e230c5a7795c4baf83497463fb4c",
+    "examples/dimension-view.html": "b265f553db1b9dec03e3d7f8125eccd1fe4a58bd044de63579e04bde879dbe37",
+    "examples/dimension-view.js": "5e7a3382d69660aed00fe443f3282fe1624004e1a99c0fe4834e9ceab3254335",
+    "examples/genesis-005-simulation.cjs": "00496bb37a229bbca28c0a3284a389b2dfbbfc37f6c586293f3e21077fdaca9e",
+    "examples/genesis-006-simulation.cjs": "596efd48ea4b212369842617f6344ff69b66d41a9eca1153a0421b004c092c7c",
+    "examples/genesis-guard.js": "6a1975f1a15f13393ca661c648420b77e069e2a1754319fde639a79559101057",
+    "examples/genesis-guardrail-simulation.cjs": "7fdeeb8ab2351c40f37c34b9941ef83778d6a15b046147e7d0cc8ffe6f93369c",
+    "examples/genesis-point.html": "bb7fd9b31e28da7f098a3d8144966c79fe771e776c2f2fa9692afec307828087",
+    "examples/genesis-point.js": "e85b12095af31337a42a8a53591d6fcee1d4adeb4c4d2537c3c11d3134812ac6",
+    "examples/verify_dimension_view.cjs": "227cf8da4446792ce880da1f0eed1f197c76d36a1211a48f763cb23412f0f0e5",
+    "examples/verify_genesis_point.cjs": "612abe475ab94685afd239d11557e85b4b05da3347ba825205da61754ff2fc77"
+  },
+  "sourceContentVerification": {
+    "checked": 15,
+    "mismatched": 0,
+    "method": "SHA-256 content or Git blob header+content compared against pinned tree identifier; no mismatches"
+  },
+  "command": "node examples/genesis-alignment-simulation.cjs examples",
+  "exitCode": 0,
+  "edition": "public",
+  "scope": "synthetic local model and candidate adapters; no runtime changes",
+  "groups": 27,
+  "passed": 27,
+  "outcomes": [
+    {
+      "id": "GEN-001/opt-in, bounded origin, detached copies",
+      "pass": true,
+      "evidence": {
+        "evidence": "synthetic-local-fixture",
+        "origin": "example-origin"
+      }
+    },
+    {
+      "id": "GR/prohibited purpose denies each declared category",
+      "pass": true,
+      "evidence": {
+        "denied": 7
+      }
+    },
+    {
+      "id": "GR/unknown purpose, evidence, schema and operation hold",
+      "pass": true
+    },
+    {
+      "id": "GR/edition, session, source, grant scope deny",
+      "pass": true
+    },
+    {
+      "id": "GR/consent withdrawal and stale grant fail closed",
+      "pass": true
+    },
+    {
+      "id": "GEN-002/representations, manual expiry, lineage and retention",
+      "pass": true,
+      "evidence": {
+        "expiredCopyStillExists": true,
+        "secureDeletion": false
+      }
+    },
+    {
+      "id": "GEN-002/model cap preserves source",
+      "pass": true
+    },
+    {
+      "id": "GEN-003/permission vs actual boundary failure (candidate receipt)",
+      "pass": true,
+      "evidence": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "PERMIT",
+        "reason": "bounded-fixture",
+        "outcome": "not-applied",
+        "before": 64,
+        "after": 63,
+        "charged": 1
+      }
+    },
+    {
+      "id": "GEN-003/successful step and exact debit",
+      "pass": true,
+      "evidence": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "PERMIT",
+        "reason": "bounded-fixture",
+        "outcome": "applied",
+        "before": 64,
+        "after": 63,
+        "charged": 1
+      }
+    },
+    {
+      "id": "GEN-003/checkpoint, expiry, return",
+      "pass": true
+    },
+    {
+      "id": "GEN-004/surface and edition scope, identity and pose isolation",
+      "pass": true
+    },
+    {
+      "id": "GEN-004/repeated fixture identity is not authentication",
+      "pass": true,
+      "evidence": {
+        "uniqueAcrossSessions": false,
+        "authenticated": false
+      }
+    },
+    {
+      "id": "GEN-005/preview cancellation and geometry invariants",
+      "pass": true
+    },
+    {
+      "id": "GEN-005/exhausted cancel, neutral, exit remain free",
+      "pass": true
+    },
+    {
+      "id": "GEN-005/pause exits and cannot re-enable without opt-in",
+      "pass": true
+    },
+    {
+      "id": "GEN-006/directional query bounded and not real perception",
+      "pass": true,
+      "evidence": {
+        "evidence": "synthetic-local-fixture"
+      }
+    },
+    {
+      "id": "GEN-006/pair invalid argument and paused scope unchanged",
+      "pass": true
+    },
+    {
+      "id": "GEN-006/paired preflight remaining 0",
+      "pass": true,
+      "evidence": {
+        "baseline": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "HOLD",
+          "reason": "budget-exhausted",
+          "outcome": "held",
+          "before": 0,
+          "after": 0,
+          "charged": 0,
+          "poseUnchanged": true,
+          "meetsNoChargeOnRejectedPair": true
+        },
+        "candidate": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "HOLD",
+          "reason": "aggregate-budget",
+          "outcome": "held",
+          "before": 0,
+          "after": 0,
+          "charged": 0,
+          "poseUnchanged": true,
+          "meetsNoChargeOnRejectedPair": true
+        }
+      }
+    },
+    {
+      "id": "GEN-006/paired preflight remaining 1",
+      "pass": true,
+      "evidence": {
+        "baseline": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "HOLD",
+          "reason": "budget-exhausted",
+          "outcome": "held",
+          "before": 1,
+          "after": 1,
+          "charged": 0,
+          "poseUnchanged": true,
+          "meetsNoChargeOnRejectedPair": true
+        },
+        "candidate": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "HOLD",
+          "reason": "aggregate-budget",
+          "outcome": "held",
+          "before": 1,
+          "after": 1,
+          "charged": 0,
+          "poseUnchanged": true,
+          "meetsNoChargeOnRejectedPair": true
+        }
+      }
+    },
+    {
+      "id": "GEN-006/paired preflight remaining 2",
+      "pass": true,
+      "evidence": {
+        "baseline": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "HOLD",
+          "reason": "budget-exhausted",
+          "outcome": "held",
+          "before": 2,
+          "after": 0,
+          "charged": 2,
+          "poseUnchanged": true,
+          "meetsNoChargeOnRejectedPair": false
+        },
+        "candidate": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "HOLD",
+          "reason": "aggregate-budget",
+          "outcome": "held",
+          "before": 2,
+          "after": 2,
+          "charged": 0,
+          "poseUnchanged": true,
+          "meetsNoChargeOnRejectedPair": true
+        }
+      }
+    },
+    {
+      "id": "GEN-006/paired preflight remaining 3",
+      "pass": true,
+      "evidence": {
+        "baseline": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "HOLD",
+          "reason": "budget-exhausted",
+          "outcome": "held",
+          "before": 3,
+          "after": 1,
+          "charged": 2,
+          "poseUnchanged": true,
+          "meetsNoChargeOnRejectedPair": false
+        },
+        "candidate": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "HOLD",
+          "reason": "aggregate-budget",
+          "outcome": "held",
+          "before": 3,
+          "after": 3,
+          "charged": 0,
+          "poseUnchanged": true,
+          "meetsNoChargeOnRejectedPair": true
+        }
+      }
+    },
+    {
+      "id": "GEN-006/paired preflight remaining 4",
+      "pass": true,
+      "evidence": {
+        "baseline": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "PERMIT",
+          "reason": "bounded-fixture",
+          "outcome": "applied",
+          "before": 4,
+          "after": 0,
+          "charged": 4,
+          "poseUnchanged": false,
+          "meetsNoChargeOnRejectedPair": true
+        },
+        "candidate": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "PERMIT",
+          "reason": "bounded-fixture",
+          "outcome": "applied",
+          "before": 4,
+          "after": 0,
+          "charged": 4,
+          "poseUnchanged": false,
+          "meetsNoChargeOnRejectedPair": true
+        }
+      }
+    },
+    {
+      "id": "GEN-006/paired preflight remaining 5",
+      "pass": true,
+      "evidence": {
+        "baseline": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "PERMIT",
+          "reason": "bounded-fixture",
+          "outcome": "applied",
+          "before": 5,
+          "after": 1,
+          "charged": 4,
+          "poseUnchanged": false,
+          "meetsNoChargeOnRejectedPair": true
+        },
+        "candidate": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "PERMIT",
+          "reason": "bounded-fixture",
+          "outcome": "applied",
+          "before": 5,
+          "after": 1,
+          "charged": 4,
+          "poseUnchanged": false,
+          "meetsNoChargeOnRejectedPair": true
+        }
+      }
+    },
+    {
+      "id": "GEN-006/paired preflight remaining 6",
+      "pass": true,
+      "evidence": {
+        "baseline": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "PERMIT",
+          "reason": "bounded-fixture",
+          "outcome": "applied",
+          "before": 6,
+          "after": 2,
+          "charged": 4,
+          "poseUnchanged": false,
+          "meetsNoChargeOnRejectedPair": true
+        },
+        "candidate": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "PERMIT",
+          "reason": "bounded-fixture",
+          "outcome": "applied",
+          "before": 6,
+          "after": 2,
+          "charged": 4,
+          "poseUnchanged": false,
+          "meetsNoChargeOnRejectedPair": true
+        }
+      }
+    },
+    {
+      "id": "candidate reset declines without state change and confirms clear",
+      "pass": true
+    },
+    {
+      "id": "candidate receipt does not include raw fixture identifiers, arguments or history",
+      "pass": true,
+      "evidence": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "PERMIT",
+        "reason": "bounded-fixture",
+        "outcome": "applied",
+        "before": 64,
+        "after": 63,
+        "charged": 1
+      }
+    },
+    {
+      "id": "candidate denied/held receipt cannot invoke operation",
+      "pass": true,
+      "evidence": {
+        "a": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "DENY",
+          "reason": "prohibited-or-denied",
+          "outcome": "refused",
+          "before": 64,
+          "after": 64,
+          "charged": 0
+        },
+        "b": {
+          "evidence": "synthetic-local-fixture",
+          "decision": "HOLD",
+          "reason": "invalid-arguments",
+          "outcome": "held",
+          "before": 64,
+          "after": 64,
+          "charged": 0
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "available": 0,
+      "baseline": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "HOLD",
+        "reason": "budget-exhausted",
+        "outcome": "held",
+        "before": 0,
+        "after": 0,
+        "charged": 0,
+        "poseUnchanged": true,
+        "meetsNoChargeOnRejectedPair": true
+      },
+      "candidate": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "HOLD",
+        "reason": "aggregate-budget",
+        "outcome": "held",
+        "before": 0,
+        "after": 0,
+        "charged": 0,
+        "poseUnchanged": true,
+        "meetsNoChargeOnRejectedPair": true
+      }
+    },
+    {
+      "available": 1,
+      "baseline": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "HOLD",
+        "reason": "budget-exhausted",
+        "outcome": "held",
+        "before": 1,
+        "after": 1,
+        "charged": 0,
+        "poseUnchanged": true,
+        "meetsNoChargeOnRejectedPair": true
+      },
+      "candidate": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "HOLD",
+        "reason": "aggregate-budget",
+        "outcome": "held",
+        "before": 1,
+        "after": 1,
+        "charged": 0,
+        "poseUnchanged": true,
+        "meetsNoChargeOnRejectedPair": true
+      }
+    },
+    {
+      "available": 2,
+      "baseline": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "HOLD",
+        "reason": "budget-exhausted",
+        "outcome": "held",
+        "before": 2,
+        "after": 0,
+        "charged": 2,
+        "poseUnchanged": true,
+        "meetsNoChargeOnRejectedPair": false
+      },
+      "candidate": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "HOLD",
+        "reason": "aggregate-budget",
+        "outcome": "held",
+        "before": 2,
+        "after": 2,
+        "charged": 0,
+        "poseUnchanged": true,
+        "meetsNoChargeOnRejectedPair": true
+      }
+    },
+    {
+      "available": 3,
+      "baseline": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "HOLD",
+        "reason": "budget-exhausted",
+        "outcome": "held",
+        "before": 3,
+        "after": 1,
+        "charged": 2,
+        "poseUnchanged": true,
+        "meetsNoChargeOnRejectedPair": false
+      },
+      "candidate": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "HOLD",
+        "reason": "aggregate-budget",
+        "outcome": "held",
+        "before": 3,
+        "after": 3,
+        "charged": 0,
+        "poseUnchanged": true,
+        "meetsNoChargeOnRejectedPair": true
+      }
+    },
+    {
+      "available": 4,
+      "baseline": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "PERMIT",
+        "reason": "bounded-fixture",
+        "outcome": "applied",
+        "before": 4,
+        "after": 0,
+        "charged": 4,
+        "poseUnchanged": false,
+        "meetsNoChargeOnRejectedPair": true
+      },
+      "candidate": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "PERMIT",
+        "reason": "bounded-fixture",
+        "outcome": "applied",
+        "before": 4,
+        "after": 0,
+        "charged": 4,
+        "poseUnchanged": false,
+        "meetsNoChargeOnRejectedPair": true
+      }
+    },
+    {
+      "available": 5,
+      "baseline": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "PERMIT",
+        "reason": "bounded-fixture",
+        "outcome": "applied",
+        "before": 5,
+        "after": 1,
+        "charged": 4,
+        "poseUnchanged": false,
+        "meetsNoChargeOnRejectedPair": true
+      },
+      "candidate": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "PERMIT",
+        "reason": "bounded-fixture",
+        "outcome": "applied",
+        "before": 5,
+        "after": 1,
+        "charged": 4,
+        "poseUnchanged": false,
+        "meetsNoChargeOnRejectedPair": true
+      }
+    },
+    {
+      "available": 6,
+      "baseline": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "PERMIT",
+        "reason": "bounded-fixture",
+        "outcome": "applied",
+        "before": 6,
+        "after": 2,
+        "charged": 4,
+        "poseUnchanged": false,
+        "meetsNoChargeOnRejectedPair": true
+      },
+      "candidate": {
+        "evidence": "synthetic-local-fixture",
+        "decision": "PERMIT",
+        "reason": "bounded-fixture",
+        "outcome": "applied",
+        "before": 6,
+        "after": 2,
+        "charged": 4,
+        "poseUnchanged": false,
+        "meetsNoChargeOnRejectedPair": true
+      }
+    }
+  ],
+  "baselineRejectedPairChargeFailures": 2,
+  "candidateRejectedPairChargeFailures": 0,
+  "priorRegression": [
+    {
+      "command": "node examples/verify_genesis_point.cjs",
+      "exitCode": 0,
+      "result": "focused assertions and mocked DOM passed"
+    },
+    {
+      "command": "node examples/verify_dimension_view.cjs",
+      "exitCode": 0,
+      "result": "focused assertions and mocked DOM passed"
+    },
+    {
+      "command": "node examples/genesis-005-simulation.cjs",
+      "exitCode": 0,
+      "groups": 15,
+      "passed": 15
+    },
+    {
+      "command": "node examples/genesis-006-simulation.cjs",
+      "exitCode": 0,
+      "groups": 16,
+      "passed": 16
+    },
+    {
+      "command": "node examples/genesis-guardrail-simulation.cjs",
+      "exitCode": 0,
+      "groups": 23,
+      "passed": 23
+    }
+  ]
+}
