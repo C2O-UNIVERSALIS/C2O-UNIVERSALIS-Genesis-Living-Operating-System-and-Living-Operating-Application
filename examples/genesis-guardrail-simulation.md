@@ -1,0 +1,8 @@
+# Genesis educational guardrail simulation
+Kyle Alexander Steen — original project founder and research author. AI-assisted unsigned educational draft.
+
+This synthetic example builds on [the safeguard review](genesis-safeguard-review.md) and tests a bounded set of actions over the public GEN-001–005 models. A fixed test grant checks declared educational scope, consent, edition/session/source, expiry, evidence label, allowed operations, inputs and aggregate modeled budget. Explicit prohibited purposes refuse the plan; unknown claims or missing evidence hold it. Plans are staged in fresh local fixtures and failed results discarded. No real-world intent classification, authenticated identity, durable transactions, secure deletion or actual authorization.
+
+Run `node examples/genesis-guardrail-simulation.cjs`. All 22 test groups passed in a JavaScript runtime with the existing public fixture modules injected; [results](genesis-guardrail-results.json). This includes five-capability composition, refusal, state conflicts, recovery and budget. Cost units are illustrative, not resource measurements. Existing public examples are unchanged; no application runtime integration yet.
+
+References: [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [OWASP Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html), [NIST SSDF](https://csrc.nist.gov/Pubs/sp/800/218/Final). These inform the design, not certification. Real browser, full regression, CI, independent and human review remain pending; no physical implementation, release approval or license grant.
