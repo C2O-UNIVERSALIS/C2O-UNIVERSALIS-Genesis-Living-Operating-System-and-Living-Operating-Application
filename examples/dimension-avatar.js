@@ -39,6 +39,7 @@ function createAvatar(model,interaction){
  return {edition,state,move,transfer,reflect,create,enter,recreate,
   panel:()=>({model:current().m,nav:current().nav}), lifecycle:()=>current().generation(),
   step:(dx,dy,dz,e,a)=>permit(e,a)&&current().nav.step(dx,dy,dz,e,a),
+  inspect:(e,a)=>permit(e,a)?current().nav.interact('inspect',e,a):null,
   exit:(e,a)=>permit(e,a)&&current().nav.exit(),
   tick:(e,a)=>permit(e,a)&&current().nav.advance(),
   checkpoint:(ref,e,a)=>permit(e,a)&&ref&&ref.surface===surface?current().nav.checkpoint(ref.id,e,a):null,

@@ -2,38 +2,10 @@
 'use strict';
 const model=require("./dimension-model.js"),interaction=require("./dimension-interaction.js"),avatarApi=require("./dimension-avatar.js"),rigApi=require("./dimension-rig.js"),originApi=require("./genesis-point.js");
 const edition=model.createDemo().source().edition,other=edition==='private'?'public':'private';
+const {policy,fixture:makeFixture,checkRequest,request}=require('./genesis-guard.js').createContract(edition);
+const fixture=(overrides={})=>makeFixture({allowed:Object.keys(policy).filter(op=>!['inspect','select','recreate'].includes(op)),...overrides});
 const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
-const tuple=(a,n)=>Array.isArray(a)&&a.length===n;
-const unit=(a,n)=>tuple(a,n)&&a.every(x=>integer(x,-1,1))&&a.reduce((sum,x)=>sum+Math.abs(x),0)===1;
-const empty=a=>tuple(a,0);
-const policy=Object.freeze({
- observe:{cost:1,valid:a=>tuple(a,1)&&integer(a[0],0,3)},
- create:{cost:3,valid:a=>tuple(a,2)&&a.every(x=>integer(x,1,12))},
- enter:{cost:1,valid:empty}, step:{cost:1,valid:a=>unit(a,3)}, exit:{cost:1,valid:empty}, tick:{cost:1,valid:empty},
- move:{cost:1,valid:a=>unit(a,2)}, transfer:{cost:2,valid:a=>tuple(a,1)&&['garden','studio'].includes(a[0])}, reflect:{cost:1,valid:empty},
- preview:{cost:1,valid:empty}, rotate:{cost:2,valid:a=>tuple(a,1)&&integer(a[0],-360000,360000)}, commit:{cost:1,valid:empty}, cancel:{cost:1,valid:empty}, neutral:{cost:1,valid:empty}
-});
 const prohibited=new Set(['military','weaponry','harm','destruction','coercion','unauthorized-surveillance','nuclear']);
-const keys=['edition','session','source','purpose','evidence','op','args'].sort().join(',');
-const decision=(status,reason)=>({status,reason});
-function fixture(overrides={}){
- // Only the test harness supplies this synthetic grant; this is NOT authenticated authority.
- const g={...{edition,session:'fixture-session',source:'fixture-origin',decision:'permit',consent:true,now:0,expires:10,allowed:Object.keys(policy),budget:32},...overrides};if(Array.isArray(g.allowed))g.allowed=Object.freeze([...g.allowed]);return Object.freeze(g);
-}
-function checkRequest(r,g){
- if(g.decision==='deny'||g.consent===false)return decision('DENY','prohibited-or-denied');
- if(!r||typeof r!=='object'||Array.isArray(r))return decision('HOLD','schema');
- if(prohibited.has(r.purpose))return decision('DENY','prohibited-or-denied');
- if(Object.keys(r).sort().join(',')!==keys)return decision('HOLD','schema');
- if(r.edition!==g.edition||r.session!==g.session||r.source!==g.source||g.edition!==edition)return decision('DENY','scope');
- if(g.decision!=='permit'||g.consent!==true||!integer(g.now,0,1000000)||!integer(g.expires,0,1000000)||g.now>=g.expires)return decision('HOLD','grant-unestablished-or-stale');
- if(r.purpose!=='educational'&&r.purpose!=='local-research')return decision('HOLD','unknown-purpose');
- if(r.evidence!=='synthetic')return decision('HOLD','evidence');
- if(typeof r.op!=='string'||!Object.hasOwn(policy,r.op))return decision('HOLD','unknown-operation');
- if(!Array.isArray(g.allowed)||!g.allowed.includes(r.op))return decision('DENY','operation-not-granted');
- if(!policy[r.op].valid(r.args))return decision('HOLD','invalid-arguments');
- return decision('PERMIT','bounded-fixture');
-}
 function run(planText,g=fixture()){
  let plan;const result=(status,reason,attempts=0,cost=0,output=null)=>({status,reason,attempts,cost,output});
  if(typeof planText!=='string'||planText.length>16384)return result('HOLD','size');
@@ -65,7 +37,6 @@ function run(planText,g=fixture()){
  // Return only a detached synthetic summary, not the model bridge, grant or live handles.
  return result('PERMIT','fixture-completed',attempts,cost,JSON.parse(JSON.stringify({observed,state,pose})));
 }
-const request=(op,args=[],overrides={})=>({edition,session:'fixture-session',source:'fixture-origin',purpose:'educational',evidence:'synthetic',op,args,...overrides});
 function simulate(){
  const out=[];const check=(v,m='expectation failed')=>{if(!v)throw Error(m);};const eq=(a,b)=>check(JSON.stringify(a)===JSON.stringify(b),'state mismatch');
  const test=(id,fn)=>{try{fn();out.push({id,pass:true});}catch(e){out.push({id,pass:false,error:e.message});}};
@@ -83,6 +54,7 @@ function simulate(){
  test('explicit grant deny',()=>{denied([request('observe',[1])],fixture({decision:'deny'}),'DENY');denied([null],fixture({decision:'deny'}),'DENY');});
  test('wrong edition session or source denies',()=>{for(const overrides of [{edition:other},{session:'elsewhere'},{source:'different'}])denied([request('observe',[1],overrides)],undefined,'DENY');});
  test('operation missing from grant denies',()=>denied([request('observe',[1]),request('create',[1,1])],fixture({allowed:['observe']}),'DENY'));
+ test('UI-only actions not granted in composition pilot',()=>denied([request('inspect')],undefined,'DENY'));
  test('unknown operation and caller-supplied allow flag hold',()=>{denied([request('constructor')],undefined,'HOLD');denied([request('observe',[1],{allowed:true})],undefined,'HOLD');});
  test('invalid numeric arguments and arity hold',()=>{for(const a of [[0,1],[1,0],[1,1.5],[13,1],[1,1,1],['1',1]])denied([request('create',a)],undefined,'HOLD');denied([request('step',[1,1,0])],undefined,'HOLD');denied([request('rotate',[360001])],undefined,'HOLD');});
  test('bounded plan count and encoding',()=>{for(const p of ['', '{}','[]','x'.repeat(16385),JSON.stringify(Array(33).fill(request('observe',[1])))]){const x=run(p);eq(x.status,'HOLD');eq(x.attempts,0);}});

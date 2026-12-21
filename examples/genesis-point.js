@@ -1,7 +1,12 @@
-/* Kyle Alexander Steen — original project author. AI-assisted educational draft. */
+/* Kyle Alexander Steen — original project author. AI-assisted local point example. */
 (function(root){
 'use strict';
-function point(optIn,n){if(optIn!==true||!Number.isInteger(n)||n<0||n>3)return null;return {identifier:'example-origin',intrinsicDimension:0,coordinates:Array(n).fill(0)};}
-function mount(doc){const opt=doc.getElementById('observe'),n=doc.getElementById('dimensions'),out=doc.getElementById('result');function render(){const x=point(opt.checked,Number(n.value));out.textContent=x?'Origin: '+x.identifier+' | coordinates: ('+x.coordinates.join(', ')+') | intrinsic dimension: '+x.intrinsicDimension:'Closed model: no representation returned.';}opt.addEventListener('change',render);n.addEventListener('change',render);render();}
+const guardApi=typeof module==='object'&&module.exports?require('./genesis-guard.js'):root.terraGenesisGuard;
+const c=guardApi.createContract('public');
+function point(optIn,n){if(c.checkRequest(c.request('observe',[n]),c.fixture({consent:optIn})).status!=='PERMIT')return null;return {identifier:'example-origin',intrinsicDimension:0,coordinates:Array(n).fill(0)};}
+function mount(doc){const opt=doc.getElementById('observe'),n=doc.getElementById('dimensions'),out=doc.getElementById('result'),gate=c.createGate();opt.checked=false;
+ function render(){const enabled=opt.checked===true;if(!enabled){out.textContent='Closed model: no representation returned.';return;}const d=gate.authorize('observe',[Number(n.value)]);const x=d.status==='PERMIT'?point(true,Number(n.value)):null;out.textContent=x?'Origin: '+x.identifier+' | coordinates: ('+x.coordinates.join(', ')+') | intrinsic dimension: 0 | '+gate.status().remaining+' modeled units remaining.':d.status+' — '+d.reason.replaceAll('-',' ')+'. No representation returned.';}
+ opt.addEventListener('change',()=>{gate.enable(opt.checked===true);render();});n.addEventListener('change',render);render();
+ return {status:()=>gate.status()};}
 if(typeof module==='object'&&module.exports)module.exports={point,mount};else root.terraPoint={point,mount};
 })(globalThis);
