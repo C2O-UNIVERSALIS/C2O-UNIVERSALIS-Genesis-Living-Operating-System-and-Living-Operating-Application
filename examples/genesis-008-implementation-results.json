@@ -1,0 +1,183 @@
+{
+  "baselineHead": "a2897bfb46abacc68b5cd3abd585308daa79c680d991a9c10b80e1a403011f27",
+  "node": "v24.24.0",
+  "sourceBlobIdentifiers": {
+    "examples/dimension-avatar.js": "f2a62d709b8391b2d9fd3c4709ce00bb69fd3cd67ebdfe09e7c9817ac79143f8",
+    "examples/dimension-interaction.js": "f6816dd5ec063d7d8e328f62b30d93ec4bdea821d7a1e4e72923932b7026c4ef",
+    "examples/dimension-model.js": "b0431133be8f16cdcf4f82ffea1bd317de0d0e616019330d7f922354268a6445",
+    "examples/dimension-orientation.js": "35a27b37949f2425451cc1fd82e2be2f691cbb02bb788f6309d094c1f00cee40",
+    "examples/dimension-rig.js": "8df9d2e4b2e6fe50ec45acc2e4399d850655e230c5a7795c4baf83497463fb4c",
+    "examples/dimension-view.html": "ed554474b2fd5ea1d7f612b3e324956b8d094a6211bb913e08eb9fe7b4c6f602",
+    "examples/dimension-view.js": "3a76b3fd8d25261a600a2fcf1ab7bd2aea0d2dd13c1dec1d693d1e6f8d5e62a9",
+    "examples/genesis-005-simulation.cjs": "00496bb37a229bbca28c0a3284a389b2dfbbfc37f6c586293f3e21077fdaca9e",
+    "examples/genesis-006-simulation.cjs": "f7458bff5a4250a361ec57dfdc932a8faa49b879879340eb9eeae191dc4ff5fb",
+    "examples/genesis-007-simulation.cjs": "38fb8bad985849bb4acd1bef132a439d9e6bc6c972d0e3266838d21649a67ad8",
+    "examples/genesis-008-simulation.cjs": "ab2d4e6105d5936274e1ea27452278b32842f2a81ca230ff20b1229b24e3e2e3",
+    "examples/genesis-circle.js": "25940cd017b0d956d8dbc8b33013ee903d52c93dfd0da903ff9f8182b0a1c514",
+    "examples/genesis-guard.js": "cc982825eceb10f5b07c50964feabed02e520f16d823107dc6c93a48c5657985",
+    "examples/genesis-guardrail-simulation.cjs": "7fdeeb8ab2351c40f37c34b9941ef83778d6a15b046147e7d0cc8ffe6f93369c",
+    "examples/genesis-point.html": "bb7fd9b31e28da7f098a3d8144966c79fe771e776c2f2fa9692afec307828087",
+    "examples/genesis-point.js": "e4543414e613cc89835f8b1196348d9ef3ce0d7e3e793b5a42e955a7b55c1114",
+    "examples/verify_dimension_view.cjs": "49f5bf0f4a62708d3ae74fcdbd716f5dc3d8592fbfc101ecdf05a92b7edcfd25",
+    "examples/verify_genesis_alignment.cjs": "b78a7a368b6fb734b87cdc69c95b11d23375c6cd0c1b3a5260794b9a4f546021",
+    "examples/verify_genesis_circle.cjs": "a95fcb00e53adc8e06d914533f392551263366a674cd81cd70954f3f8b876cc1",
+    "examples/verify_genesis_point.cjs": "612abe475ab94685afd239d11557e85b4b05da3347ba825205da61754ff2fc77"
+  },
+  "sourceVerification": {
+    "checked": 20,
+    "mismatched": 0,
+    "method": "SHA-256 content or Git blob header+content matched pinned tree identifier"
+  },
+  "command": "node examples/verify_genesis_awareness.cjs",
+  "red": {
+    "exitCode": 1,
+    "assertion": "Terra circular coordinates must link to awareness",
+    "stage": "missing navigation before implementation"
+  },
+  "green": {
+    "exitCode": 0,
+    "edition": "public",
+    "scope": "integrated local synthetic awareness and mock interface",
+    "groups": 29,
+    "passed": 29,
+    "labels": 4,
+    "cueTypes": 3,
+    "summaryCells": 12,
+    "recordCap": 8,
+    "maxTick": 3,
+    "inspectionCost": 1,
+    "outcomes": [
+      {
+        "id": "coordinate labels agree with live GEN-007 stationary circle",
+        "pass": true
+      },
+      {
+        "id": "closed exercise denies read and leaves state unmodified",
+        "pass": true
+      },
+      {
+        "id": "multimodal finite summary of 12 declared cells with independent cue values",
+        "pass": true
+      },
+      {
+        "id": "missing data is UNKNOWN rather than absence",
+        "pass": true
+      },
+      {
+        "id": "conflicting declared values are retained and flagged",
+        "pass": true
+      },
+      {
+        "id": "exact duplicate fixture entry explicitly counted, not invented conflict",
+        "pass": true
+      },
+      {
+        "id": "mixed fresh and stale evidence: stale value excluded but count visible",
+        "pass": true
+      },
+      {
+        "id": "expired evidence STALE differs from UNKNOWN",
+        "pass": true
+      },
+      {
+        "id": "capacity excess holds entire summary, no silent truncation/debit",
+        "pass": true
+      },
+      {
+        "id": "invalid fixture cue holds with no mutation",
+        "pass": true
+      },
+      {
+        "id": "read and data snapshots are detached; original fixture preserved",
+        "pass": true
+      },
+      {
+        "id": "wrong edition, session and source deny",
+        "pass": true
+      },
+      {
+        "id": "all seven prohibited purposes refused",
+        "pass": true
+      },
+      {
+        "id": "unknown purpose, evidence, malformed schema and unsupported operation hold",
+        "pass": true
+      },
+      {
+        "id": "ungranted or stale synthetic authority denied/held by existing contract",
+        "pass": true
+      },
+      {
+        "id": "clock advancement costs one, max clock holds without change",
+        "pass": true
+      },
+      {
+        "id": "budget exhaustion preserves previous summary and allows free clear",
+        "pass": true
+      },
+      {
+        "id": "empty clear is permitted without falsely claiming applied result",
+        "pass": true
+      },
+      {
+        "id": "pause clears displayed result, refuses read and tick, explicit resume",
+        "pass": true
+      },
+      {
+        "id": "declined reset preserves state; confirmed reset restores clock/budget and clears presentation",
+        "pass": true
+      },
+      {
+        "id": "confirmed reset cannot grant opt-in",
+        "pass": true
+      },
+      {
+        "id": "local session isolation and detached receipt without cue data or history",
+        "pass": true
+      },
+      {
+        "id": "page links shared scripts, labeled controls and circle navigation",
+        "pass": true
+      },
+      {
+        "id": "UI starts closed, read exposes real synthetic statuses and debit",
+        "pass": true
+      },
+      {
+        "id": "UI fixture load decline preserves state and confirmation starts closed",
+        "pass": true
+      },
+      {
+        "id": "UI manual tick invalidates previous summary and refresh shows stale",
+        "pass": true
+      },
+      {
+        "id": "UI overload holds and preserves full budget without partial result",
+        "pass": true
+      },
+      {
+        "id": "UI exhaustion, free recovery, and confirmed reset",
+        "pass": true
+      },
+      {
+        "id": "UI pause clears representation and disables read",
+        "pass": true
+      }
+    ]
+  },
+  "regression": [
+    "examples/verify_genesis_point.cjs exit=0 Genesis point education: embeddings, denied views, invalid dimensions, copy independence, guard budget and mock DOM behavior passed",
+    "examples/verify_dimension_view.cjs exit=0 dimension + interaction prototype: GEN-002 checks retained; bounded entry, movement, marker, return, checkpoint, expiry, reset, two-surface avatar, reflection, scoped history, independent articulation, local guardrails, independent head yaw and directional observation passed",
+    "examples/verify_genesis_alignment.cjs exit=0 10/10",
+    "examples/verify_genesis_circle.cjs exit=0 25/25",
+    "examples/genesis-005-simulation.cjs exit=0 15/15",
+    "examples/genesis-006-simulation.cjs exit=0 16/16",
+    "examples/genesis-guardrail-simulation.cjs exit=0 23/23",
+    "GEN007-simulation edition=public exit=0 20/20",
+    "GEN008-simulation edition=public exit=0 22/22"
+  ],
+  "nativeBrowser": {
+    "status": "not verified in this checkpoint",
+    "reason": "Previous native Edge DevTools connection denied EACCES; no new native browser assertion. Mock DOM and static markup only."
+  }
+}
