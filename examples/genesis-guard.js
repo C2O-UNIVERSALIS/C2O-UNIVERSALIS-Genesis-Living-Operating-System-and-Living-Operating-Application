@@ -40,16 +40,33 @@ function checkRequest(r,g){
  // Only local UI closures use this meter. It is not an authenticated grant or hostile-code boundary.
  function createGate(limit=64){
   if(!integer(limit,1,64))throw Error('fixture budget');
-  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise');
+  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null;
   const recovery=new Set(['exit','cancel','neutral']);
-  function authorize(op,args){
-   // Bounded recovery operations may always be attempted on the local exercise; no new capability.
-   if(recovery.has(op)&&policy[op].valid(args)){last=decision('PERMIT','local-recovery');return {...last};}
-   last=checkRequest(request(op,args),fixture({consent,budget:limit}));
-   if(last.status==='PERMIT'){const cost=policy[op].cost;if(spent+cost>limit)last=decision('HOLD','budget-exhausted');else spent+=cost;}
-   return {...last};
+  const classify=(op,args)=>recovery.has(op)&&policy[op].valid(args)?decision('PERMIT','local-recovery'):checkRequest(request(op,args),fixture({consent,budget:limit}));
+  const remaining=()=>limit-spent;
+  function record(d,outcome,before){
+   last=d;receipt={evidence:'synthetic-local-fixture',decision:d.status,reason:d.reason,outcome,before,after:remaining(),charged:before-remaining()};
   }
-  return {authorize,enable:v=>{consent=v===true;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');},reset:()=>{spent=0;last=decision('HOLD','exercise-reset');},status:()=>({consent,spent,remaining:limit-spent,limit,...last})};
+  function reserve(operations){
+   let cost=0;
+   for(const [op,args] of operations){const d=classify(op,args);if(d.status!=='PERMIT')return d;if(!recovery.has(op))cost+=policy[op].cost;}
+   if(cost>remaining())return decision('HOLD','budget-exhausted');
+   spent+=cost;return decision('PERMIT',operations.length===1&&recovery.has(operations[0][0])?'local-recovery':'bounded-fixture');
+  }
+  const refused=d=>d.status==='DENY'?'refused':'held';
+  // Legacy authorization-only callers receive no claim of completed execution.
+  function authorize(op,args){const before=remaining(),d=reserve([[op,args]]);record(d,d.status==='PERMIT'?'not-attempted':refused(d),before);return {...d};}
+  function executeReserved(operations,action){
+   const before=remaining(),d=reserve(operations);
+   if(d.status!=='PERMIT'){record(d,refused(d),before);return false;}
+   try{const value=action();record(d,value===false||value==null?'not-applied':'applied',before);return value;}
+   catch(error){record(d,'not-confirmed',before);throw error;}
+  }
+  const execute=(op,args,action)=>executeReserved([[op,args]],action);
+  // Synchronous bounded two-component reservation. No partial charge on insufficient aggregate budget.
+  const executePair=(chestDelta,headDelta,action)=>executeReserved([['rotate',[chestDelta]],['rotate',[headDelta]]],action);
+  function reject(status,reason){if(status!=='HOLD'&&status!=='DENY')throw Error('invalid refusal');const d=decision(status,reason);record(d,refused(d),remaining());return false;}
+  return {authorize,execute,executePair,reject,enable:v=>{consent=v===true;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;},reset:()=>{spent=0;last=decision('HOLD','exercise-reset');receipt=null;},status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null})};
  }
  return {policy,fixture,checkRequest,request,createGate};
 }
