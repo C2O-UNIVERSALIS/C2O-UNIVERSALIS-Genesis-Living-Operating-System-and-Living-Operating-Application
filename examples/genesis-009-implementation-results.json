@@ -1,0 +1,316 @@
+{
+  "author": "Kyle Alexander Steen",
+  "date": "2026-12-21",
+  "node": "v24.24.0",
+  "baseline": "0d139f0ded5c82941b242c04080a9d6358970d0b5932cc283b43cca67631d963",
+  "implementation": {
+    "edition": "public",
+    "scope": "Existing Terra dimensional avatar runtime and mock DOM; local synthetic navigation",
+    "groups": 15,
+    "passed": 15,
+    "outcomes": [
+      {
+        "id": "closed interface has accessible cardinal controls and real live frame label",
+        "pass": true
+      },
+      {
+        "id": "Garden labels agree with the GEN-007 cardinal coordinate model",
+        "pass": true
+      },
+      {
+        "id": "four cardinal moves restore identity and local position with four units spent",
+        "pass": true
+      },
+      {
+        "id": "north increases model y and moves the map dot upward",
+        "pass": true
+      },
+      {
+        "id": "bounds refuse with unchanged position and accurate receipt",
+        "pass": true
+      },
+      {
+        "id": "explicit transfer restores independent surface positions and 90 degree display offset",
+        "pass": true
+      },
+      {
+        "id": "surface offsets do not rotate step vectors or automatically move",
+        "pass": true
+      },
+      {
+        "id": "3D view disables local controls and transfer; forced attempt cannot change surface",
+        "pass": true
+      },
+      {
+        "id": "checkpoint resumes 3D position after surface round trip; articulation neutralizes",
+        "pass": true
+      },
+      {
+        "id": "one remaining unit disables transfer and gate refuses forced transfer with no debit",
+        "pass": true
+      },
+      {
+        "id": "pause refuses movement and transfer without state change, resume restores access",
+        "pass": true
+      },
+      {
+        "id": "reset decline preserves frame and position; confirmation resets both surfaces and budget",
+        "pass": true
+      },
+      {
+        "id": "paused confirmed reset does not grant consent",
+        "pass": true
+      },
+      {
+        "id": "awareness cue reads leave actual navigation interface and budget unchanged",
+        "pass": true
+      },
+      {
+        "id": "separate page sessions do not share positions and navigation receipts",
+        "pass": true
+      }
+    ]
+  },
+  "implementationExit": 0,
+  "simulation": {
+    "edition": "public",
+    "scope": "GEN-009 candidate navigation harness using current Terra modules; local synthetic only",
+    "groups": 27,
+    "passed": 27,
+    "moveCost": 1,
+    "transferCost": 2,
+    "frames": {
+      "garden": 0,
+      "studio": 90000
+    },
+    "headChest": "view-local; neutral on reentry",
+    "outcomes": [
+      {
+        "id": "cardinal labels match live GEN-007 circle",
+        "pass": true
+      },
+      {
+        "id": "periodic aliases map to same unit vector",
+        "pass": true
+      },
+      {
+        "id": "display frame changes only representation",
+        "pass": true
+      },
+      {
+        "id": "four explicit moves return to same position and identity",
+        "pass": true
+      },
+      {
+        "id": "boundaries refuse out-of-range steps without changing state",
+        "pass": true
+      },
+      {
+        "id": "upper bounds are enforced by real model",
+        "pass": true
+      },
+      {
+        "id": "noncardinal or invalid angles cause no debit",
+        "pass": true
+      },
+      {
+        "id": "malformed vectors and request substitution cannot move avatar",
+        "pass": true
+      },
+      {
+        "id": "closed exercise refuses valid explicit movement",
+        "pass": true
+      },
+      {
+        "id": "scope mismatch denies edition session source",
+        "pass": true
+      },
+      {
+        "id": "all seven prohibited purposes refused",
+        "pass": true
+      },
+      {
+        "id": "invalid evidence and unknown purpose held",
+        "pass": true
+      },
+      {
+        "id": "ungranted and expired synthetic grants denied or held",
+        "pass": true
+      },
+      {
+        "id": "explicit transfer and return preserve independent local positions and identity",
+        "pass": true
+      },
+      {
+        "id": "same-surface and unknown transfers distinguished",
+        "pass": true
+      },
+      {
+        "id": "cannot transfer or issue 2D move while inside 3D",
+        "pass": true
+      },
+      {
+        "id": "3D movement maintains independent head and chest yaw",
+        "pass": true
+      },
+      {
+        "id": "leaving 3D retains position checkpoint, not an active articulation",
+        "pass": true
+      },
+      {
+        "id": "expiry returns to surface and keeps saved checkpoint",
+        "pass": true
+      },
+      {
+        "id": "move exhaustion holds next operation and recovery remains free",
+        "pass": true
+      },
+      {
+        "id": "transfer requires full cost and cannot be evaded by return",
+        "pass": true
+      },
+      {
+        "id": "active 3D view can exit at zero remaining budget",
+        "pass": true
+      },
+      {
+        "id": "pause exits active view and denies movement until resumed",
+        "pass": true
+      },
+      {
+        "id": "reset refusal preserves state and budget; confirmed reset starts closed",
+        "pass": true
+      },
+      {
+        "id": "GEN-008 cue reads do not trigger locomotion or share modeled budget",
+        "pass": true
+      },
+      {
+        "id": "detached source and state snapshots preserve identity and other exercises",
+        "pass": true
+      },
+      {
+        "id": "receipt distinguishes permitted but unapplied movement from applied movement",
+        "pass": true
+      }
+    ]
+  },
+  "simulationExit": 0,
+  "regression": [
+    {
+      "output": "Genesis point education: embeddings, denied views, invalid dimensions, copy independence, guard budget and mock DOM behavior passed",
+      "script": "verify_genesis_point.cjs",
+      "exit": 0
+    },
+    {
+      "output": "dimension + interaction prototype: GEN-002 checks retained; bounded entry, movement, marker, return, checkpoint, expiry, reset, two-surface avatar, reflection, scoped history, independent articulation, local guardrails, independent head yaw and directional observation passed",
+      "script": "verify_dimension_view.cjs",
+      "exit": 0
+    },
+    {
+      "groups": 10,
+      "passed": 10,
+      "script": "verify_genesis_alignment.cjs",
+      "checks": null,
+      "status": null,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "groups": 25,
+      "passed": 25,
+      "script": "verify_genesis_circle.cjs",
+      "checks": null,
+      "status": null,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "groups": 29,
+      "passed": 29,
+      "script": "verify_genesis_awareness.cjs",
+      "checks": null,
+      "status": null,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "groups": 12,
+      "passed": 12,
+      "script": "genesis-004-simulation.cjs",
+      "checks": null,
+      "status": null,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "groups": 15,
+      "passed": 15,
+      "script": "genesis-005-simulation.cjs",
+      "checks": null,
+      "status": null,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "groups": 16,
+      "passed": 16,
+      "script": "genesis-006-simulation.cjs",
+      "checks": null,
+      "status": null,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "groups": 20,
+      "passed": 20,
+      "script": "genesis-007-simulation.cjs",
+      "checks": null,
+      "status": null,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "groups": 22,
+      "passed": 22,
+      "script": "genesis-008-simulation.cjs",
+      "checks": null,
+      "status": null,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "groups": 27,
+      "passed": 25,
+      "script": "genesis-alignment-simulation.cjs",
+      "checks": null,
+      "status": null,
+      "failures": [
+        {
+          "id": "GEN-006/paired preflight remaining 2",
+          "pass": false,
+          "error": "Expected values to be strictly equal:\n\ntrue !== false\n"
+        },
+        {
+          "id": "GEN-006/paired preflight remaining 3",
+          "pass": false,
+          "error": "Expected values to be strictly equal:\n\ntrue !== false\n"
+        }
+      ],
+      "exit": 1
+    },
+    {
+      "groups": 23,
+      "passed": 23,
+      "script": "genesis-guardrail-simulation.cjs",
+      "checks": null,
+      "status": null,
+      "failures": [],
+      "exit": 0
+    }
+  ],
+  "regressionScriptsPassed": 11,
+  "regressionScriptsExecuted": 12,
+  "nativeBrowserAcceptance": "not run",
+  "qualification": "Mock DOM and model evidence only; historical alignment comparison mismatch retained; no independent assurance."
+}
