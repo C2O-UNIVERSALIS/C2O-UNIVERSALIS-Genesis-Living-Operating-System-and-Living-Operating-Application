@@ -66,8 +66,9 @@ GEN-010 remains pending. The proposed Terra Construction Cycle 001 follows compl
 | FGR-060 | Principle lineage, bounded inheritance and continuity | [Research](examples/foundational-genesis/fgr-060.md) · [Simulation](examples/foundational-genesis/fgr-060-simulation.md) · [Implementation](examples/foundational-genesis/fgr-060-implementation.md) |
 | FGR-061 | Demonstrated competence and autonomy-preserving support | [Research](examples/foundational-genesis/fgr-061.md) · [Simulation](examples/foundational-genesis/fgr-061-simulation.md) · [Implementation](examples/foundational-genesis/fgr-061-implementation.md) |
 | FGR-062 | Voluntary assistance and non-coercive initiation | [Research](examples/foundational-genesis/fgr-062.md)  · [Simulation](examples/foundational-genesis/fgr-062-simulation.md) · [Implementation](examples/foundational-genesis/fgr-062-implementation.md) |
+| FGR-063 | Non-harm and defensive containment | [Research](examples/foundational-genesis/fgr-063.md) |
 
-Current foundation inquiry: **FGR-062 — Love Inducement** (research, simulation and bounded runtime verification recorded; interdisciplinary gaps remain open; FGR-063 source pending). The table is a selected Love research checkpoint, not a claim that every numbered foundation topic has been completed.
+Current foundation inquiry: **FGR-063 — Love Attacks** (research-only non-harm and defensive containment; simulation pending). The table is a selected Love research checkpoint, not a claim that every numbered foundation topic has been completed.
 
 ## Current verification and acceptance
 
