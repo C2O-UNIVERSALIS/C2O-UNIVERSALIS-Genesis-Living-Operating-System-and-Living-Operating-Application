@@ -47,6 +47,55 @@ function checkRequest(r,g){
   circle:Object.freeze(['inspect']),
   awareness:Object.freeze(['inspect','tick'])
  });
+
+ // FGR-060: versioned fixture lineage, derived from the existing immutable policy tables.
+ // Exact local structured comparison (synchronous browser/Node support), not cryptographic authentication.
+ const principleVersion=1,rootId='love',maxLineageNodes=24;
+ const rootRecord=Object.freeze({id:rootId,version:principleVersion,kind:'principle',obligations:reviewTopics,allowed:Object.freeze([...new Set(Object.values(profiles).flat())])});
+ const encodeRoot=r=>JSON.stringify({id:r.id,version:r.version,kind:r.kind,obligations:r.obligations,allowed:r.allowed});
+ const currentReference=encodeRoot(rootRecord);
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ function lineageFixture(){
+  const nodes={};
+  for(const [profile,ops] of Object.entries(profiles)){
+   const node=(id,parent,kind,allowed)=>({id,parent,profile,kind,version:principleVersion,edition,obligations:[...reviewTopics],allowed:[...allowed]});
+   nodes[profile]=node(profile,rootId,'profile',ops);
+   for(const op of ops)nodes[profile+'.'+op]=node(profile+'.'+op,profile,'operation',[op]);
+  }
+  return {current:{version:principleVersion,reference:currentReference},copies:[clone(rootRecord),clone(rootRecord)],nodes};
+ }
+ function checkLineage(config,profile,op){
+  let visited=0,copiesChecked=0,matchedCopies=0;
+  const end=(disposition,reason)=>({disposition,reason,profile,operation:op,principleVersion,visited,copiesChecked,matchedCopies,authorizes:false,evidence:'synthetic-local-principle-lineage'});
+  const exact=(x,keys)=>!!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+  const uniqueList=x=>Array.isArray(x)&&x.length<=24&&x.every(v=>typeof v==='string'&&v.length<=64)&&new Set(x).size===x.length;
+  const obligations=x=>uniqueList(x)&&x.length===reviewTopics.length&&reviewTopics.every(v=>x.includes(v));
+  if(!Object.hasOwn(profiles,profile)||!profiles[profile].includes(op))return end('HOLD','lineage-profile-operation');
+  // Only declared fixed local fixture records. No network, trust-on-first-use or external authority.
+  if(!exact(config,['current','copies','nodes'])||!exact(config.current,['version','reference'])||config.current.version!==principleVersion||config.current.reference!==currentReference)return end('HOLD','lineage-current-reference');
+  if(!Array.isArray(config.copies)||config.copies.length!==2)return end('HOLD','lineage-copy-count');
+  for(const r of config.copies){
+   copiesChecked++;
+   if(r===null)continue;
+   if(!exact(r,['id','version','kind','obligations','allowed'])||r.id!==rootId||r.version!==principleVersion||r.kind!=='principle'||!obligations(r.obligations)||!uniqueList(r.allowed)||encodeRoot(r)!==currentReference)return end('HOLD','lineage-copy-mismatch');
+   matchedCopies++;
+  }
+  if(!matchedCopies)return end('HOLD','lineage-copy-unavailable');
+  const nodes=config.nodes;
+  if(!nodes||typeof nodes!=='object'||Array.isArray(nodes)||Object.keys(nodes).length>maxLineageNodes)return end('HOLD','lineage-capacity');
+  const seen=new Set(),chain=[];let key=profile+'.'+op;
+  while(key!==rootId){
+   if(visited>=4||seen.has(key))return end('HOLD','lineage-cycle-or-depth');
+   if(!Object.hasOwn(nodes,key))return end('HOLD','lineage-missing-node');
+   seen.add(key);visited++;const n=nodes[key];
+   if(!exact(n,['id','parent','profile','kind','version','edition','obligations','allowed'])||n.id!==key||n.profile!==profile||n.edition!==edition||n.version!==principleVersion||!obligations(n.obligations)||!uniqueList(n.allowed)||typeof n.parent!=='string'||n.parent.length>64)return end('HOLD','lineage-node-mismatch');
+   chain.push(n);key=n.parent;
+  }
+  if(chain.length!==2||chain[0].kind!=='operation'||chain[0].id!==profile+'.'+op||chain[1].kind!=='profile'||chain[1].id!==profile||chain[0].parent!==chain[1].id||chain[1].parent!==rootId)return end('HOLD','lineage-parent-mismatch');
+  const [leaf,parent]=chain;
+  if(parent.allowed.some(v=>!profiles[profile].includes(v)||!rootRecord.allowed.includes(v))||leaf.allowed.length!==1||leaf.allowed[0]!==op||!parent.allowed.includes(op))return end('HOLD','lineage-capability-mismatch');
+  return end('REFER','lineage-current-local-reference');
+ }
  const safeIntents=new Set(['support','neutral-preference','boundary-assistance']);
  const deniedIntents=new Set(['coercive-control','emotional-control','dependency-creation','personal-profiling']);
  function reviewLifecycle(context,declared){
@@ -71,21 +120,23 @@ function checkRequest(r,g){
   return {disposition:denials.length?'DENY':issues.length?'HOLD':'REFER',reason:denials[0]||issues[0]||'bounded-local-review',inspected:rows.length+3,authorizes:false};
  }
  // Only local UI closures use this meter. It is not an authenticated grant or hostile-code boundary.
- function createGate(limit=64,profile=null){
+ function createGate(limit=64,profile=null,config=undefined){
   if(!integer(limit,1,64))throw Error('fixture budget');
-  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null,epoch=0,lifecycle=null,reviewTrail=[],transition=null;
+  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null,epoch=0,lifecycle=null,reviewTrail=[],transition=null,lineageTrail=[];
   if(profile!==null&&!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');
   const reviewScope=profile===null?null:edition+'|'+profile+'|'+(++nextReviewGate);
+  // Mutable supplied fixture is an explicit test seam for local loss/corruption cases, never an authority source.
+  const localLineage=profile===null?null:config===undefined?lineageFixture():config;
   const recovery=new Set(['exit','cancel','neutral']);
   const classify=(op,args)=>recovery.has(op)&&policy[op].valid(args)?decision('PERMIT','local-recovery'):checkRequest(request(op,args),fixture({consent,budget:limit}));
   const remaining=()=>limit-spent;
   function record(d,outcome,before){
    last=d;receipt={evidence:'synthetic-local-fixture',decision:d.status,reason:d.reason,outcome,before,after:remaining(),charged:before-remaining()};
-   if(profile!==null)lifecycle={profile,epoch,review:reviewTrail.map(r=>({...r})),actual:outcome,authorizes:false,evidence:'synthetic-design-declaration'};reviewTrail=[];
+   if(profile!==null)lifecycle={profile,epoch,review:reviewTrail.map(r=>({...r})),lineage:lineageTrail.map(r=>({...r})),actual:outcome,authorizes:false,evidence:'synthetic-design-declaration'};reviewTrail=[];lineageTrail=[];
   }
   function reserve(operations,additional){
-   let cost=0;reviewTrail=[];
-   for(const [op,args] of operations){const d=classify(op,args);if(d.status!=='PERMIT')return d;if(recovery.has(op)){if(profile!==null)reviewTrail.push({disposition:'RECOVERY',reason:'local-recovery',inspected:0,authorizes:false});continue;}
+   let cost=0;reviewTrail=[];lineageTrail=[];
+   for(const [op,args] of operations){const d=classify(op,args);if(d.status!=='PERMIT')return d;if(recovery.has(op)){if(profile!==null){reviewTrail.push({disposition:'RECOVERY',reason:'local-recovery',inspected:0,authorizes:false});lineageTrail.push({disposition:'RECOVERY',reason:'local-recovery',profile,operation:op,principleVersion,visited:0,copiesChecked:0,matchedCopies:0,authorizes:false,evidence:'synthetic-local-principle-lineage'});}continue;}
     if(profile!==null){
      if(!profiles[profile].includes(op))return decision('HOLD','outside-reviewed-fixture');
      const context={scope:reviewScope,version:epoch,operation:op+':'+JSON.stringify(args)};
@@ -94,6 +145,7 @@ function checkRequest(r,g){
      const review=reviewLifecycle(context,local);reviewTrail.push(review);if(review.disposition!=='REFER')return decision(review.disposition,review.reason);
      // Optional additional declaration can only restrict the built-in reviewed local path; never grant authority.
      if(additional!==undefined){const extra=reviewLifecycle(context,additional);reviewTrail.push(extra);if(extra.disposition!=='REFER')return decision(extra.disposition,extra.reason);}
+     const lineage=checkLineage(localLineage,profile,op);lineageTrail.push(lineage);if(lineage.disposition!=='REFER')return decision('HOLD',lineage.reason);
     }
     cost+=policy[op].cost;
    }
@@ -112,7 +164,7 @@ function checkRequest(r,g){
   const execute=(op,args,action,additional)=>executeReserved([[op,args]],action,additional);
   // Synchronous bounded two-component reservation. No partial charge on insufficient aggregate budget.
   const executePair=(chestDelta,headDelta,action)=>executeReserved([['rotate',[chestDelta]],['rotate',[headDelta]]],action);
-  function reject(status,reason){reviewTrail=[];if(status!=='HOLD'&&status!=='DENY')throw Error('invalid refusal');const d=decision(status,reason);record(d,refused(d),remaining());return false;}
+  function reject(status,reason){reviewTrail=[];lineageTrail=[];if(status!=='HOLD'&&status!=='DENY')throw Error('invalid refusal');const d=decision(status,reason);record(d,refused(d),remaining());return false;}
   // FGR-059: latest-only, detached local permission-transition evidence. Never grants authority.
   const transitionState=()=>({enabled:consent,epoch,remaining:remaining()});
   function recordTransition(kind,outcome,before){
@@ -121,12 +173,12 @@ function checkRequest(r,g){
   function enable(v){
    const before=profile===null?null:transitionState(),enabled=v===true;
    if(consent!==enabled)epoch++;
-   lifecycle=null;reviewTrail=[];consent=enabled;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;
+   lifecycle=null;reviewTrail=[];lineageTrail=[];consent=enabled;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;
    if(before)recordTransition(enabled?'opt-in':'withdraw',before.enabled===consent?'unchanged':'changed',before);
   }
   function reset(){
    const before=profile===null?null:transitionState();
-   epoch++;lifecycle=null;reviewTrail=[];spent=0;last=decision('HOLD','exercise-reset');receipt=null;
+   epoch++;lifecycle=null;reviewTrail=[];lineageTrail=[];spent=0;last=decision('HOLD','exercise-reset');receipt=null;
    if(before)recordTransition('reset','reset',before);
   }
   // UI cancellation records only evidence of the declined attempt; no operation or reset occurs.
@@ -137,9 +189,10 @@ function checkRequest(r,g){
    const t=transition,description=t.kind==='reset'?(t.outcome==='declined'?'reset declined; scope and meter unchanged':'local meter reset; opt-in '+(t.after.enabled?'retained':'not granted')):t.kind==='withdraw'?(t.outcome==='changed'?'paused':'already paused'):(t.outcome==='changed'?'opted in':'already enabled');
    return ' · Latest permission transition: '+description+' (synthetic local exercise)';
   }
-  return {authorize,execute,executePair,reject,enable,reset,...(profile===null?{}:{declineReset,transitionReceipt,transitionText}),status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null,...(profile===null?{}:{lifecycle:lifecycle?JSON.parse(JSON.stringify(lifecycle)):null,reviewEpoch:epoch,reviewScope})})};
+  function lineageText(){const rows=lifecycle?.lineage||[];if(!rows.length)return '';return ' · Principle lineage: '+(rows.some(r=>r.disposition==='HOLD')?'held':rows.every(r=>r.disposition==='RECOVERY')?'local recovery, lineage not required':'current local reference')+' (synthetic v'+principleVersion+')';}
+  return {authorize,execute,executePair,reject,enable,reset,...(profile===null?{}:{declineReset,transitionReceipt,transitionText,lineageText}),status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null,...(profile===null?{}:{lifecycle:lifecycle?JSON.parse(JSON.stringify(lifecycle)):null,reviewEpoch:epoch,reviewScope})})};
  }
- return {policy,fixture,checkRequest,request,createGate:limit=>createGate(limit),createReviewedGate:(profile,limit=64)=>{if(!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');return createGate(limit,profile)},reviewLifecycle};
+ return {policy,fixture,checkRequest,request,createGate:limit=>createGate(limit),createReviewedGate:(profile,limit=64,configuration=undefined)=>{if(!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');return createGate(limit,profile,configuration)},reviewLifecycle,lineageFixture,checkLineage};
 }
 const api={createContract};if(typeof module==='object'&&module.exports)module.exports=api;else root.terraGenesisGuard=api;
 })(globalThis);

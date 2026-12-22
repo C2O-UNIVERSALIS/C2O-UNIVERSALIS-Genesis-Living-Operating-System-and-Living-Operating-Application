@@ -18,7 +18,7 @@ function createExercise(edition,limit=64){
  function clear(){return g.execute('cancel',[],()=>{if(selected===null)return false;selected=null;return true;});}
  function enable(v){if(v!==true)selected=null;g.enable(v===true);}
  function reset(confirmed){if(confirmed!==true)return g.declineReset();selected=null;g.reset();return true;}
- return {select,clear,enable,reset,transitionReceipt:()=>g.transitionReceipt(),transitionText:()=>g.transitionText(),snapshot:()=>({source:copy(source),selection:copy(selected),guard:g.status()})};
+ return {select,clear,enable,reset,transitionReceipt:()=>g.transitionReceipt(),transitionText:()=>g.transitionText()+g.lineageText(),snapshot:()=>({source:copy(source),selection:copy(selected),guard:g.status()})};
 }
 
 function mount(doc,edition){

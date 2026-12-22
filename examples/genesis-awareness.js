@@ -33,7 +33,7 @@ function createExercise(edition,scenario='basic',limit=64){
  function clear(){return g.execute('cancel',[],()=>{if(!latest)return false;latest=null;return true;});}
  function enable(v){if(v!==true)latest=null;g.enable(v===true);}
  function reset(confirmed){if(confirmed!==true)return g.declineReset();tick=0;latest=null;g.reset();return true;}
- return {read,advance,clear,enable,reset,transitionReceipt:()=>g.transitionReceipt(),transitionText:()=>g.transitionText(),snapshot:()=>({source:copy(source),records:copy(records),tick,latest:copy(latest),guard:g.status()})};
+ return {read,advance,clear,enable,reset,transitionReceipt:()=>g.transitionReceipt(),transitionText:()=>g.transitionText()+g.lineageText(),snapshot:()=>({source:copy(source),records:copy(records),tick,latest:copy(latest),guard:g.status()})};
 }
 
 const titles=Object.freeze({basic:'Basic cues',conflict:'Conflicting cues',duplicate:'Duplicate cue',mixed:'Mixed expiry',overload:'Overloaded fixture',invalid:'Invalid fixture'});
