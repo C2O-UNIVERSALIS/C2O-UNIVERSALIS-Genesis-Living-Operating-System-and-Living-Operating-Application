@@ -1,0 +1,50 @@
+# Kyle Alexander Steen — original project founder and research author.
+# Bounded development regression only; no independent or release certification.
+name: Genesis bounded regression (Public education)
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    # Run only owner-repository PR code; never use pull_request_target.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHECKED_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out exact requested revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.CHECKED_REVISION }}
+          persist-credentials: false
+      - name: Setup Python 3.12
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Setup Node.js 24
+        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Run explicit inventory and retain raw evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
+          python -B verification/verify.py --expected-commit "$CHECKED_REVISION" --out "$EVIDENCE_ROOT/regression"
+      - name: Retain scoped report and raw stdout/stderr
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: genesis-public-bounded-regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-evidence
+          if-no-files-found: warn
+          retention-days: 14
