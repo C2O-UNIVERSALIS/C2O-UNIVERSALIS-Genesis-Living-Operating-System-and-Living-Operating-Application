@@ -2,7 +2,7 @@
 
 Kyle Alexander Steen · Founder and original research author · AI-assisted draft · Unsigned
 
-This working index organizes a community shade project. Each discipline supplies one question. The questions are proposals for investigation. No field results are claimed.
+These are subjects of knowledge within [Genesis](genesis-foundation.md), not separate governing architectures. This working index organizes a community shade project. Each discipline supplies one question. The questions are proposals for investigation. No field results are claimed.
 
 | Subject | Named alchemy | Question |
 |---|---|---|
