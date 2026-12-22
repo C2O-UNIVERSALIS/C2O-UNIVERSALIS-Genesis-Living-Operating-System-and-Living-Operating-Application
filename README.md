@@ -1,6 +1,6 @@
 # C2O-UNIVERSALIS: Genesis — Public Edition
 
-<img src="branding/emblem.png" alt="C2O-UNIVERSALIS emblem: interlocking indigo and jade forms" width="160" height="160">
+<img src="branding/emblem.png" alt="C2O-UNIVERSALIS Genesis emblem: gold origin star centered within indigo and jade diamond forms" width="160" height="160">
 
 **Living Operating System and Living Operating Application**
 
@@ -100,7 +100,7 @@ This public edition contains educational examples and public-facing research rec
 
 ### Public concepts and earlier educational work
 
-[Proposed visual identity and emblem standards](branding/IDENTITY.md)
+[Genesis visual identity and emblem standards](branding/IDENTITY.md)
 
 [Proposed Terra direction](docs/terra-vision.md) · [Avatar naming and registration proposal](docs/avatar-registration.md)
 
