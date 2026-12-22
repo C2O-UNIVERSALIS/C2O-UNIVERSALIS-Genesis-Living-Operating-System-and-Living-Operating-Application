@@ -59,9 +59,9 @@ GEN-010 remains pending. The proposed Terra Construction Cycle 001 follows compl
 | FGR-059 | Voluntary disengagement and scoped revocation | [Research](examples/foundational-genesis/fgr-059.md) · [Simulation](examples/foundational-genesis/fgr-059-simulation.md) · [Implementation](examples/foundational-genesis/fgr-059-implementation.md) |
 | FGR-060 | Principle lineage, bounded inheritance and continuity | [Research](examples/foundational-genesis/fgr-060.md) · [Simulation](examples/foundational-genesis/fgr-060-simulation.md) · [Implementation](examples/foundational-genesis/fgr-060-implementation.md) |
 | FGR-061 | Demonstrated competence and autonomy-preserving support | [Research](examples/foundational-genesis/fgr-061.md) · [Simulation](examples/foundational-genesis/fgr-061-simulation.md) · [Implementation](examples/foundational-genesis/fgr-061-implementation.md) |
-| FGR-062 | Voluntary assistance and non-coercive initiation | [Research](examples/foundational-genesis/fgr-062.md) (simulation pending) |
+| FGR-062 | Voluntary assistance and non-coercive initiation | [Research](examples/foundational-genesis/fgr-062.md)  · [Simulation](examples/foundational-genesis/fgr-062-simulation.md) |
 
-Current foundation inquiry: **FGR-062 — Love Inducement** (conceptual research recorded; simulation next). The table is a selected Love research checkpoint, not a claim that every numbered foundation topic has been completed.
+Current foundation inquiry: **FGR-062 — Love Inducement** (research and simulation recorded; implementation review next). The table is a selected Love research checkpoint, not a claim that every numbered foundation topic has been completed.
 
 ## Current verification and acceptance
 

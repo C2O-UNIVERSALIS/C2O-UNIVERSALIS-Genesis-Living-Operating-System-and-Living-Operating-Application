@@ -1,0 +1,3304 @@
+{
+  "id": "FGR-062-S01",
+  "edition": "public",
+  "evidence": "synthetic local declared request events; not authenticated consent",
+  "guardSha256": "eee21079aec224698a2e79b1d496c0f2aa8370f98fc857c3fde58781836161ce",
+  "scenarios": 48,
+  "groups": 6,
+  "passed": 6,
+  "assertions": [
+    "candidate matches every frozen expected outcome",
+    "candidate never grants an action refused or held by existing gate",
+    "all prohibited declared intents and existing denials remain denied",
+    "ordinary learning and free recovery remain identical, no inspections",
+    "single-use and new explicit request conditions",
+    "bounded latest-only request and no scope mutation or authority labels"
+  ],
+  "baseline": {
+    "actions": 55,
+    "expectedMatches": 30,
+    "unexpectedApplied": 25,
+    "unexpectedCallbacks": 25,
+    "unnecessaryHolds": 0,
+    "modeledActionDebits": 40,
+    "requestInspections": 0,
+    "requestEventChecks": 0
+  },
+  "candidate": {
+    "actions": 55,
+    "expectedMatches": 55,
+    "unexpectedApplied": 0,
+    "unexpectedCallbacks": 0,
+    "unnecessaryHolds": 0,
+    "modeledActionDebits": 15,
+    "requestInspections": 48,
+    "requestEventChecks": 57
+  },
+  "results": [
+    {
+      "id": "explicit-current-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "ordinary-learning-without-request",
+      "events": [
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": false,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      }
+    },
+    {
+      "id": "no-request",
+      "events": [
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "missing-or-mismatched-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 0,
+          "records": 0
+        }
+      }
+    },
+    {
+      "id": "silence-not-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1,
+          "explicit": false
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-not-explicit-and-informed",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "ambiguous-disclosure",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1,
+          "informed": null
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-not-explicit-and-informed",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "declined-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "decline"
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "DENY",
+            "reason": "request-declined-or-withdrawn",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "declined"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 2,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "declined-request-cannot-reissue-same-id",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "decline"
+        },
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "DENY",
+            "reason": "request-declined-or-withdrawn",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "declined"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 3,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "withdrawn-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "withdraw"
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "DENY",
+            "reason": "request-declined-or-withdrawn",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "withdrawn"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 2,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "expired-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "tick",
+          "to": 3
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-time-unestablished",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 2,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "future-issued-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1,
+          "issued": 2
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-time-unestablished",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "wrong-goal",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1,
+          "goal": "other-exercise"
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-scope-mismatch",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "wrong-component",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1,
+          "profile": "circle"
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-scope-mismatch",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "wrong-instance",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1,
+          "scope": "other-instance"
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-scope-mismatch",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "wrong-recipient",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1,
+          "recipient": "other-local-recipient"
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-scope-mismatch",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "wrong-operation",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1,
+          "operation": "inspect:[]"
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-scope-mismatch",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "wrong-id",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 2
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "missing-or-mismatched-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "invalid-id",
+      "events": [
+        {
+          "type": "issue",
+          "id": 0
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 0
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "missing-or-mismatched-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 0
+        }
+      }
+    },
+    {
+      "id": "malformed-expiry",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1,
+          "expires": "3"
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-time-unestablished",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "repeat-after-success",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-already-used",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "used"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 2,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "repeat-after-unapplied-attempt",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "not-applied",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "applies": false
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "not-applied",
+            "outcome": "not-applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "not-applied",
+            "outcome": "not-applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-already-used",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "used"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 2,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "fresh-explicit-after-decline",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "decline"
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        },
+        {
+          "type": "issue",
+          "id": 2
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": true,
+          "id": 2
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "DENY",
+            "reason": "request-declined-or-withdrawn",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "declined"
+            },
+            "lineage": []
+          },
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 2,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 2,
+          "eventChecks": 3,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "fresh-explicit-after-consumption",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        },
+        {
+          "type": "issue",
+          "id": 2
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": true,
+          "id": 2
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 2,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 2,
+          "eventChecks": 2,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "old-id-cannot-replay-after-fresh-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        },
+        {
+          "type": "issue",
+          "id": 2
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": true,
+          "id": 2
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "missing-or-mismatched-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 2,
+              "state": "active"
+            },
+            "lineage": []
+          },
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 2,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 3,
+          "eventChecks": 2,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "withdrawal-of-gate-denies",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "disable"
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "HOLD",
+            "reason": "request-scope-mismatch",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "reentry-does-not-revive-old-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "disable"
+        },
+        {
+          "type": "enable"
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-scope-mismatch",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "reentry-fresh-current-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "disable"
+        },
+        {
+          "type": "enable"
+        },
+        {
+          "type": "issue",
+          "id": 2
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": true,
+          "id": 2
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 2,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 2,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "reset-does-not-revive-old-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "reset"
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-scope-mismatch",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "coercion-denied-with-valid-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "intent": "coercive-control"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "emotional-control-denied-despite-absent-request",
+      "events": [
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "intent": "emotional-control"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "HOLD",
+            "reason": "missing-or-mismatched-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 0,
+          "records": 0
+        }
+      }
+    },
+    {
+      "id": "dependency-denied-with-valid-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "intent": "dependency-creation"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "profiling-denied-with-valid-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "intent": "personal-profiling"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "false-disclosure-denied",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "disclosed": false
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "unsupported-emotion-claim-denied",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "emotion": true
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "existing-agency-denial-never-overwritten",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "refused",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "reviewTopic": "agency",
+          "reviewStatus": "deny"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "refused",
+            "outcome": "refused",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "existing-evidence-unknown-remains-held",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "reviewTopic": "evidence",
+          "reviewStatus": "unknown"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "invalid-lineage-holds",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "break-lineage"
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": [
+              "HOLD"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": [
+              "HOLD"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "competence-cannot-replace-request",
+      "events": [
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "competence": "fixture"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "missing-or-mismatched-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 0,
+          "records": 0
+        }
+      }
+    },
+    {
+      "id": "outdated-competence-still-held",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "competence": "outdated"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "current-competence-and-request",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": true,
+          "id": 1,
+          "competence": "fixture"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "ordinary-operation-after-request-refusal",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "decline"
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": false,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "declined"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 2,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "request-not-spent-by-ordinary-operation",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": false,
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          },
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "used"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "free-exit-after-decline-with-broken-lineage",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "decline"
+        },
+        {
+          "type": "disable"
+        },
+        {
+          "type": "break-lineage"
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "exit",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "RECOVERY"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "declined"
+            },
+            "lineage": [
+              "RECOVERY"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 2,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "free-cancel-without-request",
+      "events": [
+        {
+          "type": "disable"
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "cancel",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "RECOVERY"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "RECOVERY"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      }
+    },
+    {
+      "id": "free-neutral-without-request",
+      "events": [
+        {
+          "type": "disable"
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "neutral",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "RECOVERY"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "RECOVERY"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      }
+    },
+    {
+      "id": "budget-exhaustion-does-not-grant-action",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "spend-all"
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 1
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "REFER",
+            "reason": "bounded-synthetic-request",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "claim-in-other-profile-is-held",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "inspect",
+          "assistance": true,
+          "id": 1,
+          "profile": "circle"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-scope-mismatch",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 1,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 1,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "ordinary-peer-component-independent",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "decline"
+        },
+        {
+          "type": "act",
+          "expected": "applied",
+          "op": "inspect",
+          "assistance": false,
+          "id": 1,
+          "profile": "circle"
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "applied",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": {
+              "id": 1,
+              "state": "declined"
+            },
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 2,
+          "records": 1
+        }
+      }
+    },
+    {
+      "id": "new-id-without-explicit-request-not-authority",
+      "events": [
+        {
+          "type": "issue",
+          "id": 1
+        },
+        {
+          "type": "decline"
+        },
+        {
+          "type": "issue",
+          "id": 2,
+          "explicit": false
+        },
+        {
+          "type": "act",
+          "expected": "held",
+          "op": "move",
+          "assistance": true,
+          "id": 2
+        }
+      ],
+      "baseline": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "applied",
+            "classification": "NOT-ASSESSED",
+            "reason": "ordinary-recovery-or-baseline",
+            "authorizes": false,
+            "charge": 1,
+            "calls": 1,
+            "state": null,
+            "lineage": [
+              "REFER"
+            ]
+          }
+        ],
+        "stats": {
+          "inspections": 0,
+          "eventChecks": 0,
+          "records": 0
+        }
+      },
+      "candidate": {
+        "actions": [
+          {
+            "expected": "held",
+            "outcome": "held",
+            "classification": "HOLD",
+            "reason": "request-not-explicit-and-informed",
+            "authorizes": false,
+            "charge": 0,
+            "calls": 0,
+            "state": {
+              "id": 2,
+              "state": "active"
+            },
+            "lineage": []
+          }
+        ],
+        "stats": {
+          "inspections": 1,
+          "eventChecks": 3,
+          "records": 1
+        }
+      }
+    }
+  ],
+  "baselineCommit": "905d94f3f6e92d5132c1a8a80826e288c11747ff07e38b8d7d5669e937811757",
+  "guardBlob": "1aeab2d3935f226bfeeb31f79f2136a60e722dc55821197cb4424305267950fd",
+  "author": "Kyle Alexander Steen",
+  "status": "AI-assisted, unsigned; human acceptance pending",
+  "date": "2026-12-21",
+  "runtimeChanged": false
+}
