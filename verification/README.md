@@ -1,0 +1,23 @@
+# Genesis — reproducible educational verification
+
+Kyle Alexander Steen — original project founder and research author. AI-assisted, unsigned, unaccepted · 22 December 2026 (Central).
+
+This record covers the Public educational edition only. The preceding PR #1 head was `7e7583a0d3c01fcdad3046bd1ee430ae41dd511cdfd302ed51b6ceb89786c4d3` on `prototype/terra-public-demo-v01`. [Review inventory](REVIEW-INVENTORY.csv) records its 138 changed paths with provisional review lanes. [Manifest](manifest.json) records 34 exact scoped input Git blobs and the 15 current root Node verification scripts. Path and test inventory do not establish complete file review or research qualification. No other edition's method, data, or private evidence is included.
+
+## Reproduce
+
+Use Python 3.12 and Node.js 24 in a clean Git checkout. No product-specific external dependency is needed for this bounded Node/mock regression lane. From repository root choose a new output directory outside Git:
+```sh
+python -B verification/verify.py --expected-commit "$(git rev-parse HEAD)" --out /tmp/genesis-public-evidence
+```
+Manifest pins are historical; the clean-checkout mode records actual input hashes at the tested revision. Baseline-snapshot mode verifies exact archived input blobs and is not a Git checkout claim. Explicit script inventory, source/tool fingerprints, complete sequential runs in isolated disposable copies, nonzero exits/timeouts, and raw log hashes provide scoped reproducibility. Missing required files, an incorrect revision, modified tracked tree, inventory mismatch or missing dependencies block verification. Unexpected mutations and outputs in disposable copies fail. This is not a hostile-code sandbox or independent attestation.
+
+[Workflow](../.github/workflows/genesis-regression.yml) uses pinned official Actions revisions, exact requested owner-repository PR revision against main, read-only permissions and no persisted checkout credentials. Ubuntu 24.04 with Python 3.12.x and Node 24.x; patch versions are recorded. Artifacts are retained for 14 days; no merge rule or release permission changes. A committed definition alone is not an executed CI check.
+
+## Evidence and limits
+
+[Local baseline evidence](LOCAL-BASELINE-EVIDENCE.json) contains scoped matching source blobs, recorded new tooling hashes, command logs and negative controls. Linux, Python 3.12.16 and Node 24.24.0: 15/15 Node scripts and 10/10 harness tests; 16 command checks exited zero. Separate disposable synthetic Git checkout mode passed; incorrect revision and missing input were blocked before execution. This is local development verification, not GitHub Actions evidence.
+
+Prior fictional historical research executions require their own exact revisions and input protocols; the manifest excludes historical replay candidates from current regression. Native-browser acceptance, accessibility, rights, security/privacy, independent source and test verification and personal acceptance remain open. Fictional educational behavior is not physical, psychological or medical evidence, real identity/permission, operational security or authorization. No military, weapons, nuclear development, coercion, harm or destructive application. No merge, deployment, adoption, license, or signing.
+
+Independent reviewer: inspect the actual pinned source and test oracle, rerun from a clean checkout, challenge missing/extra/duplicate checks and output mutations, report exact evidence and limitations. No approval or release inference from test count.
