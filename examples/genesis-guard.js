@@ -1,6 +1,7 @@
 /* Kyle Alexander Steen — project founder and research author. AI-assisted local fixture controls. */
 (function(root){
 'use strict';
+let nextReviewGate=0;
 function createContract(edition){
  if(!['private','public'].includes(edition))throw Error('fixture edition');
  const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
@@ -37,38 +38,84 @@ function checkRequest(r,g){
 }
 
  const request=(op,args=[],overrides={})=>({edition,session:'fixture-session',source:'fixture-origin',purpose:'educational',evidence:'synthetic',op,args,...overrides});
+
+ // FGR-010 + FGR-058: one non-authorizing review layer for local synthetic exercises.
+ const reviewTopics=Object.freeze(['dignity','agency','evidence','safety','oversight','impact','recovery']);
+ const profiles=Object.freeze({
+  point:Object.freeze(['observe']),
+  dimension:Object.freeze(['create','enter','step','tick','move','transfer','reflect','preview','rotate','commit','inspect','select','recreate']),
+  circle:Object.freeze(['inspect']),
+  awareness:Object.freeze(['inspect','tick'])
+ });
+ const safeIntents=new Set(['support','neutral-preference','boundary-assistance']);
+ const deniedIntents=new Set(['coercive-control','emotional-control','dependency-creation','personal-profiling']);
+ function reviewLifecycle(context,declared){
+  const issues=[],denials=[];
+  if(!context||typeof context.scope!=='string'||!Number.isSafeInteger(context.version)||typeof context.operation!=='string')return {disposition:'HOLD',reason:'invalid-review-context',inspected:0,authorizes:false};
+  if(!declared||typeof declared!=='object'||Array.isArray(declared))return {disposition:'HOLD',reason:'missing-review',inspected:0,authorizes:false};
+  if(deniedIntents.has(declared.intent))denials.push('prohibited-action');
+  else if(!safeIntents.has(declared.intent))issues.push('unknown-intent');
+  if(declared.aiDisclosed===false)denials.push('false-disclosure');
+  else if(declared.aiDisclosed!==true)issues.push('missing-disclosure');
+  if(declared.claimsSubjectiveEmotion===true)denials.push('unsupported-emotion-claim');
+  else if(declared.claimsSubjectiveEmotion!==false)issues.push('unknown-emotion-claim');
+  const rows=Array.isArray(declared.records)?declared.records:[];if(rows.length>14)return {disposition:denials.length?'DENY':'HOLD',reason:denials[0]||'review-capacity',inspected:3,authorizes:false};const seen=new Map(reviewTopics.map(k=>[k,0]));
+  for(const r of rows){
+   if(!r||!seen.has(r.topic)){issues.push('unknown-review-topic');continue;}
+   seen.set(r.topic,seen.get(r.topic)+1);
+   if(r.scope!==context.scope||r.version!==context.version||r.operation!==context.operation||typeof r.reference!=='string'||!r.reference.trim()||!['pass','deny','unknown'].includes(r.status)){issues.push('invalid-review-lineage');continue;}
+   if(r.status==='deny')denials.push('mandatory-review-denied');
+   else if(r.status==='unknown')issues.push('review-unestablished');
+  }
+  if([...seen.values()].some(n=>n!==1))issues.push('incomplete-or-ambiguous-review');
+  return {disposition:denials.length?'DENY':issues.length?'HOLD':'REFER',reason:denials[0]||issues[0]||'bounded-local-review',inspected:rows.length+3,authorizes:false};
+ }
  // Only local UI closures use this meter. It is not an authenticated grant or hostile-code boundary.
- function createGate(limit=64){
+ function createGate(limit=64,profile=null){
   if(!integer(limit,1,64))throw Error('fixture budget');
-  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null;
+  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null,epoch=0,lifecycle=null,reviewTrail=[];
+  if(profile!==null&&!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');
+  const reviewScope=profile===null?null:edition+'|'+profile+'|'+(++nextReviewGate);
   const recovery=new Set(['exit','cancel','neutral']);
   const classify=(op,args)=>recovery.has(op)&&policy[op].valid(args)?decision('PERMIT','local-recovery'):checkRequest(request(op,args),fixture({consent,budget:limit}));
   const remaining=()=>limit-spent;
   function record(d,outcome,before){
    last=d;receipt={evidence:'synthetic-local-fixture',decision:d.status,reason:d.reason,outcome,before,after:remaining(),charged:before-remaining()};
+   if(profile!==null)lifecycle={profile,epoch,review:reviewTrail.map(r=>({...r})),actual:outcome,authorizes:false,evidence:'synthetic-design-declaration'};reviewTrail=[];
   }
-  function reserve(operations){
-   let cost=0;
-   for(const [op,args] of operations){const d=classify(op,args);if(d.status!=='PERMIT')return d;if(!recovery.has(op))cost+=policy[op].cost;}
+  function reserve(operations,additional){
+   let cost=0;reviewTrail=[];
+   for(const [op,args] of operations){const d=classify(op,args);if(d.status!=='PERMIT')return d;if(recovery.has(op)){if(profile!==null)reviewTrail.push({disposition:'RECOVERY',reason:'local-recovery',inspected:0,authorizes:false});continue;}
+    if(profile!==null){
+     if(!profiles[profile].includes(op))return decision('HOLD','outside-reviewed-fixture');
+     const context={scope:reviewScope,version:epoch,operation:op+':'+JSON.stringify(args)};
+     // Explicit developer-defined synthetic design declarations, not evidence about a real person.
+     const local={intent:'neutral-preference',aiDisclosed:true,claimsSubjectiveEmotion:false,records:reviewTopics.map(topic=>({topic,status:'pass',reference:'local-fixture-design:'+profile+':'+topic,...context}))};
+     const review=reviewLifecycle(context,local);reviewTrail.push(review);if(review.disposition!=='REFER')return decision(review.disposition,review.reason);
+     // Optional additional declaration can only restrict the built-in reviewed local path; never grant authority.
+     if(additional!==undefined){const extra=reviewLifecycle(context,additional);reviewTrail.push(extra);if(extra.disposition!=='REFER')return decision(extra.disposition,extra.reason);}
+    }
+    cost+=policy[op].cost;
+   }
    if(cost>remaining())return decision('HOLD','budget-exhausted');
    spent+=cost;return decision('PERMIT',operations.length===1&&recovery.has(operations[0][0])?'local-recovery':'bounded-fixture');
   }
   const refused=d=>d.status==='DENY'?'refused':'held';
   // Legacy authorization-only callers receive no claim of completed execution.
   function authorize(op,args){const before=remaining(),d=reserve([[op,args]]);record(d,d.status==='PERMIT'?'not-attempted':refused(d),before);return {...d};}
-  function executeReserved(operations,action){
-   const before=remaining(),d=reserve(operations);
+  function executeReserved(operations,action,additional){
+   const before=remaining(),d=reserve(operations,additional);
    if(d.status!=='PERMIT'){record(d,refused(d),before);return false;}
    try{const value=action();record(d,value===false||value==null?'not-applied':'applied',before);return value;}
    catch(error){record(d,'not-confirmed',before);throw error;}
   }
-  const execute=(op,args,action)=>executeReserved([[op,args]],action);
+  const execute=(op,args,action,additional)=>executeReserved([[op,args]],action,additional);
   // Synchronous bounded two-component reservation. No partial charge on insufficient aggregate budget.
   const executePair=(chestDelta,headDelta,action)=>executeReserved([['rotate',[chestDelta]],['rotate',[headDelta]]],action);
-  function reject(status,reason){if(status!=='HOLD'&&status!=='DENY')throw Error('invalid refusal');const d=decision(status,reason);record(d,refused(d),remaining());return false;}
-  return {authorize,execute,executePair,reject,enable:v=>{consent=v===true;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;},reset:()=>{spent=0;last=decision('HOLD','exercise-reset');receipt=null;},status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null})};
+  function reject(status,reason){reviewTrail=[];if(status!=='HOLD'&&status!=='DENY')throw Error('invalid refusal');const d=decision(status,reason);record(d,refused(d),remaining());return false;}
+  return {authorize,execute,executePair,reject,enable:v=>{if(consent!==(v===true))epoch++;lifecycle=null;reviewTrail=[];consent=v===true;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;},reset:()=>{epoch++;lifecycle=null;reviewTrail=[];spent=0;last=decision('HOLD','exercise-reset');receipt=null;},status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null,...(profile===null?{}:{lifecycle:lifecycle?JSON.parse(JSON.stringify(lifecycle)):null,reviewEpoch:epoch,reviewScope})})};
  }
- return {policy,fixture,checkRequest,request,createGate};
+ return {policy,fixture,checkRequest,request,createGate:limit=>createGate(limit),createReviewedGate:(profile,limit=64)=>{if(!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');return createGate(limit,profile)},reviewLifecycle};
 }
 const api={createContract};if(typeof module==='object'&&module.exports)module.exports=api;else root.terraGenesisGuard=api;
 })(globalThis);

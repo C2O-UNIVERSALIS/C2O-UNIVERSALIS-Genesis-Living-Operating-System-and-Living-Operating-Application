@@ -8,7 +8,7 @@ const source=Object.freeze({id:'unit-circle-educational-fixture',radius:1,eviden
 const copy=x=>JSON.parse(JSON.stringify(x));
 // Static educational coordinates only. Reuse shared synthetic inspection and free local recovery.
 function createExercise(edition,limit=64){
- const c=guardApi.createContract(edition),{request,fixture,checkRequest}=c,g=c.createGate(limit);let selected=null;
+ const c=guardApi.createContract(edition),{request,fixture,checkRequest}=c,g=c.createReviewedGate('circle',limit);let selected=null;
  function select(angle,r=request('inspect',[])){
   const d=checkRequest(r,fixture({consent:g.status().consent}));if(d.status!=='PERMIT')return g.reject(d.status,d.reason);
   if(r.op!=='inspect')return g.reject('HOLD','unsupported-coordinate-operation');

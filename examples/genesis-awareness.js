@@ -12,7 +12,7 @@ const scenarios=Object.freeze({basic,conflict:Object.freeze([...basic,cue('e','e
 function createExercise(edition,scenario='basic',limit=64){
  const c=guardApi.createContract(edition),{request,fixture,checkRequest}=c;
  if(!Object.hasOwn(scenarios,scenario))throw Error('unknown fixed fixture');
- const g=c.createGate(limit),records=scenarios[scenario];let tick=0,latest=null;
+ const g=c.createReviewedGate('awareness',limit),records=scenarios[scenario];let tick=0,latest=null;
  function valid(r){return labels.includes(r.label)&&types.includes(r.type)&&typeof r.id==='string'&&typeof r.value==='string'&&Number.isSafeInteger(r.expires)&&r.expires>=1&&r.expires<=MAX_TICK;}
  function pre(op,r){const d=checkRequest(r,fixture({consent:g.status().consent}));if(d.status!=='PERMIT')return g.reject(d.status,d.reason);if(r.op!==op)return g.reject('HOLD','unsupported-awareness-operation');return true;}
  function read(r=request('inspect',[])){
