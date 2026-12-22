@@ -59,6 +59,12 @@ jobs:
         run: |
           set -euo pipefail
           node verification/totality_safeguard_pilot.cjs --edition public --expected-commit "$CHECKED_REVISION" --out "$RUNNER_TEMP/genesis-evidence/totality-pilot.json"
+      - name: Run shared synthetic review contract vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
+          node verification/contracts/review_adapter.cjs --expected-commit "$CHECKED_REVISION" --out "$EVIDENCE_ROOT/review-js.json"
       - name: Retain scoped report and raw stdout/stderr
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0

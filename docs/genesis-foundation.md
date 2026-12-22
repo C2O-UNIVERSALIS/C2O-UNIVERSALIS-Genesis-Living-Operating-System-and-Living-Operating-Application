@@ -56,6 +56,10 @@ node verification/totality_safeguard_pilot.cjs --edition public --expected-commi
 
 The workflow runs this separate research pilot after the existing regression inventory and retains its JSON report. The previous IA-01/VVAR-01 manifests, historical pins, prior failure records and held lanes remain intact. A successful test does not establish an independent security or privacy assessment.
 
+## Shared review contract pilot
+
+[Research specification, fixture evidence and independent-review handoff](../verification/contracts/README.md). Restricted synthetic JSON review envelopes are checked at all eight advancement levels; referral never authorizes operations. This verification-only pilot does not change the existing runtime or resolve independent assurance.
+
 ## Continuity
 - [Subjects of knowledge](subjects.md) retain original subject and research identifiers.
 - [Earlier educational classification fixture](../examples/taxonomy.html) is historical v1: its labels Alchemy and Kineses are not the current architecture's Alchemies and Kinetics. No automatic semantic equivalence, silent record migration or status upgrade. Maturgies stays HOLD in the fixture.

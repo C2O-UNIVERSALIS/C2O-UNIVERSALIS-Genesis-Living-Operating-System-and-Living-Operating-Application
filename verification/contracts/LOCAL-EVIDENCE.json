@@ -1,0 +1,20 @@
+{
+  "scope": "disposable local synthetic Git fixture, not a remote PR head",
+  "fixture_revision": "2eccec00f9bfeb3af0d37ddb9c9a12dfb81583ec2432a8a6da4f210573adb9b3",
+  "fixture_digest": "55d955ebef0fcfa8bf0016d8ec8cad9b276e3021761c31d4fc7b9e0a5d5f9f42",
+  "vectors_per_runtime": 328,
+  "counts": {
+    "REFER": 24,
+    "DENY": 88,
+    "HOLD": 216
+  },
+  "runtimes": [
+    "v24.24.0"
+  ],
+  "report_sha256": [
+    "3aa007bb3a47d1b429b9a7e78ad7f5ede6f213a951138e3fdbd921382fbaf496"
+  ],
+  "all_expected_matched": true,
+  "authorizes_operation_count": 0,
+  "prior_harness_negative_controls": "Wrong expected commit failed without creating a report."
+}
