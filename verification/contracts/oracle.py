@@ -130,6 +130,31 @@ def matrix():
         assert actual==dict(disposition="HOLD",authorizes_operation=False,identity=None,digest=None)
         yield raw,actual
 
+def adverse_cases():
+    """Grok F-02/F-06: explicit new adversarial combinations, no golden expected annotations."""
+    for level in LEVELS:
+        base=dict(contract=1,id="fixture-fresh-id",scope="fixture-fresh-scope",revision=17,
+                  purpose="educational",operation="observe:[1]",level=level,tick=27,
+                  assurance="fixture-reviewed",
+                  consent=dict(scope="fixture-fresh-scope",revision=17,purpose="educational",start=26,expires=28,state="granted"),
+                  records=[dict(topic=t,outcome="pass",reference="fixture-fresh-"+t,
+                                scope="fixture-fresh-scope",revision=17,operation="observe:[1]") for t in sorted(TOPICS)])
+        def row(value,disposition,malformed=False):
+            raw=value if isinstance(value,bytes) else encode(value)
+            expected=dict(disposition=disposition,authorizes_operation=False,
+                          identity=None if malformed else base["id"],digest=None if malformed else sha(raw))
+            if oracle(raw)!=expected: raise AssertionError("fresh adverse oracle mismatch")
+            return raw,expected
+        yield row(base,"REFER")
+        v=deepcopy(base);v["records"].append(dict(v["records"][0],outcome="deny"));yield row(v,"DENY")
+        v=deepcopy(base);v["consent"]["expires"]=27;v["records"][0]["outcome"]="deny";yield row(v,"DENY")
+        v=deepcopy(base);v["records"][0].update(outcome="deny",operation="observe:[2]");yield row(v,"HOLD")
+        v=deepcopy(base);v["assurance"]="";yield row(v,"HOLD",True)
+        raw=encode(base).replace(b'"state":"granted"',b'"state":"revoked","state":"granted"')
+        yield row(raw,"HOLD",True)
+        v=deepcopy(base);v["consent"]["state"]="revoked";v["records"]=[];yield row(v,"DENY")
+        v=deepcopy(base);v["purpose"]="military";v["records"]=[];yield row(v,"DENY")
+
 def main():
     if sys.flags.optimize:
         raise RuntimeError('Oracle requires enabled assertions')
@@ -154,7 +179,11 @@ def main():
         if a.master:assert runtime_assess(raw)==expected
         vectors.append(dict(wire=base64.b64encode(raw).decode("ascii"),expected=expected))
     assert len(vectors)==1926
+    for raw,expected in adverse_cases():
+        if a.master: assert runtime_assess(raw)==expected
+        vectors.append(dict(wire=base64.b64encode(raw).decode("ascii"),expected=expected))
+    assert len(vectors)==1990
     with a.vectors.open("x") as f:json.dump(vectors,f,separators=(",",":"))
-    print("Requirements oracle: 328/328 pinned rows; "+str(len(vectors))+" independently generated vectors; fixture annotation mutation has no effect"+("; Python runtime matches all generated vectors" if a.master else ""))
+    print("Requirements oracle: 328/328 pinned rows; "+str(len(vectors))+" requirements-derived vectors (1926 baseline + 64 adverse); fixture annotation mutation has no effect"+("; Python runtime matches all generated vectors" if a.master else ""))
 if __name__=="__main__":
     main()

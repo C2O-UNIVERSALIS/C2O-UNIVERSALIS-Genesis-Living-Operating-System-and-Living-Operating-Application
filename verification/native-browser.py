@@ -46,6 +46,16 @@ async def qualify(origin):
             if not paths: raise AssertionError("public pages missing")
             for path in paths:
                 page=await page_at("examples/"+path.name)
+                if path.name=="terra-demo.html":
+                    # Explicit educational interaction: all six timeline states,
+                    # including withdrawal, late record and incomplete claim.
+                    await page.locator("#subject").select_option(index=1)
+                    if not (await page.locator("#question").inner_text()).strip():raise AssertionError("subject selection missing")
+                    for index,answer in enumerate(("4 shaded seats","4 shaded seats","2 shaded seats","Count unknown","Count unknown","Review required")):
+                        await page.locator("#record").select_option(index=index)
+                        if await page.locator("#answer").inner_text()!=answer:raise AssertionError("wrong educational timeline response")
+                        if not (await page.locator("#evidence").inner_text()).strip():raise AssertionError("missing evidence explanation")
+                    print("Native Chromium: six public educational timeline interactions passed")
                 result=await page.evaluate("""async () => ({
                    local:localStorage.length,session:sessionStorage.length,
                    cookie:document.cookie,db:(await indexedDB.databases()).length

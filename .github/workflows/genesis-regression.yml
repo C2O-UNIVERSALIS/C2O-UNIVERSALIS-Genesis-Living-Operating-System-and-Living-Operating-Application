@@ -30,6 +30,7 @@ jobs:
         with:
           ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
           persist-credentials: false
+          fetch-depth: 0
       - name: Verify exact event commit before executing repository code
         shell: bash
         run: |
@@ -79,18 +80,51 @@ jobs:
           EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
           python -B verification/contracts/oracle.py --report "$EVIDENCE_ROOT/review-js.json" --expected-commit "$CHECKED_REVISION" --vectors "$RUNNER_TEMP/genesis-oracle-vectors.json"  | tee "$EVIDENCE_ROOT/oracle-python.txt"
           node verification/contracts/oracle-check.cjs "$RUNNER_TEMP/genesis-oracle-vectors.json" | tee "$EVIDENCE_ROOT/oracle-js.txt"
+      - name: Exercise public boundary planted-pattern controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          node verification/public-boundary-test.cjs | tee "$RUNNER_TEMP/genesis-evidence/public-boundary-controls.txt"
       - name: Scan tracked public content and browser boundary
         shell: bash
         run: |
           set -euo pipefail
           node verification/public-boundary.cjs "$CHECKED_REVISION" | tee "$RUNNER_TEMP/genesis-evidence/public-boundary.txt"
-      - name: Retain scoped report and raw stdout/stderr
+      - name: Scan reachable public text-blob history
+        shell: bash
+        run: |
+          set -euo pipefail
+          node verification/public-boundary.cjs "$CHECKED_REVISION" --history | tee "$RUNNER_TEMP/genesis-evidence/public-history.txt"
+      - name: Challenge evidence inventory and bounded advancement model
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B verification/evidence-manifest.py --self-test | tee "$RUNNER_TEMP/genesis-evidence/evidence-manifest-controls.txt"
+          python -B verification/advancement-model.py | tee "$RUNNER_TEMP/genesis-evidence/advancement-model.txt"
+      - name: Bind and verify evidence bytes at exact run identity
+        id: evidence_manifest
         if: always()
+        shell: bash
+        env:
+          PRECEDING_JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python -B verification/evidence-manifest.py --directory "$RUNNER_TEMP/genesis-evidence" --edition public --expected-commit "$CHECKED_REVISION" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --job-status "$PRECEDING_JOB_STATUS"
+          python -B verification/evidence-manifest.py --verify --directory "$RUNNER_TEMP/genesis-evidence" --edition public --expected-commit "$CHECKED_REVISION" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --job-status "$PRECEDING_JOB_STATUS"
+      - name: Screen all candidate public artifact files before upload
+        id: public_evidence_scan
+        if: ${{ always() && steps.evidence_manifest.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node verification/public-boundary.cjs "$CHECKED_REVISION" --artifact "$RUNNER_TEMP/genesis-evidence"
+      - name: Retain scoped report and raw stdout/stderr
+        if: ${{ always() && steps.evidence_manifest.outcome == 'success' && steps.public_evidence_scan.outcome == 'success' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: genesis-public-bounded-regression-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/genesis-evidence
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
   native-browser:

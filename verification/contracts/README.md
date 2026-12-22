@@ -66,3 +66,8 @@ Independent reviewers should reproduce at the exact final revision, independentl
 ## Requirements-derived oracle (2026-12-22)
 
 `oracle.py` derives 328 normalized results from serialized inputs, without reading the fixture expectations or importing the runtime decision tables. Changing fixture annotations in memory does not change its derivation. It separately constructs 1,920 category combinations plus six malformed-wire cases. `oracle-check.cjs` challenges the JavaScript adapter; the private Python adapter is additionally challenged with `--master`. The public oracle is test-only and imports no private runtime. CI retains summaries; vectors are synthetic, temporary, and never an authorization. These are **same-author development tests**, not independent review or proof of the completeness of the requirements. Independent reviewers must derive their own expectations and challenge assumptions, precedence and malformed-wire handling at the final exact commit.
+
+
+### Grok F-02/F-06 — focused adverse combinations
+
+The existing 1,926 requirement-derived cases are preserved; 64 additional cases (eight per level) exercise duplicate conflicting scoped evidence, simultaneous consent expiry and denial, wrong-operation denial, structurally invalid assurance, nested duplicate keys, revoked consent with missing evidence, prohibited purpose with foreign consent, and complete current review. Each expected disposition is specified separately from the oracle and all 1,990 outputs must be non-authorizing. The original 328 golden rows, normalized digest and historical qualification pins remain unchanged. This is additional same-author development evidence, not organizational independence.
