@@ -54,6 +54,8 @@ GEN-010 remains pending. The proposed Terra Construction Cycle 001 follows compl
 
 [Interdisciplinary learning](examples/interdisciplinary-research.md). Prior research remains intact; subject-specific evidence gaps are not treated as completed findings.
 
+[Complementary foundations learning note](examples/interdisciplinary-research.md) — scoped composition verification, not empirical human or physical claims.
+
 ## Foundational Genesis — Love research
 
 | Investigation | Focus | Records |
@@ -71,7 +73,7 @@ Current foundation inquiry: **FGR-062 — Love Inducement** (research, simulatio
 
 Snapshot: **21 December 2026 (Central)**, FGR-061 implementation.
 
-- Latest local Node verification: 55/55 assistance runtime outcomes, 7/7 assertion groups and 11/11 Terra verification scripts passed in this edition. [Implementation results](examples/foundational-genesis/fgr-062-implementation-results.json).
+- Latest local Node verification: 55/55 assistance runtime outcomes, 7/7 assertion groups and 12/12 Terra verification scripts passed in this edition. [Implementation results](examples/foundational-genesis/fgr-062-implementation-results.json).
 - Evidence is bounded and synthetic, including mock-DOM checks; the latest changes have not received native-browser/accessibility acceptance or independent assurance. Prior native-browser reports apply only to their recorded revisions. Actual resource/energy/usage savings are unmeasured.
 - Draft PR #1 remains open and unmerged. Broader regression, security/privacy and accessibility evaluation, rights/legal review and Kyle's personal acceptance/signature remain outstanding. No production deployment or operational adoption is authorized.
 
@@ -86,7 +88,7 @@ Get-ChildItem -Filter 'verify*.cjs' | Where-Object Name -In @(
   'verify_genesis_awareness.cjs', 'verify_genesis_circle.cjs',
   'verify_genesis_competence.cjs', 'verify_genesis_lineage.cjs',
   'verify_genesis_love.cjs', 'verify_genesis_navigation.cjs',
-  'verify_genesis_point.cjs', 'verify_genesis_transition.cjs'
+  'verify_genesis_point.cjs', 'verify_genesis_transition.cjs', 'verify_love_composition.cjs'
 ) | Sort-Object Name | ForEach-Object {
   node $_.FullName
   if ($LASTEXITCODE -ne 0) { throw "Verification failed: $($_.Name)" }
