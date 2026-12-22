@@ -32,8 +32,8 @@ function createExercise(edition,scenario='basic',limit=64){
  function advance(r=request('tick',[])){if(!pre('tick',r))return false;if(tick>=MAX_TICK)return g.reject('HOLD','clock-limit');return g.execute('tick',[],()=>{tick++;latest=null;return true;});}
  function clear(){return g.execute('cancel',[],()=>{if(!latest)return false;latest=null;return true;});}
  function enable(v){if(v!==true)latest=null;g.enable(v===true);}
- function reset(confirmed){if(confirmed!==true)return false;tick=0;latest=null;g.reset();return true;}
- return {read,advance,clear,enable,reset,snapshot:()=>({source:copy(source),records:copy(records),tick,latest:copy(latest),guard:g.status()})};
+ function reset(confirmed){if(confirmed!==true)return g.declineReset();tick=0;latest=null;g.reset();return true;}
+ return {read,advance,clear,enable,reset,transitionReceipt:()=>g.transitionReceipt(),transitionText:()=>g.transitionText(),snapshot:()=>({source:copy(source),records:copy(records),tick,latest:copy(latest),guard:g.status()})};
 }
 
 const titles=Object.freeze({basic:'Basic cues',conflict:'Conflicting cues',duplicate:'Duplicate cue',mixed:'Mixed expiry',overload:'Overloaded fixture',invalid:'Invalid fixture'});
@@ -52,7 +52,7 @@ function mount(doc,edition){
   }
   e('aw-result').textContent=message||(s.latest?'Synthetic summary at tick '+s.latest.tick+'. Missing information is not verified absence.':g.consent?'Inspect the fixture to produce a bounded summary.':'Closed local exercise. Enable to inspect invented cues.');
   e('aw-status').textContent=r?r.decision+' — '+r.reason.replaceAll('-',' ')+' · '+r.outcome.replaceAll('-',' ')+' · '+r.charged+' modeled units charged · synthetic fixture':g.status+' — '+g.reason.replaceAll('-',' ');
-  e('aw-budget').textContent=g.remaining+' / '+g.limit+' modeled units remaining (awareness exercise only)';
+  e('aw-status').textContent+=ui.transitionText();e('aw-budget').textContent=g.remaining+' / '+g.limit+' modeled units remaining (awareness exercise only)';
  }
  const confirm=message=>doc.defaultView?.confirm?.(message)===true;
  e('aw-enabled').checked=false;e('aw-fixture').value='basic';
@@ -62,7 +62,7 @@ function mount(doc,edition){
  e('aw-tick').addEventListener('click',()=>{const ok=ui.advance();render(ok?'Manual clock advanced. Inspect again for current evidence.':'Clock advance held or refused.');});
  e('aw-clear').addEventListener('click',()=>{const ok=ui.clear();render(ok?'Summary cleared without a modeled charge.':'No current summary to clear.');});
  e('aw-reset').addEventListener('click',()=>{if(!ui.reset(confirm('Reset this local awareness exercise? The summary, manual clock and modeled budget will reset.'))){render('Reset cancelled. Exercise state preserved.');return;}render('Awareness exercise reset.');});
- render();return {snapshot:()=>ui.snapshot()};
+ render();return {transitionReceipt:()=>ui.transitionReceipt(),snapshot:()=>ui.snapshot()};
 }
 const api={createExercise,mount};if(typeof module==='object'&&module.exports)module.exports=api;else root.terraGenesisAwareness=api;
 })(globalThis);

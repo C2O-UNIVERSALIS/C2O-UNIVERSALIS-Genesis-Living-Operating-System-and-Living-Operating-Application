@@ -73,7 +73,7 @@ function checkRequest(r,g){
  // Only local UI closures use this meter. It is not an authenticated grant or hostile-code boundary.
  function createGate(limit=64,profile=null){
   if(!integer(limit,1,64))throw Error('fixture budget');
-  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null,epoch=0,lifecycle=null,reviewTrail=[];
+  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null,epoch=0,lifecycle=null,reviewTrail=[],transition=null;
   if(profile!==null&&!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');
   const reviewScope=profile===null?null:edition+'|'+profile+'|'+(++nextReviewGate);
   const recovery=new Set(['exit','cancel','neutral']);
@@ -113,7 +113,31 @@ function checkRequest(r,g){
   // Synchronous bounded two-component reservation. No partial charge on insufficient aggregate budget.
   const executePair=(chestDelta,headDelta,action)=>executeReserved([['rotate',[chestDelta]],['rotate',[headDelta]]],action);
   function reject(status,reason){reviewTrail=[];if(status!=='HOLD'&&status!=='DENY')throw Error('invalid refusal');const d=decision(status,reason);record(d,refused(d),remaining());return false;}
-  return {authorize,execute,executePair,reject,enable:v=>{if(consent!==(v===true))epoch++;lifecycle=null;reviewTrail=[];consent=v===true;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;},reset:()=>{epoch++;lifecycle=null;reviewTrail=[];spent=0;last=decision('HOLD','exercise-reset');receipt=null;},status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null,...(profile===null?{}:{lifecycle:lifecycle?JSON.parse(JSON.stringify(lifecycle)):null,reviewEpoch:epoch,reviewScope})})};
+  // FGR-059: latest-only, detached local permission-transition evidence. Never grants authority.
+  const transitionState=()=>({enabled:consent,epoch,remaining:remaining()});
+  function recordTransition(kind,outcome,before){
+   if(profile!==null)transition={scope:reviewScope,profile,kind,outcome,before,after:transitionState(),authorizes:false,evidence:'synthetic-local-transition'};
+  }
+  function enable(v){
+   const before=profile===null?null:transitionState(),enabled=v===true;
+   if(consent!==enabled)epoch++;
+   lifecycle=null;reviewTrail=[];consent=enabled;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;
+   if(before)recordTransition(enabled?'opt-in':'withdraw',before.enabled===consent?'unchanged':'changed',before);
+  }
+  function reset(){
+   const before=profile===null?null:transitionState();
+   epoch++;lifecycle=null;reviewTrail=[];spent=0;last=decision('HOLD','exercise-reset');receipt=null;
+   if(before)recordTransition('reset','reset',before);
+  }
+  // UI cancellation records only evidence of the declined attempt; no operation or reset occurs.
+  function declineReset(){recordTransition('reset','declined',transitionState());return false;}
+  function transitionReceipt(){return transition?JSON.parse(JSON.stringify(transition)):null;}
+  function transitionText(){
+   if(!transition)return '';
+   const t=transition,description=t.kind==='reset'?(t.outcome==='declined'?'reset declined; scope and meter unchanged':'local meter reset; opt-in '+(t.after.enabled?'retained':'not granted')):t.kind==='withdraw'?(t.outcome==='changed'?'paused':'already paused'):(t.outcome==='changed'?'opted in':'already enabled');
+   return ' · Latest permission transition: '+description+' (synthetic local exercise)';
+  }
+  return {authorize,execute,executePair,reject,enable,reset,...(profile===null?{}:{declineReset,transitionReceipt,transitionText}),status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null,...(profile===null?{}:{lifecycle:lifecycle?JSON.parse(JSON.stringify(lifecycle)):null,reviewEpoch:epoch,reviewScope})})};
  }
  return {policy,fixture,checkRequest,request,createGate:limit=>createGate(limit),createReviewedGate:(profile,limit=64)=>{if(!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');return createGate(limit,profile)},reviewLifecycle};
 }

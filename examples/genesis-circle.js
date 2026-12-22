@@ -17,8 +17,8 @@ function createExercise(edition,limit=64){
  }
  function clear(){return g.execute('cancel',[],()=>{if(selected===null)return false;selected=null;return true;});}
  function enable(v){if(v!==true)selected=null;g.enable(v===true);}
- function reset(confirmed){if(confirmed!==true)return false;selected=null;g.reset();return true;}
- return {select,clear,enable,reset,snapshot:()=>({source:copy(source),selection:copy(selected),guard:g.status()})};
+ function reset(confirmed){if(confirmed!==true)return g.declineReset();selected=null;g.reset();return true;}
+ return {select,clear,enable,reset,transitionReceipt:()=>g.transitionReceipt(),transitionText:()=>g.transitionText(),snapshot:()=>({source:copy(source),selection:copy(selected),guard:g.status()})};
 }
 
 function mount(doc,edition){
@@ -33,7 +33,7 @@ function mount(doc,edition){
   e('circle-selection').textContent=s?'Selected fixed label: '+s.label+' ('+s.angleTicks/1000+'°)':'No coordinate selected';
   e('circle-result').textContent=message||(s?'Synthetic observation: '+inputAngle/1000+'° ≡ '+s.angleTicks/1000+'° ('+s.label+'). Same fixed coordinate.':g.consent?'Choose one of the fixed angular labels.':'Closed local exercise. Enable to inspect a coordinate.');
   e('circle-status').textContent=r?r.decision+' — '+r.reason.replaceAll('-',' ')+' · '+r.outcome.replaceAll('-',' ')+' · '+r.charged+' modeled units charged · synthetic fixture':g.status+' — '+g.reason.replaceAll('-',' ');
-  e('circle-budget').textContent=g.remaining+' / '+g.limit+' modeled units remaining (this circle exercise only)';
+  e('circle-status').textContent+=ui.transitionText();e('circle-budget').textContent=g.remaining+' / '+g.limit+' modeled units remaining (this circle exercise only)';
  }
  e('circle-enabled').checked=false;
  e('circle-enabled').addEventListener('change',()=>{const enabled=e('circle-enabled').checked===true;ui.enable(enabled);if(!enabled)inputAngle=null;render();});
