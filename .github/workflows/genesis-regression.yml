@@ -72,6 +72,18 @@ jobs:
           EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
           node verification/contracts/compat-test.cjs "$EVIDENCE_ROOT/review-js.json" "$CHECKED_REVISION" | tee "$EVIDENCE_ROOT/compat-controls.txt"
           node verification/contracts/compat.cjs --edition public --expected-commit "$CHECKED_REVISION" --report "$EVIDENCE_ROOT/review-js.json" --out "$EVIDENCE_ROOT/compat.json"
+      - name: Challenge the contract with requirements-derived controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
+          python -B verification/contracts/oracle.py --report "$EVIDENCE_ROOT/review-js.json" --expected-commit "$CHECKED_REVISION" --vectors "$RUNNER_TEMP/genesis-oracle-vectors.json"  | tee "$EVIDENCE_ROOT/oracle-python.txt"
+          node verification/contracts/oracle-check.cjs "$RUNNER_TEMP/genesis-oracle-vectors.json" | tee "$EVIDENCE_ROOT/oracle-js.txt"
+      - name: Scan tracked public content and browser boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          node verification/public-boundary.cjs "$CHECKED_REVISION" | tee "$RUNNER_TEMP/genesis-evidence/public-boundary.txt"
       - name: Retain scoped report and raw stdout/stderr
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
@@ -80,3 +92,32 @@ jobs:
           path: ${{ runner.temp }}/genesis-evidence
           if-no-files-found: warn
           retention-days: 14
+
+  native-browser:
+    # Independent execution lane, not an independent reviewer or release approval.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHECKED_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact event ref
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        env:
+          GIT_DEFAULT_HASH: sha256
+        with:
+          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
+          persist-credentials: false
+      - name: Verify exact event head
+        run: test "$(git rev-parse HEAD)" = "$CHECKED_REVISION"
+      - name: Setup Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - name: Install native browser test dependency
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Run native synthetic acceptance
+        run: python -B verification/native-browser.py --edition public --expected-commit "$CHECKED_REVISION"

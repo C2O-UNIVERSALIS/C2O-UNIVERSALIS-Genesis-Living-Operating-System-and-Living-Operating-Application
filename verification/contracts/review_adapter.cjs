@@ -70,3 +70,6 @@ function main(){
  console.log('JavaScript '+report.rows.length+' golden vector checks passed; fixture '+report.fixture_digest);
 }
 if(require.main===module)main();
+
+// Verification-only test seam; CLI behavior unchanged.
+module.exports={assess};

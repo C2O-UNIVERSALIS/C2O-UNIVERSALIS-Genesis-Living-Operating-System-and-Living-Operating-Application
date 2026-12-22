@@ -10,6 +10,6 @@
   "row_fields": ["case", "level", "wire_digest", "disposition", "authorizes_operation", "identity", "digest"],
   "public_contract_files": [
     "README.md", "LOCAL-EVIDENCE.json", "review-fixtures-v1.json", "review_adapter.cjs",
-    "compat-spec-v1.json", "compat.cjs", "compat-test.cjs"
+    "compat-spec-v1.json", "compat.cjs", "compat-test.cjs", "oracle.py", "oracle-check.cjs"
   ]
 }
