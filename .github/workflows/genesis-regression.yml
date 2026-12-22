@@ -24,6 +24,9 @@ jobs:
       # The separate guard prevents testing a moved ref or an unintended merge commit.
       - name: Check out requested PR head ref
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        env:
+          # Both Genesis repositories use SHA-256 Git objects.
+          GIT_DEFAULT_HASH: sha256
         with:
           ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
           persist-credentials: false
