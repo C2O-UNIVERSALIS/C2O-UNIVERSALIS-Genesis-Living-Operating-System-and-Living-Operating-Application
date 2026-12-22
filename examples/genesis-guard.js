@@ -148,7 +148,7 @@ function checkRequest(r,g){
  // Only local UI closures use this meter. It is not an authenticated grant or hostile-code boundary.
  function createGate(limit=64,profile=null,config=undefined){
   if(!integer(limit,1,64))throw Error('fixture budget');
-  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null,epoch=0,lifecycle=null,reviewTrail=[],transition=null,lineageTrail=[],competenceTrail=[];
+  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null,epoch=0,lifecycle=null,reviewTrail=[],transition=null,lineageTrail=[],competenceTrail=[],assistanceTrail=[];
   if(profile!==null&&!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');
   const reviewScope=profile===null?null:edition+'|'+profile+'|'+(++nextReviewGate);
   // Mutable supplied fixture is an explicit test seam for local loss/corruption cases, never an authority source.
@@ -156,12 +156,47 @@ function checkRequest(r,g){
   const recovery=new Set(['exit','cancel','neutral']);
   const classify=(op,args)=>recovery.has(op)&&policy[op].valid(args)?decision('PERMIT','local-recovery'):checkRequest(request(op,args),fixture({consent,budget:limit}));
   const remaining=()=>limit-spent;
+  // FGR-062: optional local one-shot assistance request. It is not consent authentication, a grant or a messaging service.
+  let assistSequence=0,assistClock=0,assistRecord=null;
+  const assistGoal='neutral-local-help',assistRecipient='local-exercise';
+  const assistanceFixture=()=>({id:assistSequence+1,explicit:true,informed:true,scope:reviewScope,epoch,profile:'dimension',operation:'move:[1,0]',goal:assistGoal,recipient:assistRecipient,issued:assistClock,expires:assistClock+2});
+  function issueAssistance(declared){
+   if(profile!=='dimension'||!consent||!declared||typeof declared!=='object'||Array.isArray(declared)||!integer(declared.id,1,64)||declared.id<=assistSequence)return false;
+   assistSequence=declared.id;
+   const keys=['id','explicit','informed','scope','epoch','profile','operation','goal','recipient','issued','expires'];
+   const boundedText=v=>typeof v==='string'&&v.length<=96;
+   if(Object.keys(declared).length!==keys.length||!keys.every(k=>Object.hasOwn(declared,k))||!['explicit','informed'].every(k=>[true,false,null].includes(declared[k]))||!['scope','profile','operation','goal','recipient'].every(k=>boundedText(declared[k]))||!['epoch','issued','expires'].every(k=>integer(declared[k],0,1000000))){assistRecord=null;return false;}
+   // Keep one detached bounded record; no arbitrary metadata, personal information or inherited authority.
+   assistRecord={...Object.fromEntries(keys.map(k=>[k,declared[k]])),state:'active'};
+   return true;
+  }
+  function endAssistance(kind,id){
+   if(!assistRecord||assistRecord.id!==id||assistRecord.state!=='active'||!['declined','withdrawn'].includes(kind))return false;
+   assistRecord.state=kind;return true;
+  }
+  function assessAssistance(context,id){
+   const end=(disposition,reason)=>({disposition,reason,authorizes:false,evidence:'synthetic-local-request'});
+   if(!integer(id,1,64)||!assistRecord||assistRecord.id!==id)return end('HOLD','assistance-missing-or-mismatched-request');
+   const r=assistRecord;
+   if(r.scope!==context.scope||r.epoch!==context.version||r.profile!==profile||r.profile!=='dimension'||r.operation!==context.operation||r.operation!=='move:[1,0]'||r.goal!==assistGoal||r.recipient!==assistRecipient)return end('HOLD','assistance-request-scope-mismatch');
+   if(r.state==='declined'||r.state==='withdrawn')return end('DENY','assistance-request-declined-or-withdrawn');
+   if(r.state!=='active')return end('HOLD','assistance-request-already-used');
+   if(r.explicit!==true||r.informed!==true)return end('HOLD','assistance-request-not-explicit-and-informed');
+   if(r.issued>assistClock||r.expires<=assistClock||r.expires<=r.issued||r.expires-r.issued>2)return end('HOLD','assistance-request-time-unestablished');
+   return end('REFER','bounded-synthetic-request');
+  }
+  function assistanceReceipt(){
+   const r=assistRecord;if(!r)return null;
+   const state=r.epoch!==epoch?'outdated':r.state==='active'&&r.expires<=assistClock?'expired':r.state;
+   return {id:r.id,state,clock:assistClock,expires:r.expires,authorizes:false,evidence:'synthetic-local-request'};
+  }
+  function assistanceText(){const r=assistanceReceipt();return r?'Request '+r.id+': '+r.state+' · local tick '+r.clock+'; expires at '+r.expires+' (synthetic, not authorization).':'No local assistance request.';}
   function record(d,outcome,before){
    last=d;receipt={evidence:'synthetic-local-fixture',decision:d.status,reason:d.reason,outcome,before,after:remaining(),charged:before-remaining()};
-   if(profile!==null)lifecycle={profile,epoch,review:reviewTrail.map(r=>({...r})),lineage:lineageTrail.map(r=>({...r})),...(competenceTrail.length?{competence:competenceTrail.map(r=>({...r,application:outcome,label:outcome==='applied'&&r.classification==='local-fixture-demonstrated'?'local-fixture-demonstrated':'none'}))}:{}),actual:outcome,authorizes:false,evidence:'synthetic-design-declaration'};reviewTrail=[];lineageTrail=[];competenceTrail=[];
+   if(profile!==null)lifecycle={profile,epoch,review:reviewTrail.map(r=>({...r})),lineage:lineageTrail.map(r=>({...r})),...(competenceTrail.length?{competence:competenceTrail.map(r=>({...r,application:outcome,label:outcome==='applied'&&r.classification==='local-fixture-demonstrated'?'local-fixture-demonstrated':'none'}))}:{}),...(assistanceTrail.length?{assistance:assistanceTrail.map(r=>({...r,application:outcome}))}:{}),actual:outcome,authorizes:false,evidence:'synthetic-design-declaration'};reviewTrail=[];lineageTrail=[];competenceTrail=[];assistanceTrail=[];
   }
-  function reserve(operations,additional,competence){
-   let cost=0;reviewTrail=[];lineageTrail=[];competenceTrail=[];
+  function reserve(operations,additional,competence,assistanceId){
+   let cost=0;reviewTrail=[];lineageTrail=[];competenceTrail=[];assistanceTrail=[];
    for(const [op,args] of operations){const d=classify(op,args);if(d.status!=='PERMIT')return d;if(recovery.has(op)){if(profile!==null){reviewTrail.push({disposition:'RECOVERY',reason:'local-recovery',inspected:0,authorizes:false});lineageTrail.push({disposition:'RECOVERY',reason:'local-recovery',profile,operation:op,principleVersion,visited:0,copiesChecked:0,matchedCopies:0,authorizes:false,evidence:'synthetic-local-principle-lineage'});}continue;}
     if(profile!==null){
      if(!profiles[profile].includes(op))return decision('HOLD','outside-reviewed-fixture');
@@ -174,6 +209,7 @@ function checkRequest(r,g){
      const lineage=checkLineage(localLineage,profile,op);lineageTrail.push(lineage);if(lineage.disposition!=='REFER')return decision('HOLD',lineage.reason);
      // Optional explicit qualification; never gates ordinary learning or free local recovery.
      if(competence!==undefined){const assessment=checkCompetence({...context,profile},competence);competenceTrail.push(assessment);if(assessment.classification!=='local-fixture-demonstrated')return decision('HOLD',assessment.reason);}
+     if(assistanceId!==undefined){const assessment=assessAssistance(context,assistanceId);assistanceTrail.push(assessment);if(assessment.disposition!=='REFER')return decision(assessment.disposition,assessment.reason);}
     }
     cost+=policy[op].cost;
    }
@@ -183,16 +219,18 @@ function checkRequest(r,g){
   const refused=d=>d.status==='DENY'?'refused':'held';
   // Legacy authorization-only callers receive no claim of completed execution.
   function authorize(op,args){const before=remaining(),d=reserve([[op,args]]);record(d,d.status==='PERMIT'?'not-attempted':refused(d),before);return {...d};}
-  function executeReserved(operations,action,additional,competence){
-   const before=remaining(),d=reserve(operations,additional,competence);
+  function executeReserved(operations,action,additional,competence,assistanceId){
+   const before=remaining(),d=reserve(operations,additional,competence,assistanceId);
    if(d.status!=='PERMIT'){record(d,refused(d),before);return false;}
-   try{const value=action();record(d,value===false||value==null?'not-applied':'applied',before);return value;}
+   // Consume the one-shot request immediately before an approved callback, even if the action fails or throws.
+   if(assistanceTrail.some(r=>r.disposition==='REFER')&&assistRecord?.id===assistanceId)assistRecord.state='used';
+   try{const value=action();if(value!==false&&value!=null&&operations.some(([op])=>op==='tick')&&assistClock<999998)assistClock++;record(d,value===false||value==null?'not-applied':'applied',before);return value;}
    catch(error){record(d,'not-confirmed',before);throw error;}
   }
-  const execute=(op,args,action,additional,competence)=>executeReserved([[op,args]],action,additional,competence);
+  const execute=(op,args,action,additional,competence,assistanceId)=>executeReserved([[op,args]],action,additional,competence,assistanceId);
   // Synchronous bounded two-component reservation. No partial charge on insufficient aggregate budget.
   const executePair=(chestDelta,headDelta,action)=>executeReserved([['rotate',[chestDelta]],['rotate',[headDelta]]],action);
-  function reject(status,reason){reviewTrail=[];lineageTrail=[];competenceTrail=[];if(status!=='HOLD'&&status!=='DENY')throw Error('invalid refusal');const d=decision(status,reason);record(d,refused(d),remaining());return false;}
+  function reject(status,reason){reviewTrail=[];lineageTrail=[];competenceTrail=[];assistanceTrail=[];if(status!=='HOLD'&&status!=='DENY')throw Error('invalid refusal');const d=decision(status,reason);record(d,refused(d),remaining());return false;}
   // FGR-059: latest-only, detached local permission-transition evidence. Never grants authority.
   const transitionState=()=>({enabled:consent,epoch,remaining:remaining()});
   function recordTransition(kind,outcome,before){
@@ -201,12 +239,12 @@ function checkRequest(r,g){
   function enable(v){
    const before=profile===null?null:transitionState(),enabled=v===true;
    if(consent!==enabled)epoch++;
-   lifecycle=null;reviewTrail=[];lineageTrail=[];competenceTrail=[];consent=enabled;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;
+   lifecycle=null;reviewTrail=[];lineageTrail=[];competenceTrail=[];assistanceTrail=[];consent=enabled;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;
    if(before)recordTransition(enabled?'opt-in':'withdraw',before.enabled===consent?'unchanged':'changed',before);
   }
   function reset(){
    const before=profile===null?null:transitionState();
-   epoch++;lifecycle=null;reviewTrail=[];lineageTrail=[];competenceTrail=[];spent=0;last=decision('HOLD','exercise-reset');receipt=null;
+   epoch++;lifecycle=null;reviewTrail=[];lineageTrail=[];competenceTrail=[];assistanceTrail=[];spent=0;last=decision('HOLD','exercise-reset');receipt=null;
    if(before)recordTransition('reset','reset',before);
   }
   // UI cancellation records only evidence of the declined attempt; no operation or reset occurs.
@@ -219,7 +257,7 @@ function checkRequest(r,g){
   }
   function lineageText(){const rows=lifecycle?.lineage||[];if(!rows.length)return '';return ' · Principle lineage: '+(rows.some(r=>r.disposition==='HOLD')?'held':rows.every(r=>r.disposition==='RECOVERY')?'local recovery, lineage not required':'current local reference')+' (synthetic v'+principleVersion+')';}
   function competenceText(){const r=lifecycle?.competence?.at(-1);if(!r)return '';return ' · Competence evidence: '+(r.classification==='local-fixture-demonstrated'?(r.label==='local-fixture-demonstrated'?'stipulated local fixture; operation applied':'stipulated local fixture; operation not applied'):r.classification==='outdated'?'outdated':'unverified')+' (synthetic v'+competenceVersion+'; not a credential)';}
-  return {authorize,execute,executePair,reject,enable,reset,...(profile===null?{}:{declineReset,transitionReceipt,transitionText,lineageText,competenceText,competenceFixture:mode=>localCompetenceFixture(reviewScope,epoch,mode)}),status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null,...(profile===null?{}:{lifecycle:lifecycle?JSON.parse(JSON.stringify(lifecycle)):null,reviewEpoch:epoch,reviewScope})})};
+  return {authorize,execute,executePair,reject,enable,reset,...(profile===null?{}:{declineReset,transitionReceipt,transitionText,lineageText,competenceText,competenceFixture:mode=>localCompetenceFixture(reviewScope,epoch,mode),assistanceFixture,issueAssistance,endAssistance,assistanceReceipt,assistanceText}),status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null,...(profile===null?{}:{lifecycle:lifecycle?JSON.parse(JSON.stringify(lifecycle)):null,reviewEpoch:epoch,reviewScope})})};
  }
  return {policy,fixture,checkRequest,request,createGate:limit=>createGate(limit),createReviewedGate:(profile,limit=64,configuration=undefined)=>{if(!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');return createGate(limit,profile,configuration)},reviewLifecycle,lineageFixture,checkLineage};
 }

@@ -50,6 +50,10 @@ These local examples are not a deployed operating system, live-world perception,
 
 GEN-010 remains pending. The proposed Terra Construction Cycle 001 follows completion and coordinated review of GEN-001 through GEN-010; it is not an implemented world or release.
 
+## Interdisciplinary research continuity
+
+[Interdisciplinary learning](examples/interdisciplinary-research.md). Prior research remains intact; subject-specific evidence gaps are not treated as completed findings.
+
 ## Foundational Genesis — Love research
 
 | Investigation | Focus | Records |
@@ -59,15 +63,15 @@ GEN-010 remains pending. The proposed Terra Construction Cycle 001 follows compl
 | FGR-059 | Voluntary disengagement and scoped revocation | [Research](examples/foundational-genesis/fgr-059.md) · [Simulation](examples/foundational-genesis/fgr-059-simulation.md) · [Implementation](examples/foundational-genesis/fgr-059-implementation.md) |
 | FGR-060 | Principle lineage, bounded inheritance and continuity | [Research](examples/foundational-genesis/fgr-060.md) · [Simulation](examples/foundational-genesis/fgr-060-simulation.md) · [Implementation](examples/foundational-genesis/fgr-060-implementation.md) |
 | FGR-061 | Demonstrated competence and autonomy-preserving support | [Research](examples/foundational-genesis/fgr-061.md) · [Simulation](examples/foundational-genesis/fgr-061-simulation.md) · [Implementation](examples/foundational-genesis/fgr-061-implementation.md) |
-| FGR-062 | Voluntary assistance and non-coercive initiation | [Research](examples/foundational-genesis/fgr-062.md)  · [Simulation](examples/foundational-genesis/fgr-062-simulation.md) |
+| FGR-062 | Voluntary assistance and non-coercive initiation | [Research](examples/foundational-genesis/fgr-062.md)  · [Simulation](examples/foundational-genesis/fgr-062-simulation.md) · [Implementation](examples/foundational-genesis/fgr-062-implementation.md) |
 
-Current foundation inquiry: **FGR-062 — Love Inducement** (research and simulation recorded; implementation review next). The table is a selected Love research checkpoint, not a claim that every numbered foundation topic has been completed.
+Current foundation inquiry: **FGR-062 — Love Inducement** (research, simulation and bounded runtime verification recorded; interdisciplinary gaps remain open; FGR-063 source pending). The table is a selected Love research checkpoint, not a claim that every numbered foundation topic has been completed.
 
 ## Current verification and acceptance
 
 Snapshot: **21 December 2026 (Central)**, FGR-061 implementation.
 
-- Latest local Node verification: 40/40 competence runtime scenarios, 11/11 assertion groups and 10/10 Terra verification scripts passed in this edition. [Implementation results](examples/foundational-genesis/fgr-061-implementation-results.json).
+- Latest local Node verification: 55/55 assistance runtime outcomes, 7/7 assertion groups and 11/11 Terra verification scripts passed in this edition. [Implementation results](examples/foundational-genesis/fgr-062-implementation-results.json).
 - Evidence is bounded and synthetic, including mock-DOM checks; the latest changes have not received native-browser/accessibility acceptance or independent assurance. Prior native-browser reports apply only to their recorded revisions. Actual resource/energy/usage savings are unmeasured.
 - Draft PR #1 remains open and unmerged. Broader regression, security/privacy and accessibility evaluation, rights/legal review and Kyle's personal acceptance/signature remain outstanding. No production deployment or operational adoption is authorized.
 
@@ -78,7 +82,7 @@ Open the linked HTML examples from an authorized checkout in a local browser. Fo
 ```powershell
 Set-Location examples
 Get-ChildItem -Filter 'verify*.cjs' | Where-Object Name -In @(
-  'verify_dimension_view.cjs', 'verify_genesis_alignment.cjs',
+  'verify_dimension_view.cjs', 'verify_genesis_alignment.cjs', 'verify_genesis_assistance.cjs',
   'verify_genesis_awareness.cjs', 'verify_genesis_circle.cjs',
   'verify_genesis_competence.cjs', 'verify_genesis_lineage.cjs',
   'verify_genesis_love.cjs', 'verify_genesis_navigation.cjs',
