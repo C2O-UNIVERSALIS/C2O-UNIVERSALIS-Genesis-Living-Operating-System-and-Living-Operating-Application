@@ -20,11 +20,22 @@ jobs:
       CHECKED_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - name: Check out exact requested revision
+      # Checkout accepts 40-character commit SHAs; use a ref for SHA-256 repositories.
+      # The separate guard prevents testing a moved ref or an unintended merge commit.
+      - name: Check out requested PR head ref
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: ${{ env.CHECKED_REVISION }}
+          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
           persist-credentials: false
+      - name: Verify exact event commit before executing repository code
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          if [[ "$actual" != "$CHECKED_REVISION" ]]; then
+            echo "::error::Checked-out revision does not match the requested event commit"
+            exit 1
+          fi
       - name: Setup Python 3.12
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
