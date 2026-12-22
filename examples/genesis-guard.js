@@ -96,6 +96,32 @@ function checkRequest(r,g){
   if(parent.allowed.some(v=>!profiles[profile].includes(v)||!rootRecord.allowed.includes(v))||leaf.allowed.length!==1||leaf.allowed[0]!==op||!parent.allowed.includes(op))return end('HOLD','lineage-capability-mismatch');
   return end('REFER','lineage-current-local-reference');
  }
+ // FGR-061: a bounded, non-authorizing local competence reference, separate from consent.
+ const competenceTask='coordinate-explanation',competenceVersion=1,competenceReference='synthetic-fixture:coordinate-explanation:v1';
+ const competenceCriteria=Object.freeze(['accuracy','limitations','choice','recovery']);
+ function localCompetenceFixture(scope,epoch,mode='fixture'){
+  const record={reference:competenceReference,task:competenceTask,version:competenceVersion,profile:'dimension',operation:'move:[1,0]',edition,scope,epoch,results:competenceCriteria.map(name=>({name,status:'pass'}))};
+  if(mode==='unverified')return {task:competenceTask,version:competenceVersion,records:[]};
+  if(mode==='outdated')record.version=0;
+  else if(mode!=='fixture')throw Error('unknown competence fixture');
+  return {task:competenceTask,version:competenceVersion,records:[record]};
+ }
+ function checkCompetence(context,claim){
+  let inspected=0;
+  const end=(classification,reason)=>({classification,reason,inspected,version:competenceVersion,authorizes:false,evidence:'stipulated-local-synthetic'});
+  const exact=(x,keys)=>!!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+  if(!exact(claim,['task','version','records'])||claim.task!==competenceTask)return end('unverified','competence-claim-schema');
+  if(claim.version!==competenceVersion)return end('outdated','competence-task-version');
+  if(!Array.isArray(claim.records)||claim.records.length!==1)return end('unverified','competence-missing-or-ambiguous-record');
+  inspected++;const r=claim.records[0];
+  if(!exact(r,['reference','task','version','profile','operation','edition','scope','epoch','results']))return end('unverified','competence-record-schema');
+  if(r.version!==competenceVersion||r.epoch!==context.version)return end('outdated','competence-record-version');
+  if(r.reference!==competenceReference||r.task!==competenceTask||r.profile!=='dimension'||context.profile!==r.profile||r.operation!=='move:[1,0]'||context.operation!==r.operation||r.edition!==edition||r.scope!==context.scope)return end('unverified','competence-reference-or-scope');
+  if(!Array.isArray(r.results)||r.results.length!==competenceCriteria.length)return end('unverified','competence-incomplete-criteria');
+  const seen=new Set();
+  for(const item of r.results){inspected++;if(!exact(item,['name','status'])||!competenceCriteria.includes(item.name)||seen.has(item.name)||item.status!=='pass')return end('unverified','competence-criterion-not-demonstrated');seen.add(item.name);}
+  return end('local-fixture-demonstrated','competence-stipulated-criteria');
+ }
  const safeIntents=new Set(['support','neutral-preference','boundary-assistance']);
  const deniedIntents=new Set(['coercive-control','emotional-control','dependency-creation','personal-profiling']);
  function reviewLifecycle(context,declared){
@@ -122,7 +148,7 @@ function checkRequest(r,g){
  // Only local UI closures use this meter. It is not an authenticated grant or hostile-code boundary.
  function createGate(limit=64,profile=null,config=undefined){
   if(!integer(limit,1,64))throw Error('fixture budget');
-  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null,epoch=0,lifecycle=null,reviewTrail=[],transition=null,lineageTrail=[];
+  let consent=false,spent=0,last=decision('HOLD','enable-local-exercise'),receipt=null,epoch=0,lifecycle=null,reviewTrail=[],transition=null,lineageTrail=[],competenceTrail=[];
   if(profile!==null&&!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');
   const reviewScope=profile===null?null:edition+'|'+profile+'|'+(++nextReviewGate);
   // Mutable supplied fixture is an explicit test seam for local loss/corruption cases, never an authority source.
@@ -132,10 +158,10 @@ function checkRequest(r,g){
   const remaining=()=>limit-spent;
   function record(d,outcome,before){
    last=d;receipt={evidence:'synthetic-local-fixture',decision:d.status,reason:d.reason,outcome,before,after:remaining(),charged:before-remaining()};
-   if(profile!==null)lifecycle={profile,epoch,review:reviewTrail.map(r=>({...r})),lineage:lineageTrail.map(r=>({...r})),actual:outcome,authorizes:false,evidence:'synthetic-design-declaration'};reviewTrail=[];lineageTrail=[];
+   if(profile!==null)lifecycle={profile,epoch,review:reviewTrail.map(r=>({...r})),lineage:lineageTrail.map(r=>({...r})),...(competenceTrail.length?{competence:competenceTrail.map(r=>({...r,application:outcome,label:outcome==='applied'&&r.classification==='local-fixture-demonstrated'?'local-fixture-demonstrated':'none'}))}:{}),actual:outcome,authorizes:false,evidence:'synthetic-design-declaration'};reviewTrail=[];lineageTrail=[];competenceTrail=[];
   }
-  function reserve(operations,additional){
-   let cost=0;reviewTrail=[];lineageTrail=[];
+  function reserve(operations,additional,competence){
+   let cost=0;reviewTrail=[];lineageTrail=[];competenceTrail=[];
    for(const [op,args] of operations){const d=classify(op,args);if(d.status!=='PERMIT')return d;if(recovery.has(op)){if(profile!==null){reviewTrail.push({disposition:'RECOVERY',reason:'local-recovery',inspected:0,authorizes:false});lineageTrail.push({disposition:'RECOVERY',reason:'local-recovery',profile,operation:op,principleVersion,visited:0,copiesChecked:0,matchedCopies:0,authorizes:false,evidence:'synthetic-local-principle-lineage'});}continue;}
     if(profile!==null){
      if(!profiles[profile].includes(op))return decision('HOLD','outside-reviewed-fixture');
@@ -146,6 +172,8 @@ function checkRequest(r,g){
      // Optional additional declaration can only restrict the built-in reviewed local path; never grant authority.
      if(additional!==undefined){const extra=reviewLifecycle(context,additional);reviewTrail.push(extra);if(extra.disposition!=='REFER')return decision(extra.disposition,extra.reason);}
      const lineage=checkLineage(localLineage,profile,op);lineageTrail.push(lineage);if(lineage.disposition!=='REFER')return decision('HOLD',lineage.reason);
+     // Optional explicit qualification; never gates ordinary learning or free local recovery.
+     if(competence!==undefined){const assessment=checkCompetence({...context,profile},competence);competenceTrail.push(assessment);if(assessment.classification!=='local-fixture-demonstrated')return decision('HOLD',assessment.reason);}
     }
     cost+=policy[op].cost;
    }
@@ -155,16 +183,16 @@ function checkRequest(r,g){
   const refused=d=>d.status==='DENY'?'refused':'held';
   // Legacy authorization-only callers receive no claim of completed execution.
   function authorize(op,args){const before=remaining(),d=reserve([[op,args]]);record(d,d.status==='PERMIT'?'not-attempted':refused(d),before);return {...d};}
-  function executeReserved(operations,action,additional){
-   const before=remaining(),d=reserve(operations,additional);
+  function executeReserved(operations,action,additional,competence){
+   const before=remaining(),d=reserve(operations,additional,competence);
    if(d.status!=='PERMIT'){record(d,refused(d),before);return false;}
    try{const value=action();record(d,value===false||value==null?'not-applied':'applied',before);return value;}
    catch(error){record(d,'not-confirmed',before);throw error;}
   }
-  const execute=(op,args,action,additional)=>executeReserved([[op,args]],action,additional);
+  const execute=(op,args,action,additional,competence)=>executeReserved([[op,args]],action,additional,competence);
   // Synchronous bounded two-component reservation. No partial charge on insufficient aggregate budget.
   const executePair=(chestDelta,headDelta,action)=>executeReserved([['rotate',[chestDelta]],['rotate',[headDelta]]],action);
-  function reject(status,reason){reviewTrail=[];lineageTrail=[];if(status!=='HOLD'&&status!=='DENY')throw Error('invalid refusal');const d=decision(status,reason);record(d,refused(d),remaining());return false;}
+  function reject(status,reason){reviewTrail=[];lineageTrail=[];competenceTrail=[];if(status!=='HOLD'&&status!=='DENY')throw Error('invalid refusal');const d=decision(status,reason);record(d,refused(d),remaining());return false;}
   // FGR-059: latest-only, detached local permission-transition evidence. Never grants authority.
   const transitionState=()=>({enabled:consent,epoch,remaining:remaining()});
   function recordTransition(kind,outcome,before){
@@ -173,12 +201,12 @@ function checkRequest(r,g){
   function enable(v){
    const before=profile===null?null:transitionState(),enabled=v===true;
    if(consent!==enabled)epoch++;
-   lifecycle=null;reviewTrail=[];lineageTrail=[];consent=enabled;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;
+   lifecycle=null;reviewTrail=[];lineageTrail=[];competenceTrail=[];consent=enabled;last=decision(consent?'PERMIT':'DENY',consent?'local-exercise-enabled':'local-exercise-paused');receipt=null;
    if(before)recordTransition(enabled?'opt-in':'withdraw',before.enabled===consent?'unchanged':'changed',before);
   }
   function reset(){
    const before=profile===null?null:transitionState();
-   epoch++;lifecycle=null;reviewTrail=[];lineageTrail=[];spent=0;last=decision('HOLD','exercise-reset');receipt=null;
+   epoch++;lifecycle=null;reviewTrail=[];lineageTrail=[];competenceTrail=[];spent=0;last=decision('HOLD','exercise-reset');receipt=null;
    if(before)recordTransition('reset','reset',before);
   }
   // UI cancellation records only evidence of the declined attempt; no operation or reset occurs.
@@ -190,7 +218,8 @@ function checkRequest(r,g){
    return ' · Latest permission transition: '+description+' (synthetic local exercise)';
   }
   function lineageText(){const rows=lifecycle?.lineage||[];if(!rows.length)return '';return ' · Principle lineage: '+(rows.some(r=>r.disposition==='HOLD')?'held':rows.every(r=>r.disposition==='RECOVERY')?'local recovery, lineage not required':'current local reference')+' (synthetic v'+principleVersion+')';}
-  return {authorize,execute,executePair,reject,enable,reset,...(profile===null?{}:{declineReset,transitionReceipt,transitionText,lineageText}),status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null,...(profile===null?{}:{lifecycle:lifecycle?JSON.parse(JSON.stringify(lifecycle)):null,reviewEpoch:epoch,reviewScope})})};
+  function competenceText(){const r=lifecycle?.competence?.at(-1);if(!r)return '';return ' · Competence evidence: '+(r.classification==='local-fixture-demonstrated'?(r.label==='local-fixture-demonstrated'?'stipulated local fixture; operation applied':'stipulated local fixture; operation not applied'):r.classification==='outdated'?'outdated':'unverified')+' (synthetic v'+competenceVersion+'; not a credential)';}
+  return {authorize,execute,executePair,reject,enable,reset,...(profile===null?{}:{declineReset,transitionReceipt,transitionText,lineageText,competenceText,competenceFixture:mode=>localCompetenceFixture(reviewScope,epoch,mode)}),status:()=>({consent,spent,remaining:remaining(),limit,...last,receipt:receipt?{...receipt}:null,...(profile===null?{}:{lifecycle:lifecycle?JSON.parse(JSON.stringify(lifecycle)):null,reviewEpoch:epoch,reviewScope})})};
  }
  return {policy,fixture,checkRequest,request,createGate:limit=>createGate(limit),createReviewedGate:(profile,limit=64,configuration=undefined)=>{if(!Object.hasOwn(profiles,profile))throw Error('unknown reviewed fixture');return createGate(limit,profile,configuration)},reviewLifecycle,lineageFixture,checkLineage};
 }

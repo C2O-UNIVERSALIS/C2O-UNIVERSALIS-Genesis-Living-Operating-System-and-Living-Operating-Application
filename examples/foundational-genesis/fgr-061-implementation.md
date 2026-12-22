@@ -1,0 +1,21 @@
+# FGR-061 — Foundational Competence Verification: implementation
+
+Project founder and research author: Kyle Alexander Steen. AI-assisted, unsigned; human acceptance pending. 2026-12-21 (Central).
+
+## Implementation and scope
+
+A minimal optional qualification is integrated into the existing reviewed Genesis gate. Ordinary learning and the other profiles remain unchanged; existing grant, mandatory review, FGR-059 transition receipt, FGR-060 lineage, argument, profile and budget checks remain authoritative. A separate qualification supplied to the reviewed execute path is assessed after ordinary request/profile/review/lineage checks and before any operation debit or callback. Explicit denial or unresolved earlier guard requirements stop first. Free exit/cancel/neutral never require qualification. Legacy fixture-only gate remains unchanged. No new grant, permission, account, network access, or external authority capability.
+
+A fixed version-1 coordinate-explanation synthetic fixture supports only the dimension profile's East unit move. The evidence is stipulated rather than authenticated or earned by a real person. A single record must match the exact task/version, edition, profile, operation, local scope and opt-in epoch. All four bounded synthetic criteria (accuracy, limitations, choice, recovery) must be present, unique and pass. Missing, ambiguous, self-asserted unknown reference, wrong task/scope or malformed records are unverified; obsolete task/record version or epoch is outdated. Either holds an explicitly qualified operation without callback or debit. Scope withdrawal, reset and re-entry invalidate older qualification records as appropriate. A matched local record cannot authorize or certify; execution can still be held by budget or fail due to model bounds. Latest-only detached competence receipt distinguishes classification from actual execution; the local demonstration label is emitted only on applied operations. Receipts retain no raw arguments or personal information and do not expand rights.
+
+In the dimensional interface, a labeled selector offers ordinary learning (no competence claim, default), stipulated local fixture, unverified, and outdated evidence modes for the East step alone. Other directions remain ordinary learning. Withdrawal and confirmed reset return the selector to ordinary learning; declined reset preserves existing state. The status reports synthetic evidence classification and distinguishes application from non-application. This is a bounded educational demonstration rather than an actual competency certificate, subjective emotion, relationship skill, system training or proof of physical Love forces.
+
+## Verification
+
+Pinned previous runtime failed the new runtime test on the first missing local demonstration label; integrated runtime passed 40/40 predeclared scenarios and 11/11 assertion groups per edition. All 10 available Node Terra verification scripts passed in each edition. The original dimension view regression's mock-DOM ID list initially lacked the newly required select control; one fixture ID was added without weakening or removing prior assertions. The new tests cover direct runtime scenarios, scope/epoch isolation, detached receipt, no label on exhausted budget, ordinary legacy paths, mock UI behavior and HTML labels/options. Results JSON preserves outcomes, not actual human data. Simulation metrics remain separate. No actual speed, cost, token reduction or operational effectiveness claim.
+
+## Outstanding
+
+Native browser and accessibility acceptance not run: the attempted Python executable was inaccessible and the local Node environment did not resolve Playwright. Broader system regression, independent assurance, real authentication/source validation, operational benchmarking and human acceptance/signature remain outstanding. No production security, subjective machine experience, real-world relationship qualification or external endorsement claimed. Keep all existing prohibitions: no military, weaponry, nuclear, coercion, surveillance, destructive or harmful uses. No merge or release. GEN-010 and Terra Construction Cycle 001 remain pending; continue the Foundation Love sequence.
+
+Genesis with Love. Learning with Love. Mastery with Responsibility.
