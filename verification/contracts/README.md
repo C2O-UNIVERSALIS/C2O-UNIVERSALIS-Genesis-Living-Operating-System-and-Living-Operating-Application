@@ -41,3 +41,23 @@ node verification/contracts/review_adapter.cjs --expected-commit "$(git rev-pars
 Independent reviewers should reproduce exact commits and inspect raw outputs, construct their own duplicate-key, schema-drift, scope/purpose/version, denial precedence, expiry, false referral, digest, and recurrence controls. Challenge the assumption that a restricted fixture and an existing review projection express the same semantics. Investigate actual identity and consent authentication, privacy leakage and deletion, authorization isolation, broader transformations, crash recovery, accessibility, and runtime integrations separately. No operational privacy/security assurance, release approval, verified superpowers, or claim of sentience follows from these synthetic checks. Do not merge solely on this work.
 
 A bounded fictional-source intake may resume after this scoped foundational work and its independent review checkpoint; any source-derived implementation requires its own provenance, risk assessment, simulation, regression and independent verification. Real-world harm, weapons, military uses, coercion and unauthorized surveillance remain prohibited. Prior reviews, unresolved findings and release gates remain intact.
+
+
+## Compatibility qualification v1 — Grok review reconciliation (2026-12-22)
+
+The existing review adapters remain the only evaluators. [compat-spec-v1.json](compat-spec-v1.json) is a small machine-readable closed result specification, not a general-purpose JSON Schema engine. It fixes contract version, corpus SHA-256, normalized report SHA-256, exact required report/row fields, level labels, row count and disposition counts. The validator checks value types, per-row identity/digest invariants, no extra fields, uniqueness, and zero authority; it refuses unexpected revisions, absent runtimes, dirty tracked checkouts and wrong fixture or result digests. Canonical result bytes are sorted-key compact ASCII JSON, preserving array order. No raw review payload or free-text reason is exported in the compatibility summary.
+
+Both editions independently enforce the **same** pinned normalized report digest. This gives deterministic expected-result parity without a cross-repository token, private-to-public transfer or another Love Gate. A maintainer must still compare the exact spec pins across both draft PRs when modifying the contract; two independently edited locks could otherwise diverge. The lock is neither a signature nor trusted approval. Historical replay pins are unchanged. Reports include the tested commit and edition; the workflow retains compatibility output and negative-control logs.
+
+Public path enforcement checks tracked file names for prohibited private implementation/storage/credential paths and checks an explicit contract-export file allowlist. This is **not** an exhaustive secrets, content, dependencies, Git history or runtime isolation scan. No new access or release rights are created.
+
+Reproduce from a clean exact-revision checkout after executing the existing adapter instructions:
+
+```sh
+node verification/contracts/compat-test.cjs /tmp/genesis-review-public.json "$(git rev-parse HEAD)"
+node verification/contracts/compat.cjs --edition public --expected-commit "$(git rev-parse HEAD)" --report /tmp/genesis-review-public.json --out /tmp/genesis-compat.json
+```
+
+Local development evidence: disposable fixture revision `c7e69b0b0f25e89b514e31f497c72fc41923ed5ff2339a66aea5b8387388fed9` (not the remote PR head); all 20 compatibility controls passed, including drift, unauthorized flags, unknown/missing/duplicate/reordered rows and restricted public path names. All 328 vectors per declared runtime passed; normalized report SHA-256 `c58aa7b815b0c15d706ff3bb13c814f05ac0a1304fc3869074efa11188ef5653`. The existing explicit regression lanes also passed (16/16); no historical input pins were rewritten. Fresh CI evidence is tracked at the resulting PR head.
+
+Independent reviewers should reproduce at the exact final revision, independently challenge the pin and reduced schema, confirm actual public-tree isolation without transferring private content, and review enforcement at the main-branch release gate. No new branch-protection configuration, native-browser acceptance, independent assurance or release granted.

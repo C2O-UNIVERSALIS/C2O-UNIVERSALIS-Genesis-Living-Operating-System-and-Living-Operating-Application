@@ -65,6 +65,13 @@ jobs:
           set -euo pipefail
           EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
           node verification/contracts/review_adapter.cjs --expected-commit "$CHECKED_REVISION" --out "$EVIDENCE_ROOT/review-js.json"
+      - name: Enforce shared compatibility pins and closed report schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
+          node verification/contracts/compat-test.cjs "$EVIDENCE_ROOT/review-js.json" "$CHECKED_REVISION" | tee "$EVIDENCE_ROOT/compat-controls.txt"
+          node verification/contracts/compat.cjs --edition public --expected-commit "$CHECKED_REVISION" --report "$EVIDENCE_ROOT/review-js.json" --out "$EVIDENCE_ROOT/compat.json"
       - name: Retain scoped report and raw stdout/stderr
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
