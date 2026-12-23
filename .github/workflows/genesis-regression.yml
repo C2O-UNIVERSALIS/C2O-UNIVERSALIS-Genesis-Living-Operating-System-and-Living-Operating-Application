@@ -101,6 +101,14 @@ jobs:
           set -euo pipefail
           python -B verification/evidence-manifest.py --self-test | tee "$RUNNER_TEMP/genesis-evidence/evidence-manifest-controls.txt"
           python -B verification/advancement-model.py | tee "$RUNNER_TEMP/genesis-evidence/advancement-model.txt"
+      - name: Replay bounded orchestration research fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
+          python -B verification/research/orchestration/Genesis-Orchestration-Simulation.py > "$EVIDENCE_ROOT/orchestration-replay.json"
+          cmp "$EVIDENCE_ROOT/orchestration-replay.json" verification/research/orchestration/Genesis-Orchestration-Results.json
+          printf '%s\n' 'Synthetic orchestration fixture replay matched; no model, spend or operational authority.' > "$EVIDENCE_ROOT/orchestration-replay.txt"
       - name: Bind and verify evidence bytes at exact run identity
         id: evidence_manifest
         if: always()
