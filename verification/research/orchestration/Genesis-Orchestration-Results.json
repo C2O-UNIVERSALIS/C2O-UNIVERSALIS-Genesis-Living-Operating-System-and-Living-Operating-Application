@@ -1,0 +1,217 @@
+{
+  "all_routine_fail": {
+    "fallback": 32,
+    "frontier": 56,
+    "routine": 32,
+    "units": 1320
+  },
+  "controls": {
+    "changed_manifest_detected": true,
+    "checkpoint": {
+      "index": 15,
+      "task_manifest": "cb6c90793643ca8faf4561a2020081fa1df60752f5497428b2fe9d9c47b28d80"
+    },
+    "initial_budget": 180,
+    "mandatory_projection_fields": 15,
+    "paused_index": 15,
+    "resume_units": 947,
+    "scope_key_dimensions": 6,
+    "spent_before_pause": 153,
+    "unmodified_resume_match": true,
+    "withdrawn_after_resume_denied": true
+  },
+  "cost_sensitivity": {
+    "mixed": {
+      "12": {
+        "direct": 1296,
+        "integrated": 1076,
+        "routed": 1112
+      },
+      "24": {
+        "direct": 2160,
+        "integrated": 1556,
+        "routed": 1592
+      },
+      "6": {
+        "direct": 864,
+        "integrated": 836,
+        "routed": 872
+      }
+    },
+    "repeat": {
+      "12": {
+        "direct": 1296,
+        "integrated": 995,
+        "routed": 1112
+      },
+      "24": {
+        "direct": 2160,
+        "integrated": 1475,
+        "routed": 1592
+      },
+      "6": {
+        "direct": 864,
+        "integrated": 755,
+        "routed": 872
+      }
+    },
+    "unique": {
+      "12": {
+        "direct": 1296,
+        "integrated": 1184,
+        "routed": 1112
+      },
+      "24": {
+        "direct": 2160,
+        "integrated": 1664,
+        "routed": 1592
+      },
+      "6": {
+        "direct": 864,
+        "integrated": 944,
+        "routed": 872
+      }
+    }
+  },
+  "mixed": {
+    "direct": {
+      "code": 0,
+      "context_bytes": 68680,
+      "dispatch": 0,
+      "fallback": 0,
+      "frontier": 72,
+      "gate": 112,
+      "hits": 0,
+      "lookup": 0,
+      "prepare": 72,
+      "review": 16,
+      "routine": 0,
+      "units": 1296,
+      "validate": 72
+    },
+    "integrated": {
+      "code": 16,
+      "context_bytes": 19024,
+      "dispatch": 72,
+      "fallback": 16,
+      "frontier": 40,
+      "gate": 112,
+      "hits": 36,
+      "lookup": 72,
+      "prepare": 36,
+      "review": 16,
+      "routine": 32,
+      "units": 1076,
+      "validate": 88
+    },
+    "routed": {
+      "code": 16,
+      "context_bytes": 68776,
+      "dispatch": 72,
+      "fallback": 16,
+      "frontier": 40,
+      "gate": 112,
+      "hits": 0,
+      "lookup": 0,
+      "prepare": 72,
+      "review": 16,
+      "routine": 32,
+      "units": 1112,
+      "validate": 88
+    }
+  },
+  "repeat": {
+    "direct": {
+      "code": 0,
+      "context_bytes": 68680,
+      "dispatch": 0,
+      "fallback": 0,
+      "frontier": 72,
+      "gate": 112,
+      "hits": 0,
+      "lookup": 0,
+      "prepare": 72,
+      "review": 16,
+      "routine": 0,
+      "units": 1296,
+      "validate": 72
+    },
+    "integrated": {
+      "code": 16,
+      "context_bytes": 19024,
+      "dispatch": 72,
+      "fallback": 16,
+      "frontier": 40,
+      "gate": 112,
+      "hits": 63,
+      "lookup": 72,
+      "prepare": 9,
+      "review": 16,
+      "routine": 32,
+      "units": 995,
+      "validate": 88
+    },
+    "routed": {
+      "code": 16,
+      "context_bytes": 68776,
+      "dispatch": 72,
+      "fallback": 16,
+      "frontier": 40,
+      "gate": 112,
+      "hits": 0,
+      "lookup": 0,
+      "prepare": 72,
+      "review": 16,
+      "routine": 32,
+      "units": 1112,
+      "validate": 88
+    }
+  },
+  "unique": {
+    "direct": {
+      "code": 0,
+      "context_bytes": 68680,
+      "dispatch": 0,
+      "fallback": 0,
+      "frontier": 72,
+      "gate": 112,
+      "hits": 0,
+      "lookup": 0,
+      "prepare": 72,
+      "review": 16,
+      "routine": 0,
+      "units": 1296,
+      "validate": 72
+    },
+    "integrated": {
+      "code": 16,
+      "context_bytes": 19024,
+      "dispatch": 72,
+      "fallback": 16,
+      "frontier": 40,
+      "gate": 112,
+      "hits": 0,
+      "lookup": 72,
+      "prepare": 72,
+      "review": 16,
+      "routine": 32,
+      "units": 1184,
+      "validate": 88
+    },
+    "routed": {
+      "code": 16,
+      "context_bytes": 68776,
+      "dispatch": 72,
+      "fallback": 16,
+      "frontier": 40,
+      "gate": 112,
+      "hits": 0,
+      "lookup": 0,
+      "prepare": 72,
+      "review": 16,
+      "routine": 32,
+      "units": 1112,
+      "validate": 88
+    }
+  }
+}

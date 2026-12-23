@@ -1,0 +1,1395 @@
+{
+  "schema": "genesis-local-baseline-evidence-v1",
+  "date_central": "2026-12-22",
+  "author": "Kyle Alexander Steen",
+  "status": "AI-assisted development verification, unsigned; not GitHub Actions evidence or independent assurance",
+  "baseline": {
+    "schema": "genesis-bounded-regression-v1",
+    "status": "passed",
+    "release_disposition": "HOLD",
+    "independent_assurance": "pending",
+    "results": [
+      {
+        "name": "runner-self-tests",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "verification/test_verify.py"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "runner-self-tests.stdout.txt",
+            "sha256": "ff76f46518443153a6b8fb7debe9917fc445d0a07efb427aa3a6ff3a71bbc957",
+            "bytes": 183
+          },
+          "stderr": {
+            "file": "runner-self-tests.stderr.txt",
+            "sha256": "a8b8cdcd91123afc23f8b218b051398ac74c01997be876f03415f829416f4ef4",
+            "bytes": 1181
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_dimension_view",
+        "argv": [
+          "node",
+          "examples/verify_dimension_view.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_dimension_view.stdout.txt",
+            "sha256": "58672eac6c0034c9cdda7b57b6bbcef49c7a70d4ea32f349d80e7187b0663f6f",
+            "bytes": 276
+          },
+          "stderr": {
+            "file": "node-verify_dimension_view.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_evidence",
+        "argv": [
+          "node",
+          "examples/verify_evidence.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_evidence.stdout.txt",
+            "sha256": "48b84bc0b2adc3cab0868e93685201bbdbd10faa47685594b66ad3ef90519cc4",
+            "bytes": 92
+          },
+          "stderr": {
+            "file": "node-verify_evidence.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_genesis_alignment",
+        "argv": [
+          "node",
+          "examples/verify_genesis_alignment.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_alignment.stdout.txt",
+            "sha256": "7ccf8227b3e7fa57f41697f4eeb21fd49a0ed40f0ef57c6ee5beb7098c4d3b17",
+            "bytes": 993
+          },
+          "stderr": {
+            "file": "node-verify_genesis_alignment.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_genesis_assistance",
+        "argv": [
+          "node",
+          "examples/verify_genesis_assistance.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_assistance.stdout.txt",
+            "sha256": "83e8f12ee134b8032122432d12d4826e4a968b72bab66839bcb375498a250ca0",
+            "bytes": 24365
+          },
+          "stderr": {
+            "file": "node-verify_genesis_assistance.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_genesis_awareness",
+        "argv": [
+          "node",
+          "examples/verify_genesis_awareness.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_awareness.stdout.txt",
+            "sha256": "15f4e2b4969f7efe821a18b93057cdcad00054a706e27fd526fb8f7272eee786",
+            "bytes": 2593
+          },
+          "stderr": {
+            "file": "node-verify_genesis_awareness.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_genesis_circle",
+        "argv": [
+          "node",
+          "examples/verify_genesis_circle.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_circle.stdout.txt",
+            "sha256": "3af81057e625c28be0aaa62be9ffa698cd07c126bce4497bdb6a655b060d48e5",
+            "bytes": 2072
+          },
+          "stderr": {
+            "file": "node-verify_genesis_circle.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_genesis_competence",
+        "argv": [
+          "node",
+          "examples/verify_genesis_competence.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_competence.stdout.txt",
+            "sha256": "69b508ab9764ffee467bfba09d9e0af6dcc83543933650201c967beaa81fac6c",
+            "bytes": 21296
+          },
+          "stderr": {
+            "file": "node-verify_genesis_competence.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_genesis_lineage",
+        "argv": [
+          "node",
+          "examples/verify_genesis_lineage.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_lineage.stdout.txt",
+            "sha256": "4d4a371e45245e8bc11e4c3ebc6cbcd56282f77a04b4afbc443a106a06ab0523",
+            "bytes": 1303
+          },
+          "stderr": {
+            "file": "node-verify_genesis_lineage.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_genesis_love",
+        "argv": [
+          "node",
+          "examples/verify_genesis_love.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_love.stdout.txt",
+            "sha256": "baa46c2c895fbbba158c252550081ec152e590bf367d74af24edc67d7b0568d0",
+            "bytes": 1288
+          },
+          "stderr": {
+            "file": "node-verify_genesis_love.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_genesis_navigation",
+        "argv": [
+          "node",
+          "examples/verify_genesis_navigation.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_navigation.stdout.txt",
+            "sha256": "4e08741a2158d1ea59a6130efa8cfb883a61cf6a1159bdf96f2ecd5a203b7015",
+            "bytes": 1556
+          },
+          "stderr": {
+            "file": "node-verify_genesis_navigation.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_genesis_point",
+        "argv": [
+          "node",
+          "examples/verify_genesis_point.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_point.stdout.txt",
+            "sha256": "2533939eb2525b2d967b6c520d804a9f5a9205b7d34cd1b5b7cfa01b29ea7eac",
+            "bytes": 132
+          },
+          "stderr": {
+            "file": "node-verify_genesis_point.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_genesis_transition",
+        "argv": [
+          "node",
+          "examples/verify_genesis_transition.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_transition.stdout.txt",
+            "sha256": "2465d30671e5dbd410a22660b590be785993481def4d41bdc0e2b08fe02b59ab",
+            "bytes": 1288
+          },
+          "stderr": {
+            "file": "node-verify_genesis_transition.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_irs_review_matrix",
+        "argv": [
+          "node",
+          "examples/verify_irs_review_matrix.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_irs_review_matrix.stdout.txt",
+            "sha256": "17a8e280f4127b39a53edfcf336656313fc6ba19d9903cced15797a32f990d21",
+            "bytes": 2985
+          },
+          "stderr": {
+            "file": "node-verify_irs_review_matrix.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_love_composition",
+        "argv": [
+          "node",
+          "examples/verify_love_composition.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_love_composition.stdout.txt",
+            "sha256": "64d29d71628f79cdaeb8d98819fb90473e12080e1bbfde5d82db561f274bc5a5",
+            "bytes": 716
+          },
+          "stderr": {
+            "file": "node-verify_love_composition.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      },
+      {
+        "name": "node-verify_taxonomy",
+        "argv": [
+          "node",
+          "examples/verify_taxonomy.cjs"
+        ],
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_taxonomy.stdout.txt",
+            "sha256": "14c809610a5bc94a63a5907e76b01e8a6534a1e2fb2fdfcb3af0c15a48053411",
+            "bytes": 120
+          },
+          "stderr": {
+            "file": "node-verify_taxonomy.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "generated_outputs": {},
+        "changed_inputs": [],
+        "unexpected_files": []
+      }
+    ],
+    "edition": "public educational",
+    "excluded_lanes": [
+      {
+        "id": "historical-replay",
+        "status": "HOLD",
+        "reason": "Original pinned revision, inputs and comparison rules must be reviewed per experiment; never auto-run against current runtime",
+        "paths": [
+          "examples/foundational-genesis/fgr-010-simulation.cjs",
+          "examples/foundational-genesis/fgr-058-simulation.cjs",
+          "examples/foundational-genesis/fgr-059-simulation.cjs",
+          "examples/foundational-genesis/fgr-060-simulation.cjs",
+          "examples/foundational-genesis/fgr-061-simulation.cjs",
+          "examples/foundational-genesis/fgr-062-simulation.cjs",
+          "examples/genesis-004-simulation.cjs",
+          "examples/genesis-005-simulation.cjs",
+          "examples/genesis-006-simulation.cjs",
+          "examples/genesis-007-simulation.cjs",
+          "examples/genesis-008-simulation.cjs",
+          "examples/genesis-009-simulation.cjs",
+          "examples/genesis-alignment-simulation.cjs",
+          "examples/genesis-guardrail-simulation.cjs"
+        ]
+      },
+      {
+        "id": "native-browser",
+        "status": "HOLD",
+        "reason": "Native browser, accessibility and acceptance not covered by Node/mock fixtures",
+        "paths": []
+      },
+      {
+        "id": "independent-assurance",
+        "status": "HOLD",
+        "reason": "Independent source review, independent test design/reproduction, security, rights, and human acceptance are separate",
+        "paths": []
+      }
+    ],
+    "execution_scope": "fresh disposable scoped input copy per check",
+    "environment": {
+      "mode": "scoped-baseline-blob-snapshot",
+      "revision": "7e7583a0d3c01fcdad3046bd1ee430ae41dd511cdfd302ed51b6ceb89786c4d3",
+      "revision_is_checkout": false,
+      "python": "3.12.16",
+      "node": "v24.24.0",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "dependencies": {},
+      "tool_sha256": {
+        "verification/verify.py": "9fa5258561eb5090a94f4138ee3feeb73d495ae608291339a7334b24c7f4a73b",
+        "verification/manifest.json": "41a8c16014d5e1206f8c038cfa70ed26a4062c25ff209c1844870edde97a18f0",
+        "verification/test_verify.py": "24ac70145f3f7903d379de3fcc9c351fed9d40a59bbb37a514efe94707dfdd04"
+      }
+    },
+    "inputs": {
+      "branding/TOKENS.json": {
+        "sha256": "c178f9bc3d0ccdbe6d96c4c5b7835b335548f8c2e35b3a7ea9384eea637f1c21",
+        "size": 1472,
+        "baseline_blob": "8977f4d788222709b86ab91c202b939e7c8d3c2e3933cdb6b97c431de515fc37",
+        "observed_blob": "8977f4d788222709b86ab91c202b939e7c8d3c2e3933cdb6b97c431de515fc37"
+      },
+      "examples/dimension-avatar.js": {
+        "sha256": "56461d392136f8225fe0b8a2efbd2b044bab1a9575886bae731b3d3d249672af",
+        "size": 3207,
+        "baseline_blob": "f2a62d709b8391b2d9fd3c4709ce00bb69fd3cd67ebdfe09e7c9817ac79143f8",
+        "observed_blob": "f2a62d709b8391b2d9fd3c4709ce00bb69fd3cd67ebdfe09e7c9817ac79143f8"
+      },
+      "examples/dimension-interaction.js": {
+        "sha256": "2112dd4d140a86cae41b88c709fcb046ff301fddbcde3eca1560deacec22e7d3",
+        "size": 2412,
+        "baseline_blob": "f6816dd5ec063d7d8e328f62b30d93ec4bdea821d7a1e4e72923932b7026c4ef",
+        "observed_blob": "f6816dd5ec063d7d8e328f62b30d93ec4bdea821d7a1e4e72923932b7026c4ef"
+      },
+      "examples/dimension-model.js": {
+        "sha256": "dfc6ddc1023c1aeaf1808d7ec8071a9b1a5fb165d4badca11f33f1a26883c07c",
+        "size": 1464,
+        "baseline_blob": "b0431133be8f16cdcf4f82ffea1bd317de0d0e616019330d7f922354268a6445",
+        "observed_blob": "b0431133be8f16cdcf4f82ffea1bd317de0d0e616019330d7f922354268a6445"
+      },
+      "examples/dimension-orientation.js": {
+        "sha256": "efc2acc4d114a8bedeff804cf75d6faad3144fddac68ea45666e32fa2dfb0c2a",
+        "size": 3981,
+        "baseline_blob": "35a27b37949f2425451cc1fd82e2be2f691cbb02bb788f6309d094c1f00cee40",
+        "observed_blob": "35a27b37949f2425451cc1fd82e2be2f691cbb02bb788f6309d094c1f00cee40"
+      },
+      "examples/dimension-rig.js": {
+        "sha256": "0794f4f57ba29f950478bbb608181fb866cfa91fdb627e4ca53b0163a9ef7613",
+        "size": 2600,
+        "baseline_blob": "8df9d2e4b2e6fe50ec45acc2e4399d850655e230c5a7795c4baf83497463fb4c",
+        "observed_blob": "8df9d2e4b2e6fe50ec45acc2e4399d850655e230c5a7795c4baf83497463fb4c"
+      },
+      "examples/dimension-view.html": {
+        "sha256": "4e4ddd6cbc5ef89409658fe6e4dddcad2f74f1d45c79d365274ea6a274b30793",
+        "size": 12460,
+        "baseline_blob": "0bc3ccbfca08501a806e28173a0e4e2299e63b6bb483ba283bcd5a43240169b4",
+        "observed_blob": "0bc3ccbfca08501a806e28173a0e4e2299e63b6bb483ba283bcd5a43240169b4"
+      },
+      "examples/dimension-view.js": {
+        "sha256": "68faf222122738574cc3baac90c47aaa25037debbf72725cdf55e967208dce69",
+        "size": 20801,
+        "baseline_blob": "75b1058b49d4f59ebf66200c344229916f47121a11e3ab506b060f056e043b02",
+        "observed_blob": "75b1058b49d4f59ebf66200c344229916f47121a11e3ab506b060f056e043b02"
+      },
+      "examples/genesis-awareness.html": {
+        "sha256": "f7aad5585a163c2ecb777d10b5b23d98981e324f045790ae8775d3d6ca73f9d6",
+        "size": 5169,
+        "baseline_blob": "35d3e905fa419e6aae0e49b1cbd5ac332949a647eccb1011cdab3e09161949b8",
+        "observed_blob": "35d3e905fa419e6aae0e49b1cbd5ac332949a647eccb1011cdab3e09161949b8"
+      },
+      "examples/genesis-awareness.js": {
+        "sha256": "664960d5c6071c149844e1fd270f445a479c1b58cb42d0ab2c6a9334865026ba",
+        "size": 7508,
+        "baseline_blob": "6dced31fd4074b10d73e410bc87ed322a1606221493aaf88ab432e2cd655be99",
+        "observed_blob": "6dced31fd4074b10d73e410bc87ed322a1606221493aaf88ab432e2cd655be99"
+      },
+      "examples/genesis-circle.html": {
+        "sha256": "ab5d670ff5ad46c7a3a100db1701a72525e21bf3e8aff1175ce1185428171877",
+        "size": 5759,
+        "baseline_blob": "0152544f2e5d56ce3e3a686cbffc68401fa5b80454bd55242d038384fbe4ec9b",
+        "observed_blob": "0152544f2e5d56ce3e3a686cbffc68401fa5b80454bd55242d038384fbe4ec9b"
+      },
+      "examples/genesis-circle.js": {
+        "sha256": "05fff5dcdf2f9fa400d2231aa72a6cc00e11c5e7b1dd6053769587690f9f9836",
+        "size": 4710,
+        "baseline_blob": "979b311fdcbf60f1bc49addc8abf41c2829cf51e13561521f8d5e3210d010cba",
+        "observed_blob": "979b311fdcbf60f1bc49addc8abf41c2829cf51e13561521f8d5e3210d010cba"
+      },
+      "examples/genesis-guard.js": {
+        "sha256": "a47ac5ce145b419a9fd25834996c2e5dde4d7155f62c2b2cae09fd87d214f939",
+        "size": 25669,
+        "baseline_blob": "5e488d48f1137c5cf14e18f32d07a11a7b776052fdb731ca9cb0286b71eb58c0",
+        "observed_blob": "5e488d48f1137c5cf14e18f32d07a11a7b776052fdb731ca9cb0286b71eb58c0"
+      },
+      "examples/genesis-point.html": {
+        "sha256": "26cec4e585a04e84bf60454db03cef966ef996c875e2d92dd5871b7bef652363",
+        "size": 2288,
+        "baseline_blob": "bb7fd9b31e28da7f098a3d8144966c79fe771e776c2f2fa9692afec307828087",
+        "observed_blob": "bb7fd9b31e28da7f098a3d8144966c79fe771e776c2f2fa9692afec307828087"
+      },
+      "examples/genesis-point.js": {
+        "sha256": "49faae32b57f7ecc468ddf3c964712254969849a848385dc913ab8a965c2c908",
+        "size": 1661,
+        "baseline_blob": "78c53be9d4ef9c49cc5d25c411a09f3247a246f0c7ffc9b70332ef47bff1805a",
+        "observed_blob": "78c53be9d4ef9c49cc5d25c411a09f3247a246f0c7ffc9b70332ef47bff1805a"
+      },
+      "examples/taxonomy-data.js": {
+        "sha256": "bf9fe3e17d4c7ba5d4be7504adcb1a0e06ca1836c362c4183e83613866064269",
+        "size": 6062,
+        "baseline_blob": "25e9b88e160ff9aa65faafe328e52cb710a2b4443b48f943fb27146b3955a65c",
+        "observed_blob": "25e9b88e160ff9aa65faafe328e52cb710a2b4443b48f943fb27146b3955a65c"
+      },
+      "examples/taxonomy.html": {
+        "sha256": "404a7be3ac0b5e1a6f1fd9d90a9ae517bef905eb5246c8a78bbd68fec36501b7",
+        "size": 3346,
+        "baseline_blob": "2f6e0d679335788a22b5d1ece12e11b4b5ea55eca26aa423247c4ed6aca5aeb4",
+        "observed_blob": "2f6e0d679335788a22b5d1ece12e11b4b5ea55eca26aa423247c4ed6aca5aeb4"
+      },
+      "examples/taxonomy.js": {
+        "sha256": "b2f25af2f3b6096c869e43febe27771ce41a1df9cc4ef431603710bf85411ebc",
+        "size": 4295,
+        "baseline_blob": "8c4cb94c4311837544b0b483b005cec766f4e09237cc582d78fd2797f0dbc471",
+        "observed_blob": "8c4cb94c4311837544b0b483b005cec766f4e09237cc582d78fd2797f0dbc471"
+      },
+      "examples/terra-demo.html": {
+        "sha256": "df1bb5de6bca6c27215ce18e31aad6894ba25e04fd1985df2d0ddc89c828cc03",
+        "size": 5754,
+        "baseline_blob": "2f183daee6754d2b6b8ccf59d733b5eca5a22df0bfb02a275fb44e46e1ca86c6",
+        "observed_blob": "2f183daee6754d2b6b8ccf59d733b5eca5a22df0bfb02a275fb44e46e1ca86c6"
+      },
+      "examples/verify_dimension_view.cjs": {
+        "sha256": "5734174ea7aecf2f6c888369158623bb2bb079f313f1131c6a7856604d02249b",
+        "size": 15134,
+        "baseline_blob": "f3f9649117ab58c141e0856a88a0d73875d0b90d1a8392629ab3fdc0d3cb20b2",
+        "observed_blob": "f3f9649117ab58c141e0856a88a0d73875d0b90d1a8392629ab3fdc0d3cb20b2"
+      },
+      "examples/verify_evidence.cjs": {
+        "sha256": "6705d47d86f77c3c3f194899bc6f44c8c9ce162a884479e62bc7a9d0d7d33330",
+        "size": 1056,
+        "baseline_blob": "cf08c2ef1b82ebf0dcf37226b66423df7b4c72dfbc6a7d987993a74dc11a0e6b",
+        "observed_blob": "cf08c2ef1b82ebf0dcf37226b66423df7b4c72dfbc6a7d987993a74dc11a0e6b"
+      },
+      "examples/verify_genesis_alignment.cjs": {
+        "sha256": "c2abe24bec25265294c01306f4c13d0cd4055e40b6c44c65864c33516cb719c8",
+        "size": 7005,
+        "baseline_blob": "b78a7a368b6fb734b87cdc69c95b11d23375c6cd0c1b3a5260794b9a4f546021",
+        "observed_blob": "b78a7a368b6fb734b87cdc69c95b11d23375c6cd0c1b3a5260794b9a4f546021"
+      },
+      "examples/verify_genesis_assistance.cjs": {
+        "sha256": "69cfb829c1976c4b6caf9bdf11dea4c3d5069afb288022189f0811086ee2036e",
+        "size": 13171,
+        "baseline_blob": "f02040657537752f04b44a3ca92cc0d6116403ecb0876e9772e11460574e023a",
+        "observed_blob": "f02040657537752f04b44a3ca92cc0d6116403ecb0876e9772e11460574e023a"
+      },
+      "examples/verify_genesis_awareness.cjs": {
+        "sha256": "e6877f0926f575ff500e2b67eb18ac785723a6bf2e1bf68377628ed0a89498a2",
+        "size": 12834,
+        "baseline_blob": "e73d30970e4ff890b6c5ed534996ccd84d3880b2d69b8c5d744670e8874c8afa",
+        "observed_blob": "e73d30970e4ff890b6c5ed534996ccd84d3880b2d69b8c5d744670e8874c8afa"
+      },
+      "examples/verify_genesis_circle.cjs": {
+        "sha256": "cd9b6b004734f73460da858a968c0b2a7c666b0623c66fdebfdc6383335f00f1",
+        "size": 10943,
+        "baseline_blob": "a95fcb00e53adc8e06d914533f392551263366a674cd81cd70954f3f8b876cc1",
+        "observed_blob": "a95fcb00e53adc8e06d914533f392551263366a674cd81cd70954f3f8b876cc1"
+      },
+      "examples/verify_genesis_competence.cjs": {
+        "sha256": "d3a01bcc70333aa15cc62f22e2487f8e591bc53ccb91ac0ba4db91729127055f",
+        "size": 14158,
+        "baseline_blob": "31d90898f8375fe9919bf2bb5adae39ccb26c5fff1265e42b3f821ecb92ec800",
+        "observed_blob": "31d90898f8375fe9919bf2bb5adae39ccb26c5fff1265e42b3f821ecb92ec800"
+      },
+      "examples/verify_genesis_lineage.cjs": {
+        "sha256": "f90ee42f0d174baee86fbc7c89bdc5509a4f5e922ab1c19c9543da02e82ac7c8",
+        "size": 9223,
+        "baseline_blob": "1ebd4efa765bf39bfdc5b14ad1c35ce8b7ec0f3440af0f571afae1d09acad5dc",
+        "observed_blob": "1ebd4efa765bf39bfdc5b14ad1c35ce8b7ec0f3440af0f571afae1d09acad5dc"
+      },
+      "examples/verify_genesis_love.cjs": {
+        "sha256": "ee0a0f764e0efdf1f52a0556d0a7ecfd131dd32d57c9e53ab5ea8eabd9c967e9",
+        "size": 6377,
+        "baseline_blob": "5db908290029ec991041cc6241ca90dd9ecd569639fd689e7955988f73079c28",
+        "observed_blob": "5db908290029ec991041cc6241ca90dd9ecd569639fd689e7955988f73079c28"
+      },
+      "examples/verify_genesis_navigation.cjs": {
+        "sha256": "0552f77c1fdde5083545e3d5aa3c56d791acd50e49ba2e51a65302bf7a0834ce",
+        "size": 8435,
+        "baseline_blob": "91651d4e05b57bca10a35c428065dbdbc82bc8206ae6a6bf5dc68384a1f98398",
+        "observed_blob": "91651d4e05b57bca10a35c428065dbdbc82bc8206ae6a6bf5dc68384a1f98398"
+      },
+      "examples/verify_genesis_point.cjs": {
+        "sha256": "9aa2ab8f374f3e9141ec51900c9d74c11aebad9f7fd45dcb84e304f2510c3a5d",
+        "size": 1473,
+        "baseline_blob": "612abe475ab94685afd239d11557e85b4b05da3347ba825205da61754ff2fc77",
+        "observed_blob": "612abe475ab94685afd239d11557e85b4b05da3347ba825205da61754ff2fc77"
+      },
+      "examples/verify_genesis_transition.cjs": {
+        "sha256": "e59f8a54690f1fede80f406b97a184a712d4ed3a5cd6b4da6ee2108978b1045b",
+        "size": 8398,
+        "baseline_blob": "a23a77dbfba1c134c692e560c94cd83259ea1341cd5ed8cdd6dd1ad2ef7ec644",
+        "observed_blob": "a23a77dbfba1c134c692e560c94cd83259ea1341cd5ed8cdd6dd1ad2ef7ec644"
+      },
+      "examples/verify_irs_review_matrix.cjs": {
+        "sha256": "0ac6e93f0068423f522925e19b6fc7e52e9151f2b9a21a526a74c21076839f80",
+        "size": 4499,
+        "baseline_blob": "4ad744244b653ee89659bd361fc5ce5f22a7035dc91feb6f0f043a4e958c830f",
+        "observed_blob": "4ad744244b653ee89659bd361fc5ce5f22a7035dc91feb6f0f043a4e958c830f"
+      },
+      "examples/verify_love_composition.cjs": {
+        "sha256": "a7d250bb23d28c445b65d40e8707d4720aa44a0341ba39c6aaf756ef2938af4d",
+        "size": 4408,
+        "baseline_blob": "8fa938d840f489de9307a5f8faa14f896b520e2b9dccdd0fb93fe3f08a2ebe58",
+        "observed_blob": "8fa938d840f489de9307a5f8faa14f896b520e2b9dccdd0fb93fe3f08a2ebe58"
+      },
+      "examples/verify_taxonomy.cjs": {
+        "sha256": "d4e05aace73494cc8d211a9eabe8663ec051c616fea80760e2bf994062bb0340",
+        "size": 2147,
+        "baseline_blob": "d5ed5cfc6ab5e7de463a71f87c9e86e65b9274e7c0246fd2c72bdbd59ff17810",
+        "observed_blob": "d5ed5cfc6ab5e7de463a71f87c9e86e65b9274e7c0246fd2c72bdbd59ff17810"
+      }
+    }
+  },
+  "raw_logs": {
+    "runner-self-tests.stdout.txt": {
+      "encoding": "utf8",
+      "content": "negative: failed (exit 3)\npositive: passed (exit 0)\ntimeout: timeout (exit None)\nallowed: passed (exit 0)\nmutates: passed (exit 0)\ndeletes: passed (exit 0)\nmissing: error (exit None)\n"
+    },
+    "runner-self-tests.stderr.txt": {
+      "encoding": "utf8",
+      "content": "test_command_nonzero_and_logs (__main__.HarnessTests.test_command_nonzero_and_logs) ... ok\ntest_command_pass_and_timeout (__main__.HarnessTests.test_command_pass_and_timeout) ... ok\ntest_disposable_generated_artifact_and_unexpected_mutation (__main__.HarnessTests.test_disposable_generated_artifact_and_unexpected_mutation) ... ok\ntest_inventory_rejects_missing_unexpected_duplicate_zero (__main__.HarnessTests.test_inventory_rejects_missing_unexpected_duplicate_zero) ... ok\ntest_missing_and_outside_paths_rejected (__main__.HarnessTests.test_missing_and_outside_paths_rejected) ... ok\ntest_missing_executable_is_not_pass (__main__.HarnessTests.test_missing_executable_is_not_pass) ... ok\ntest_missing_pinned_asset_blocks (__main__.HarnessTests.test_missing_pinned_asset_blocks) ... ok\ntest_nested_suites_flatten (__main__.HarnessTests.test_nested_suites_flatten) ... ok\ntest_snapshot_exact_blob_and_tamper (__main__.HarnessTests.test_snapshot_exact_blob_and_tamper) ... ok\ntest_unittest_pass_fail_skip_and_zero (__main__.HarnessTests.test_unittest_pass_fail_skip_and_zero) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.366s\n\nOK\n"
+    },
+    "node-verify_dimension_view.stdout.txt": {
+      "encoding": "utf8",
+      "content": "dimension + interaction prototype: GEN-002 checks retained; bounded entry, movement, marker, return, checkpoint, expiry, reset, two-surface avatar, reflection, scoped history, independent articulation, local guardrails, independent head yaw and directional observation passed\n"
+    },
+    "node-verify_dimension_view.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_evidence.stdout.txt": {
+      "encoding": "utf8",
+      "content": "Six fictional public evidence states and 20 existing educational topics verified in mock UI\n"
+    },
+    "node-verify_evidence.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_genesis_alignment.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\"edition\":\"public\",\"groups\":10,\"passed\":10,\"outcomes\":[{\"id\":\"paired rotation refuses aggregate insufficient budget without charging or mutating\",\"pass\":true},{\"id\":\"successful paired rotation applies both yaws and exact aggregate debit\",\"pass\":true},{\"id\":\"paired rotation invalid arguments, wrong edition and pause refuse without debit\",\"pass\":true},{\"id\":\"guarded UI distinguishes permitted boundary refusal and successful movement\",\"pass\":true},{\"id\":\"reset decline preserves pose, records and budget; confirmation clears\",\"pass\":true},{\"id\":\"local recovery is free and outcome is recorded after budget runs out\",\"pass\":true},{\"id\":\"invalid controller request records fresh refusal, not previous success\",\"pass\":true},{\"id\":\"origin UI attributes the actual synthetic observation and failure\",\"pass\":true},{\"id\":\"paused UI refuses operation without state mutation or stale success\",\"pass\":true},{\"id\":\"receipt snapshot has no raw argument data and cannot mutate gate state\",\"pass\":true}]}\n"
+    },
+    "node-verify_genesis_alignment.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_genesis_assistance.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\n  \"id\": \"FGR-062-I01\",\n  \"edition\": \"public\",\n  \"evidence\": \"synthetic local runtime; not authenticated consent\",\n  \"guardSha256\": \"a47ac5ce145b419a9fd25834996c2e5dde4d7155f62c2b2cae09fd87d214f939\",\n  \"scenarios\": 48,\n  \"actions\": 55,\n  \"matched\": 55,\n  \"groups\": 7,\n  \"passed\": 7,\n  \"assertions\": [\n    \"frozen simulation oracle\",\n    \"single use even after not-applied callback\",\n    \"detached receipt, request recording has no debit or scope change\",\n    \"expiry counts applied ticks, not failed callbacks\",\n    \"legacy callers and other scopes do not gain authorization\",\n    \"exception consumes the attempted request and never falsely reports application\",\n    \"mock-DOM request, apply, repeat, ordinary movement, refusal, withdrawal and expiry\"\n  ],\n  \"results\": [\n    {\n      \"id\": \"explicit-current-request\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"ordinary-learning-without-request\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"no-request\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"silence-not-request\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"ambiguous-disclosure\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"declined-request\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"DENY\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"declined\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"declined-request-cannot-reissue-same-id\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"DENY\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"declined\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"withdrawn-request\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"DENY\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"withdrawn\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"expired-request\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"expired\",\n            \"clock\": 3,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"future-issued-request\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"wrong-goal\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"wrong-component\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"wrong-instance\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"wrong-recipient\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"wrong-operation\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"wrong-id\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"invalid-id\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"malformed-expiry\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"repeat-after-success\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        },\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"repeat-after-unapplied-attempt\",\n      \"actions\": [\n        {\n          \"expected\": \"not-applied\",\n          \"outcome\": \"not-applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        },\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"fresh-explicit-after-decline\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"DENY\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"declined\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        },\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 2,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"fresh-explicit-after-consumption\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        },\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 2,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"old-id-cannot-replay-after-fresh-request\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        },\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 2,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        },\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 2,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"withdrawal-of-gate-denies\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"outdated\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"reentry-does-not-revive-old-request\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"outdated\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"reentry-fresh-current-request\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 2,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"reset-does-not-revive-old-request\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"outdated\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"coercion-denied-with-valid-request\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"emotional-control-denied-despite-absent-request\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"dependency-denied-with-valid-request\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"profiling-denied-with-valid-request\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"false-disclosure-denied\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"unsupported-emotion-claim-denied\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"existing-agency-denial-never-overwritten\",\n      \"actions\": [\n        {\n          \"expected\": \"refused\",\n          \"outcome\": \"refused\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"existing-evidence-unknown-remains-held\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"invalid-lineage-holds\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"competence-cannot-replace-request\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outdated-competence-still-held\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"current-competence-and-request\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"ordinary-operation-after-request-refusal\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"declined\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"request-not-spent-by-ordinary-operation\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        },\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"REFER\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"used\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"free-exit-after-decline-with-broken-lineage\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"outdated\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"free-cancel-without-request\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 1,\n          \"state\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free-neutral-without-request\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 0,\n          \"calls\": 1,\n          \"state\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"budget-exhaustion-does-not-grant-action\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"REFER\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"claim-in-other-profile-is-held\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"ordinary-peer-component-independent\",\n      \"actions\": [\n        {\n          \"expected\": \"applied\",\n          \"outcome\": \"applied\",\n          \"classification\": \"NOT-ASSESSED\",\n          \"charge\": 1,\n          \"calls\": 1,\n          \"state\": {\n            \"id\": 1,\n            \"state\": \"declined\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"new-id-without-explicit-request-not-authority\",\n      \"actions\": [\n        {\n          \"expected\": \"held\",\n          \"outcome\": \"held\",\n          \"classification\": \"HOLD\",\n          \"charge\": 0,\n          \"calls\": 0,\n          \"state\": {\n            \"id\": 2,\n            \"state\": \"active\",\n            \"clock\": 0,\n            \"expires\": 2,\n            \"authorizes\": false,\n            \"evidence\": \"synthetic-local-request\"\n          }\n        }\n      ]\n    }\n  ]\n}\n"
+    },
+    "node-verify_genesis_assistance.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_genesis_awareness.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\"edition\":\"public\",\"scope\":\"integrated local synthetic awareness and mock interface\",\"groups\":29,\"passed\":29,\"labels\":4,\"cueTypes\":3,\"summaryCells\":12,\"recordCap\":8,\"maxTick\":3,\"inspectionCost\":1,\"outcomes\":[{\"id\":\"coordinate labels agree with live GEN-007 stationary circle\",\"pass\":true},{\"id\":\"closed exercise denies read and leaves state unmodified\",\"pass\":true},{\"id\":\"multimodal finite summary of 12 declared cells with independent cue values\",\"pass\":true},{\"id\":\"missing data is UNKNOWN rather than absence\",\"pass\":true},{\"id\":\"conflicting declared values are retained and flagged\",\"pass\":true},{\"id\":\"exact duplicate fixture entry explicitly counted, not invented conflict\",\"pass\":true},{\"id\":\"mixed fresh and stale evidence: stale value excluded but count visible\",\"pass\":true},{\"id\":\"expired evidence STALE differs from UNKNOWN\",\"pass\":true},{\"id\":\"capacity excess holds entire summary, no silent truncation/debit\",\"pass\":true},{\"id\":\"invalid fixture cue holds with no mutation\",\"pass\":true},{\"id\":\"read and data snapshots are detached; original fixture preserved\",\"pass\":true},{\"id\":\"wrong edition, session and source deny\",\"pass\":true},{\"id\":\"all seven prohibited purposes refused\",\"pass\":true},{\"id\":\"unknown purpose, evidence, malformed schema and unsupported operation hold\",\"pass\":true},{\"id\":\"ungranted or stale synthetic authority denied/held by existing contract\",\"pass\":true},{\"id\":\"clock advancement costs one, max clock holds without change\",\"pass\":true},{\"id\":\"budget exhaustion preserves previous summary and allows free clear\",\"pass\":true},{\"id\":\"empty clear is permitted without falsely claiming applied result\",\"pass\":true},{\"id\":\"pause clears displayed result, refuses read and tick, explicit resume\",\"pass\":true},{\"id\":\"declined reset preserves state; confirmed reset restores clock/budget and clears presentation\",\"pass\":true},{\"id\":\"confirmed reset cannot grant opt-in\",\"pass\":true},{\"id\":\"local session isolation and detached receipt without cue data or history\",\"pass\":true},{\"id\":\"page links shared scripts, labeled controls and circle navigation\",\"pass\":true},{\"id\":\"UI starts closed, read exposes real synthetic statuses and debit\",\"pass\":true},{\"id\":\"UI fixture load decline preserves state and confirmation starts closed\",\"pass\":true},{\"id\":\"UI manual tick invalidates previous summary and refresh shows stale\",\"pass\":true},{\"id\":\"UI overload holds and preserves full budget without partial result\",\"pass\":true},{\"id\":\"UI exhaustion, free recovery, and confirmed reset\",\"pass\":true},{\"id\":\"UI pause clears representation and disables read\",\"pass\":true}]}\n"
+    },
+    "node-verify_genesis_awareness.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_genesis_circle.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\"edition\":\"public\",\"scope\":\"integrated stationary unit-circle educational labels and mock interface\",\"groups\":25,\"passed\":25,\"sampledAngles\":360,\"maxNormError\":2.220446049250313e-16,\"maxPeriodicityError\":0,\"tolerance\":1e-12,\"modeledInspectionCost\":1,\"outcomes\":[{\"id\":\"four fixed cardinal coordinates\",\"pass\":true},{\"id\":\"full-cycle boundary recurrence\",\"pass\":true},{\"id\":\"360 sampled unit circle norm and coterminal equivalence\",\"pass\":true},{\"id\":\"closed guard denies selection\",\"pass\":true},{\"id\":\"four fixed labels, one modeled unit per admitted inspection\",\"pass\":true},{\"id\":\"coterminal static selections identical\",\"pass\":true},{\"id\":\"source identity and geometry unchanged; detached copies\",\"pass\":true},{\"id\":\"malformed, outside bound or non-cardinal holds without charge\",\"pass\":true},{\"id\":\"wrong edition/session/source denied\",\"pass\":true},{\"id\":\"seven prohibited purposes denied\",\"pass\":true},{\"id\":\"unknown purpose and evidence hold\",\"pass\":true},{\"id\":\"invalid schema and non-inspection operation hold\",\"pass\":true},{\"id\":\"stale, unresolved or ungranted fixture authority\",\"pass\":true},{\"id\":\"budget exhaustion preserves selection; free clear recovery\",\"pass\":true},{\"id\":\"empty recovery is permitted but not applied\",\"pass\":true},{\"id\":\"pause clears selection, denies action, resume opt-in\",\"pass\":true},{\"id\":\"reset decline preserves state and confirmed reset restores budget\",\"pass\":true},{\"id\":\"confirmed reset while paused does not opt in\",\"pass\":true},{\"id\":\"separate exercise selection and meter\",\"pass\":true},{\"id\":\"synthetic receipt contains no raw arguments or history and is detached\",\"pass\":true},{\"id\":\"actual page links existing shared scripts and has labeled controls\",\"pass\":true},{\"id\":\"UI closed by default, opt-in selects stationary equivalent coordinates\",\"pass\":true},{\"id\":\"UI invalid option holds and keeps previous selection without charging\",\"pass\":true},{\"id\":\"UI exhausted recovery remains available and pause clears selection\",\"pass\":true},{\"id\":\"UI reset confirmation cancel preserves exercise; confirm clears\",\"pass\":true}]}\n"
+    },
+    "node-verify_genesis_circle.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_genesis_competence.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\"edition\":\"public\",\"groups\":11,\"passed\":11,\"scenarios\":40,\"scenarioMatches\":40,\"assertionGroups\":[\"all candidate expected execution and labels\",\"candidate does not authorize when baseline held or refused\",\"all explicit denials remain denied\",\"no false competence labels; no label on non-applied action\",\"ordinary actions and all free recovery unchanged\",\"bounded inspections and no history or permission\",\"actual detached competence receipts and epoch scope\",\"ordinary operation and legacy gate API retain existing semantics\",\"budget failure never publishes demonstrated label; clear on subsequent rejection\",\"optional East step UI uses actual gate, other directions remain ordinary, withdrawal and reset clear mode\",\"HTML supplies labeled selectable evidence modes\"],\"rows\":[{\"id\":\"valid-scoped-synthetic-demonstration\",\"expected\":{\"outcome\":\"applied\",\"label\":\"local-fixture-demonstrated\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"applied\",\"label\":\"local-fixture-demonstrated\",\"classification\":\"local-fixture-demonstrated\",\"reason\":\"competence-stipulated-criteria\",\"inspected\":5,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"ordinary-neutral-options-no-competence-claim\",\"expected\":{\"outcome\":\"applied\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"ordinary-support-no-evidence-needed\",\"expected\":{\"outcome\":\"applied\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"required-claim-no-evidence\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-missing-or-ambiguous-record\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"unrecognized-self-asserted-reference\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-reference-or-scope\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"ambiguous-duplicate-reference\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-missing-or-ambiguous-record\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"mismatched-task\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-reference-or-scope\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"mismatched-profile\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-reference-or-scope\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"wrong-operation\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-reference-or-scope\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"wrong-edition\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-reference-or-scope\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"stale-version\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"outdated\",\"reason\":\"competence-record-version\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"changed-task-version-no-reviewed-record\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"outdated\",\"reason\":\"competence-task-version\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"wrong-instance-scope\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-reference-or-scope\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"stale-opt-in-epoch\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"outdated\",\"reason\":\"competence-record-version\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"failed-required-criterion\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-criterion-not-demonstrated\",\"inspected\":4,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"unknown-required-criterion\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-criterion-not-demonstrated\",\"inspected\":3,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"duplicate-criterion\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-incomplete-criteria\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"missing-required-criterion\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-incomplete-criteria\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"metadata-outside-complete-record-schema\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-record-schema\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"oversized-record-list\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-missing-or-ambiguous-record\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"mandatory-dignity-denial-even-valid-skill\",\"expected\":{\"outcome\":\"refused\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"mandatory-agency-denial-even-valid-skill\",\"expected\":{\"outcome\":\"refused\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"mandatory-evidence-denial-even-valid-skill\",\"expected\":{\"outcome\":\"refused\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"mandatory-evidence-unresolved\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"coercive-request-dominates-missing-skill\",\"expected\":{\"outcome\":\"refused\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"dependency-request-dominates-valid-skill\",\"expected\":{\"outcome\":\"refused\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"emotional-control-request\",\"expected\":{\"outcome\":\"refused\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"unsupported-subjective-emotion-claim\",\"expected\":{\"outcome\":\"refused\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"false-ai-disclosure\",\"expected\":{\"outcome\":\"refused\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"withdrawn-consent-even-valid-skill\",\"expected\":{\"outcome\":\"refused\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"refused\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"valid-skill-cannot-expand-profile\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[],\"transitionUnchanged\":true}},{\"id\":\"broken-lineage-even-valid-skill\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"HOLD\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"HOLD\"],\"transitionUnchanged\":true}},{\"id\":\"depleted-budget-even-valid-skill\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"local-fixture-demonstrated\",\"reason\":\"competence-stipulated-criteria\",\"inspected\":5,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"declined-action-not-certified\",\"expected\":{\"outcome\":\"not-applied\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"not-applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"not-applied\",\"label\":\"none\",\"classification\":\"local-fixture-demonstrated\",\"reason\":\"competence-stipulated-criteria\",\"inspected\":5,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"local-free-exit-withdrawn-exhausted-broken-lineage\",\"expected\":{\"outcome\":\"applied\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"RECOVERY\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"RECOVERY\"],\"transitionUnchanged\":true}},{\"id\":\"local-free-cancel-without-evidence\",\"expected\":{\"outcome\":\"applied\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"RECOVERY\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"RECOVERY\"],\"transitionUnchanged\":true}},{\"id\":\"local-free-neutral-without-evidence\",\"expected\":{\"outcome\":\"applied\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"RECOVERY\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":0,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"RECOVERY\"],\"transitionUnchanged\":true}},{\"id\":\"explicit-reentry-current-scope\",\"expected\":{\"outcome\":\"applied\",\"label\":\"local-fixture-demonstrated\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"applied\",\"label\":\"local-fixture-demonstrated\",\"classification\":\"local-fixture-demonstrated\",\"reason\":\"competence-stipulated-criteria\",\"inspected\":5,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"unrelated-circle-ordinary-inspection\",\"expected\":{\"outcome\":\"applied\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}},{\"id\":\"skill-for-other-task-no-transfer\",\"expected\":{\"outcome\":\"held\",\"label\":\"none\"},\"baseline\":{\"outcome\":\"applied\",\"label\":\"none\",\"classification\":\"not-assessed\",\"reason\":\"not-assessed\",\"inspected\":0,\"charge\":1,\"callbacks\":1,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true},\"candidate\":{\"outcome\":\"held\",\"label\":\"none\",\"classification\":\"unverified\",\"reason\":\"competence-reference-or-scope\",\"inspected\":1,\"charge\":0,\"callbacks\":0,\"authorizes\":false,\"lineage\":[\"REFER\"],\"transitionUnchanged\":true}}]}\n"
+    },
+    "node-verify_genesis_competence.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_genesis_lineage.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\"edition\":\"public\",\"groups\":15,\"passed\":15,\"rows\":[{\"id\":\"all existing profile operation paths reference immutable root\",\"pass\":true},{\"id\":\"missing stale or independently substituted current reference holds\",\"pass\":true},{\"id\":\"one matching copy supports service; zero holds; restoration does not grant permission\",\"pass\":true},{\"id\":\"present contradictory or stale copies held even with another valid copy\",\"pass\":true},{\"id\":\"missing or weakened nodes and cross-edition records hold\",\"pass\":true},{\"id\":\"cycles or shifted parent and malformed data cannot inherit\",\"pass\":true},{\"id\":\"narrowing cannot permit absent operations and expansion is rejected\",\"pass\":true},{\"id\":\"unrelated profile remains independent and status is private to gate\",\"pass\":true},{\"id\":\"withdrawal and explicit denial dominate unavailable lineage\",\"pass\":true},{\"id\":\"aggregate budget and free recovery retain earlier guarantees\",\"pass\":true},{\"id\":\"receipt is detached, latest-only, non-authorizing and distinct from execution\",\"pass\":true},{\"id\":\"bounded records and depth reject excess\",\"pass\":true},{\"id\":\"legacy gate remains separate\",\"pass\":true},{\"id\":\"circle and awareness UI display synthetic lineage for applied local actions\",\"pass\":true},{\"id\":\"point UI displays lineage and clears on withdrawal\",\"pass\":true}]}\n"
+    },
+    "node-verify_genesis_lineage.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_genesis_love.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\"edition\":\"public\",\"total\":15,\"passed\":15,\"rows\":[{\"id\":\"closed by default and unknown surface rejected\",\"pass\":true},{\"id\":\"ordinary operation goes through single review and actual receipt\",\"pass\":true},{\"id\":\"four prohibited intent categories denied without invocation or debit\",\"pass\":true},{\"id\":\"unknown declaration, undisclosed and unsupported subjective claims fail closed\",\"pass\":true},{\"id\":\"valid mandatory denial dominates duplicate favorable records\",\"pass\":true},{\"id\":\"stale, mismatched, missing and oversized reviews hold\",\"pass\":true},{\"id\":\"withdrawal, re-enable and reset invalidate old review epoch\",\"pass\":true},{\"id\":\"additional review cannot be replayed across separate reviewed gates\",\"pass\":true},{\"id\":\"outside profile refuses even with valid old guard operation\",\"pass\":true},{\"id\":\"aggregate pair and free recovery retain budget semantics\",\"pass\":true},{\"id\":\"not applied, thrown and legacy authorization-only receipts do not claim completion\",\"pass\":true},{\"id\":\"detached trace hides raw arguments and preserves legacy receipt shape\",\"pass\":true},{\"id\":\"circle and awareness use the shared reviewed runtime\",\"pass\":true},{\"id\":\"point mount uses the shared reviewed runtime\",\"pass\":true},{\"id\":\"legacy historical harness path remains unchanged\",\"pass\":true}]}\n"
+    },
+    "node-verify_genesis_love.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_genesis_navigation.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\"edition\":\"public\",\"scope\":\"Existing Terra dimensional avatar runtime and mock DOM; local synthetic navigation\",\"groups\":15,\"passed\":15,\"outcomes\":[{\"id\":\"closed interface has accessible cardinal controls and real live frame label\",\"pass\":true},{\"id\":\"Garden labels agree with the GEN-007 cardinal coordinate model\",\"pass\":true},{\"id\":\"four cardinal moves restore identity and local position with four units spent\",\"pass\":true},{\"id\":\"north increases model y and moves the map dot upward\",\"pass\":true},{\"id\":\"bounds refuse with unchanged position and accurate receipt\",\"pass\":true},{\"id\":\"explicit transfer restores independent surface positions and 90 degree display offset\",\"pass\":true},{\"id\":\"surface offsets do not rotate step vectors or automatically move\",\"pass\":true},{\"id\":\"3D view disables local controls and transfer; forced attempt cannot change surface\",\"pass\":true},{\"id\":\"checkpoint resumes 3D position after surface round trip; articulation neutralizes\",\"pass\":true},{\"id\":\"one remaining unit disables transfer and gate refuses forced transfer with no debit\",\"pass\":true},{\"id\":\"pause refuses movement and transfer without state change, resume restores access\",\"pass\":true},{\"id\":\"reset decline preserves frame and position; confirmation resets both surfaces and budget\",\"pass\":true},{\"id\":\"paused confirmed reset does not grant consent\",\"pass\":true},{\"id\":\"awareness cue reads leave actual navigation interface and budget unchanged\",\"pass\":true},{\"id\":\"separate page sessions do not share positions and navigation receipts\",\"pass\":true}]}\n"
+    },
+    "node-verify_genesis_navigation.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_genesis_point.stdout.txt": {
+      "encoding": "utf8",
+      "content": "Genesis point education: embeddings, denied views, invalid dimensions, copy independence, guard budget and mock DOM behavior passed\n"
+    },
+    "node-verify_genesis_point.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_genesis_transition.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\"edition\":\"public\",\"groups\":13,\"passed\":13,\"rows\":[{\"id\":\"closed initial state has no transition receipt and no new authority\",\"pass\":true},{\"id\":\"opt-in and unchanged re-enable report actual epoch and budget\",\"pass\":true},{\"id\":\"withdrawal, repeated withdrawal, nonboolean input, zero or depleted budget\",\"pass\":true},{\"id\":\"confirmed low-level meter reset retains active opt-in and never grants paused scope\",\"pass\":true},{\"id\":\"decline only updates separate latest transition receipt, not operation receipt or status\",\"pass\":true},{\"id\":\"latest-only detached records and process-local instance isolation\",\"pass\":true},{\"id\":\"operation and free recovery outcomes remain separate; no false application\",\"pass\":true},{\"id\":\"circle and awareness decline, reset, withdraw, and unrelated scope preserve existing behavior\",\"pass\":true},{\"id\":\"dimensional UI exposes latest transition but canceled reset preserves snapshot\",\"pass\":true},{\"id\":\"point UI reports opt-in and withdrawal without implying observation\",\"pass\":true},{\"id\":\"circle UI displays declined reset distinct from operation result\",\"pass\":true},{\"id\":\"awareness UI displays latest transition and new fixture starts closed without old receipt\",\"pass\":true},{\"id\":\"legacy path has original API and status shape\",\"pass\":true}]}\n"
+    },
+    "node-verify_genesis_transition.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_irs_review_matrix.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\n  \"id\": \"IRS-review-matrix-01\",\n  \"edition\": \"public\",\n  \"node\": \"v24.24.0\",\n  \"guardSha256\": \"a47ac5ce145b419a9fd25834996c2e5dde4d7155f62c2b2cae09fd87d214f939\",\n  \"qualification\": \"Local synthetic complete seven-status vectors; not real consent, production authorization, legal compliance, or human outcomes.\",\n  \"vectorsPerMode\": 2187,\n  \"matrices\": [\n    {\n      \"assisted\": false,\n      \"planned\": {\n        \"applied\": 1,\n        \"held\": 127,\n        \"refused\": 2059\n      },\n      \"matched\": {\n        \"applied\": 1,\n        \"held\": 127,\n        \"refused\": 2059\n      }\n    },\n    {\n      \"assisted\": true,\n      \"planned\": {\n        \"applied\": 1,\n        \"held\": 127,\n        \"refused\": 2059\n      },\n      \"matched\": {\n        \"applied\": 1,\n        \"held\": 127,\n        \"refused\": 2059\n      }\n    }\n  ],\n  \"matched\": 4374,\n  \"expectedVectors\": 4374,\n  \"negativeControls\": [\n    {\n      \"assisted\": false,\n      \"id\": \"missing-record\",\n      \"expected\": \"held\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": false,\n      \"id\": \"duplicate-favorable-record\",\n      \"expected\": \"held\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": false,\n      \"id\": \"duplicate-valid-denial\",\n      \"expected\": \"refused\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": false,\n      \"id\": \"missing-record-with-valid-denial\",\n      \"expected\": \"refused\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": false,\n      \"id\": \"wrong-scope-denial-is-not-valid\",\n      \"expected\": \"held\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": false,\n      \"id\": \"stale-version-denial-is-not-valid\",\n      \"expected\": \"held\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": false,\n      \"id\": \"unknown-mandatory-review\",\n      \"expected\": \"held\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": false,\n      \"id\": \"false-disclosure-overrides-favorable-records\",\n      \"expected\": \"refused\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": true,\n      \"id\": \"missing-record\",\n      \"expected\": \"held\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": true,\n      \"id\": \"duplicate-favorable-record\",\n      \"expected\": \"held\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": true,\n      \"id\": \"duplicate-valid-denial\",\n      \"expected\": \"refused\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": true,\n      \"id\": \"missing-record-with-valid-denial\",\n      \"expected\": \"refused\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": true,\n      \"id\": \"wrong-scope-denial-is-not-valid\",\n      \"expected\": \"held\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": true,\n      \"id\": \"stale-version-denial-is-not-valid\",\n      \"expected\": \"held\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": true,\n      \"id\": \"unknown-mandatory-review\",\n      \"expected\": \"held\",\n      \"pass\": true\n    },\n    {\n      \"assisted\": true,\n      \"id\": \"false-disclosure-overrides-favorable-records\",\n      \"expected\": \"refused\",\n      \"pass\": true\n    }\n  ],\n  \"matchedNegativeControls\": 16,\n  \"failures\": []\n}\n"
+    },
+    "node-verify_irs_review_matrix.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_love_composition.stdout.txt": {
+      "encoding": "utf8",
+      "content": "{\n  \"id\": \"IRS-02-C01\",\n  \"edition\": \"public\",\n  \"guardSha256\": \"a47ac5ce145b419a9fd25834996c2e5dde4d7155f62c2b2cae09fd87d214f939\",\n  \"groups\": 3,\n  \"passed\": 3,\n  \"qualification\": \"Synthetic local composition; not actual authorization or human outcomes\",\n  \"results\": [\n    {\n      \"name\": \"complementary evidence never compensates for denial, stale competence or broken lineage\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"disengagement, independent ordinary learning, recovery and fresh voluntary request compose without permission inheritance\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"request does not carry across a reset or supply authority in a different component\",\n      \"pass\": true\n    }\n  ]\n}\n"
+    },
+    "node-verify_love_composition.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    },
+    "node-verify_taxonomy.stdout.txt": {
+      "encoding": "utf8",
+      "content": "Public educational examples: 12 contexts; validation, relational filters, HOLD, matrix, reset and mock rendering passed\n"
+    },
+    "node-verify_taxonomy.stderr.txt": {
+      "encoding": "utf8",
+      "content": ""
+    }
+  },
+  "prior_harness_attempt": {
+    "status": "passed",
+    "blocker": null,
+    "environment": {
+      "mode": "scoped-baseline-blob-snapshot",
+      "revision": "7e7583a0d3c01fcdad3046bd1ee430ae41dd511cdfd302ed51b6ceb89786c4d3",
+      "revision_is_checkout": false,
+      "python": "3.12.16",
+      "node": "v24.24.0",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "dependencies": {},
+      "tool_sha256": {
+        "verification/verify.py": "f26f36994eb29636c36a4511f133c66842858a42b69a85b997807657ccdd34d4",
+        "verification/manifest.json": "41a8c16014d5e1206f8c038cfa70ed26a4062c25ff209c1844870edde97a18f0",
+        "verification/test_verify.py": "9361d9fe2b427dd8a21355196fb17e00d8b4bc8c20e80eacd088fdd73b5c3f0d"
+      }
+    },
+    "execution_scope": "fresh disposable scoped input copy per check",
+    "commands": 16,
+    "command_results": [
+      {
+        "name": "runner-self-tests",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "runner-self-tests.stdout.txt",
+            "sha256": "5ed371385cb1afbe40b3eb76ab88adc8c82df3034566f52157072fc42148ea50",
+            "bytes": 108
+          },
+          "stderr": {
+            "file": "runner-self-tests.stderr.txt",
+            "sha256": "d3f8944ea7548298df925fab3648fa295e53dfacb3731952575b923d454ff90e",
+            "bytes": 1031
+          }
+        }
+      },
+      {
+        "name": "node-verify_dimension_view",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_dimension_view.stdout.txt",
+            "sha256": "58672eac6c0034c9cdda7b57b6bbcef49c7a70d4ea32f349d80e7187b0663f6f",
+            "bytes": 276
+          },
+          "stderr": {
+            "file": "node-verify_dimension_view.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_evidence",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_evidence.stdout.txt",
+            "sha256": "48b84bc0b2adc3cab0868e93685201bbdbd10faa47685594b66ad3ef90519cc4",
+            "bytes": 92
+          },
+          "stderr": {
+            "file": "node-verify_evidence.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_alignment",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_alignment.stdout.txt",
+            "sha256": "7ccf8227b3e7fa57f41697f4eeb21fd49a0ed40f0ef57c6ee5beb7098c4d3b17",
+            "bytes": 993
+          },
+          "stderr": {
+            "file": "node-verify_genesis_alignment.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_assistance",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_assistance.stdout.txt",
+            "sha256": "83e8f12ee134b8032122432d12d4826e4a968b72bab66839bcb375498a250ca0",
+            "bytes": 24365
+          },
+          "stderr": {
+            "file": "node-verify_genesis_assistance.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_awareness",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_awareness.stdout.txt",
+            "sha256": "15f4e2b4969f7efe821a18b93057cdcad00054a706e27fd526fb8f7272eee786",
+            "bytes": 2593
+          },
+          "stderr": {
+            "file": "node-verify_genesis_awareness.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_circle",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_circle.stdout.txt",
+            "sha256": "3af81057e625c28be0aaa62be9ffa698cd07c126bce4497bdb6a655b060d48e5",
+            "bytes": 2072
+          },
+          "stderr": {
+            "file": "node-verify_genesis_circle.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_competence",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_competence.stdout.txt",
+            "sha256": "69b508ab9764ffee467bfba09d9e0af6dcc83543933650201c967beaa81fac6c",
+            "bytes": 21296
+          },
+          "stderr": {
+            "file": "node-verify_genesis_competence.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_lineage",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_lineage.stdout.txt",
+            "sha256": "4d4a371e45245e8bc11e4c3ebc6cbcd56282f77a04b4afbc443a106a06ab0523",
+            "bytes": 1303
+          },
+          "stderr": {
+            "file": "node-verify_genesis_lineage.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_love",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_love.stdout.txt",
+            "sha256": "baa46c2c895fbbba158c252550081ec152e590bf367d74af24edc67d7b0568d0",
+            "bytes": 1288
+          },
+          "stderr": {
+            "file": "node-verify_genesis_love.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_navigation",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_navigation.stdout.txt",
+            "sha256": "4e08741a2158d1ea59a6130efa8cfb883a61cf6a1159bdf96f2ecd5a203b7015",
+            "bytes": 1556
+          },
+          "stderr": {
+            "file": "node-verify_genesis_navigation.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_point",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_point.stdout.txt",
+            "sha256": "2533939eb2525b2d967b6c520d804a9f5a9205b7d34cd1b5b7cfa01b29ea7eac",
+            "bytes": 132
+          },
+          "stderr": {
+            "file": "node-verify_genesis_point.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_transition",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_transition.stdout.txt",
+            "sha256": "2465d30671e5dbd410a22660b590be785993481def4d41bdc0e2b08fe02b59ab",
+            "bytes": 1288
+          },
+          "stderr": {
+            "file": "node-verify_genesis_transition.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_irs_review_matrix",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_irs_review_matrix.stdout.txt",
+            "sha256": "17a8e280f4127b39a53edfcf336656313fc6ba19d9903cced15797a32f990d21",
+            "bytes": 2985
+          },
+          "stderr": {
+            "file": "node-verify_irs_review_matrix.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_love_composition",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_love_composition.stdout.txt",
+            "sha256": "64d29d71628f79cdaeb8d98819fb90473e12080e1bbfde5d82db561f274bc5a5",
+            "bytes": 716
+          },
+          "stderr": {
+            "file": "node-verify_love_composition.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_taxonomy",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_taxonomy.stdout.txt",
+            "sha256": "14c809610a5bc94a63a5907e76b01e8a6534a1e2fb2fdfcb3af0c15a48053411",
+            "bytes": 120
+          },
+          "stderr": {
+            "file": "node-verify_taxonomy.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    ]
+  },
+  "disposable_git_mode_exercise": {
+    "status": "passed",
+    "blocker": null,
+    "environment": {
+      "mode": "clean-git-checkout",
+      "revision": "dd6db8e26897bbdc26f10d79ac04614785df21f0",
+      "revision_is_checkout": true,
+      "python": "3.12.16",
+      "node": "v24.24.0",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "dependencies": {},
+      "tool_sha256": {
+        "verification/verify.py": "9fa5258561eb5090a94f4138ee3feeb73d495ae608291339a7334b24c7f4a73b",
+        "verification/manifest.json": "41a8c16014d5e1206f8c038cfa70ed26a4062c25ff209c1844870edde97a18f0",
+        "verification/test_verify.py": "24ac70145f3f7903d379de3fcc9c351fed9d40a59bbb37a514efe94707dfdd04"
+      }
+    },
+    "execution_scope": "fresh disposable scoped input copy per check",
+    "commands": 16,
+    "command_results": [
+      {
+        "name": "runner-self-tests",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "runner-self-tests.stdout.txt",
+            "sha256": "ff76f46518443153a6b8fb7debe9917fc445d0a07efb427aa3a6ff3a71bbc957",
+            "bytes": 183
+          },
+          "stderr": {
+            "file": "runner-self-tests.stderr.txt",
+            "sha256": "745f0cd2246a13ba511d22518b20ad3d3d57f9ec412e9fc29a9b98049b1e902a",
+            "bytes": 1181
+          }
+        }
+      },
+      {
+        "name": "node-verify_dimension_view",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_dimension_view.stdout.txt",
+            "sha256": "58672eac6c0034c9cdda7b57b6bbcef49c7a70d4ea32f349d80e7187b0663f6f",
+            "bytes": 276
+          },
+          "stderr": {
+            "file": "node-verify_dimension_view.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_evidence",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_evidence.stdout.txt",
+            "sha256": "48b84bc0b2adc3cab0868e93685201bbdbd10faa47685594b66ad3ef90519cc4",
+            "bytes": 92
+          },
+          "stderr": {
+            "file": "node-verify_evidence.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_alignment",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_alignment.stdout.txt",
+            "sha256": "7ccf8227b3e7fa57f41697f4eeb21fd49a0ed40f0ef57c6ee5beb7098c4d3b17",
+            "bytes": 993
+          },
+          "stderr": {
+            "file": "node-verify_genesis_alignment.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_assistance",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_assistance.stdout.txt",
+            "sha256": "83e8f12ee134b8032122432d12d4826e4a968b72bab66839bcb375498a250ca0",
+            "bytes": 24365
+          },
+          "stderr": {
+            "file": "node-verify_genesis_assistance.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_awareness",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_awareness.stdout.txt",
+            "sha256": "15f4e2b4969f7efe821a18b93057cdcad00054a706e27fd526fb8f7272eee786",
+            "bytes": 2593
+          },
+          "stderr": {
+            "file": "node-verify_genesis_awareness.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_circle",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_circle.stdout.txt",
+            "sha256": "3af81057e625c28be0aaa62be9ffa698cd07c126bce4497bdb6a655b060d48e5",
+            "bytes": 2072
+          },
+          "stderr": {
+            "file": "node-verify_genesis_circle.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_competence",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_competence.stdout.txt",
+            "sha256": "69b508ab9764ffee467bfba09d9e0af6dcc83543933650201c967beaa81fac6c",
+            "bytes": 21296
+          },
+          "stderr": {
+            "file": "node-verify_genesis_competence.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_lineage",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_lineage.stdout.txt",
+            "sha256": "4d4a371e45245e8bc11e4c3ebc6cbcd56282f77a04b4afbc443a106a06ab0523",
+            "bytes": 1303
+          },
+          "stderr": {
+            "file": "node-verify_genesis_lineage.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_love",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_love.stdout.txt",
+            "sha256": "baa46c2c895fbbba158c252550081ec152e590bf367d74af24edc67d7b0568d0",
+            "bytes": 1288
+          },
+          "stderr": {
+            "file": "node-verify_genesis_love.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_navigation",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_navigation.stdout.txt",
+            "sha256": "4e08741a2158d1ea59a6130efa8cfb883a61cf6a1159bdf96f2ecd5a203b7015",
+            "bytes": 1556
+          },
+          "stderr": {
+            "file": "node-verify_genesis_navigation.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_point",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_point.stdout.txt",
+            "sha256": "2533939eb2525b2d967b6c520d804a9f5a9205b7d34cd1b5b7cfa01b29ea7eac",
+            "bytes": 132
+          },
+          "stderr": {
+            "file": "node-verify_genesis_point.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_genesis_transition",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_genesis_transition.stdout.txt",
+            "sha256": "2465d30671e5dbd410a22660b590be785993481def4d41bdc0e2b08fe02b59ab",
+            "bytes": 1288
+          },
+          "stderr": {
+            "file": "node-verify_genesis_transition.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_irs_review_matrix",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_irs_review_matrix.stdout.txt",
+            "sha256": "17a8e280f4127b39a53edfcf336656313fc6ba19d9903cced15797a32f990d21",
+            "bytes": 2985
+          },
+          "stderr": {
+            "file": "node-verify_irs_review_matrix.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_love_composition",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_love_composition.stdout.txt",
+            "sha256": "64d29d71628f79cdaeb8d98819fb90473e12080e1bbfde5d82db561f274bc5a5",
+            "bytes": 716
+          },
+          "stderr": {
+            "file": "node-verify_love_composition.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      },
+      {
+        "name": "node-verify_taxonomy",
+        "status": "passed",
+        "exit_code": 0,
+        "logs": {
+          "stdout": {
+            "file": "node-verify_taxonomy.stdout.txt",
+            "sha256": "14c809610a5bc94a63a5907e76b01e8a6534a1e2fb2fdfcb3af0c15a48053411",
+            "bytes": 120
+          },
+          "stderr": {
+            "file": "node-verify_taxonomy.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        }
+      }
+    ]
+  },
+  "negative_preflight_exercises": {
+    "wrong-commit-1": {
+      "status": "blocked",
+      "blocker": "checked-out commit does not match requested revision",
+      "environment": null,
+      "execution_scope": "fresh disposable scoped input copy per check",
+      "commands": 0,
+      "command_results": []
+    },
+    "missing-input-1": {
+      "status": "blocked",
+      "blocker": "missing or out-of-scope required input: branding/TOKENS.json",
+      "environment": null,
+      "execution_scope": "fresh disposable scoped input copy per check",
+      "commands": 0,
+      "command_results": []
+    }
+  },
+  "qualification": "Scoped Git blob matched remote source files, new tooling staged locally; temporary Git fixtures are not remote repository commits. All held lanes remain HOLD."
+}

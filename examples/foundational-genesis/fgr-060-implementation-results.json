@@ -1,0 +1,147 @@
+{
+  "id": "FGR-060",
+  "edition": "public",
+  "author": "Kyle Alexander Steen",
+  "assistance": "AI-assisted; unsigned; human acceptance pending",
+  "date": "2026-12-21",
+  "baseline": "64ea368a3820545ce26e6079bf0b4eabb0900c98533dbbed6505a361c32c086c",
+  "evidence": "Local Node synthetic fixture and mock DOM verification only",
+  "baselineNewTest": {
+    "exit": 1,
+    "groups": 15,
+    "passed": 1
+  },
+  "candidate": {
+    "exit": 0,
+    "checks": [
+      {
+        "script": "verify_dimension_view.cjs",
+        "exit": 0
+      },
+      {
+        "script": "verify_genesis_alignment.cjs",
+        "groups": 10,
+        "passed": 10,
+        "exit": 0
+      },
+      {
+        "script": "verify_genesis_awareness.cjs",
+        "groups": 29,
+        "passed": 29,
+        "exit": 0
+      },
+      {
+        "script": "verify_genesis_circle.cjs",
+        "groups": 25,
+        "passed": 25,
+        "exit": 0
+      },
+      {
+        "script": "verify_genesis_lineage.cjs",
+        "groups": 15,
+        "passed": 15,
+        "rows": [
+          {
+            "id": "all existing profile operation paths reference immutable root",
+            "pass": true
+          },
+          {
+            "id": "missing stale or independently substituted current reference holds",
+            "pass": true
+          },
+          {
+            "id": "one matching copy supports service; zero holds; restoration does not grant permission",
+            "pass": true
+          },
+          {
+            "id": "present contradictory or stale copies held even with another valid copy",
+            "pass": true
+          },
+          {
+            "id": "missing or weakened nodes and cross-edition records hold",
+            "pass": true
+          },
+          {
+            "id": "cycles or shifted parent and malformed data cannot inherit",
+            "pass": true
+          },
+          {
+            "id": "narrowing cannot permit absent operations and expansion is rejected",
+            "pass": true
+          },
+          {
+            "id": "unrelated profile remains independent and status is private to gate",
+            "pass": true
+          },
+          {
+            "id": "withdrawal and explicit denial dominate unavailable lineage",
+            "pass": true
+          },
+          {
+            "id": "aggregate budget and free recovery retain earlier guarantees",
+            "pass": true
+          },
+          {
+            "id": "receipt is detached, latest-only, non-authorizing and distinct from execution",
+            "pass": true
+          },
+          {
+            "id": "bounded records and depth reject excess",
+            "pass": true
+          },
+          {
+            "id": "legacy gate remains separate",
+            "pass": true
+          },
+          {
+            "id": "circle and awareness UI display synthetic lineage for applied local actions",
+            "pass": true
+          },
+          {
+            "id": "point UI displays lineage and clears on withdrawal",
+            "pass": true
+          }
+        ],
+        "exit": 0
+      },
+      {
+        "script": "verify_genesis_love.cjs",
+        "passed": 15,
+        "exit": 0
+      },
+      {
+        "script": "verify_genesis_navigation.cjs",
+        "groups": 15,
+        "passed": 15,
+        "exit": 0
+      },
+      {
+        "script": "verify_genesis_point.cjs",
+        "exit": 0
+      },
+      {
+        "script": "verify_genesis_transition.cjs",
+        "groups": 13,
+        "passed": 13,
+        "exit": 0
+      }
+    ]
+  },
+  "scope": {
+    "profileOperations": 17,
+    "profiles": 4,
+    "localRootCopies": 2,
+    "principleVersion": 1,
+    "rootComparison": "Exact structured comparison with immutable built-in reference; not cryptographic authentication",
+    "authority": "non-authorizing",
+    "recovery": "free exit/cancel/neutral without lineage"
+  },
+  "holds": [
+    "native browser acceptance",
+    "whole-system regression",
+    "independent assurance",
+    "authenticated policy distribution and release governance",
+    "actual performance/resource benchmarking",
+    "human acceptance/signature"
+  ]
+}

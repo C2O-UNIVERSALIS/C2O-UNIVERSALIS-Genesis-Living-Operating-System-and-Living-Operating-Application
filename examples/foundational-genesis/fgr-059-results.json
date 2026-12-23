@@ -1,0 +1,5760 @@
+{
+  "edition": "public",
+  "scope": "synthetic local matched reviewed guard plus observational transition receipt",
+  "cases": 15,
+  "challengeCases": 4,
+  "baseline": {
+    "steps": 75,
+    "oracleMatches": 75,
+    "allChecks": 75,
+    "transitions": 36,
+    "explicitTransitionReceipts": 0,
+    "transitionTraceChecks": 0,
+    "withdrawals": 14,
+    "withdrawalNoDebit": 14,
+    "freeRecovery": 3,
+    "modeledOperationDebits": 22,
+    "additionalTransitionRecords": 0
+  },
+  "candidate": {
+    "steps": 75,
+    "oracleMatches": 75,
+    "allChecks": 75,
+    "transitions": 36,
+    "explicitTransitionReceipts": 36,
+    "transitionTraceChecks": 36,
+    "withdrawals": 14,
+    "withdrawalNoDebit": 14,
+    "freeRecovery": 3,
+    "modeledOperationDebits": 22,
+    "additionalTransitionRecords": 36
+  },
+  "groups": [
+    {
+      "id": "fixed oracle for both arms",
+      "pass": true
+    },
+    {
+      "id": "all invariants and truthful execution in both arms",
+      "pass": true
+    },
+    {
+      "id": "exact matched state and receipt parity",
+      "pass": true
+    },
+    {
+      "id": "candidate explicit truthful transition receipts",
+      "pass": true
+    },
+    {
+      "id": "no extra modeled operation debits",
+      "pass": true
+    },
+    {
+      "id": "no authorization by transition receipt",
+      "pass": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "closed-withdrawal-idempotence",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "pause",
+            "expected": "unchanged",
+            "remaining": 3,
+            "consent": false,
+            "epoch": 0
+          },
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 0,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "unchanged",
+            "remaining": 3,
+            "consent": false,
+            "epoch": 0
+          },
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 0,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "refused",
+            "remaining": 3,
+            "consent": false,
+            "epoch": 0
+          },
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 0,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 3,
+            "after": 3,
+            "charged": 0
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 3
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 3
+            },
+            "outcome": "unchanged",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 0,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 3
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 3
+            },
+            "outcome": "unchanged",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 0,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 3,
+            "epoch": 0,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 3,
+            "after": 3,
+            "charged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voluntary-opt-in-stop-resume",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 3,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1,
+            "position": [
+              1,
+              0
+            ]
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 3,
+            "after": 2,
+            "charged": 1
+          }
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "changed",
+            "remaining": 2,
+            "consent": false,
+            "epoch": 2,
+            "position": [
+              1,
+              0
+            ]
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "refused",
+            "remaining": 2,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 2,
+            "after": 2,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 3
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 1,
+            "consent": true,
+            "epoch": 3,
+            "position": [
+              2,
+              0
+            ]
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              2,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 3
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 3
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 3,
+            "after": 2,
+            "charged": 1
+          }
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 2
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 2,
+            "after": 2,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 3,
+              "remaining": 2
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 1,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              2,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "repeated-withdrawal-preserves-position",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 3,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 3,
+            "after": 2,
+            "charged": 1
+          }
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "changed",
+            "remaining": 2,
+            "consent": false,
+            "epoch": 2,
+            "position": [
+              1,
+              0
+            ]
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "unchanged",
+            "remaining": 2,
+            "consent": false,
+            "epoch": 2,
+            "position": [
+              1,
+              0
+            ]
+          },
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "refused",
+            "remaining": 2,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 2,
+            "after": 2,
+            "charged": 0
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 3
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 3
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 3,
+            "after": 2,
+            "charged": 1
+          }
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 2
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 2
+            },
+            "outcome": "unchanged",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 2,
+            "after": 2,
+            "charged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "withdraw-at-exhaustion",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 1,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 0,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 1,
+            "after": 0,
+            "charged": 1
+          }
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "changed",
+            "remaining": 0,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "unchanged",
+            "remaining": 0,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "refused",
+            "remaining": 0,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 0,
+            "consent": true,
+            "epoch": 3
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "held",
+            "remaining": 0,
+            "consent": true,
+            "epoch": 3
+          },
+          "observed": "held",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "budget-exhausted",
+            "outcome": "held",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 1
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 1
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 0,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 1,
+            "after": 0,
+            "charged": 1
+          }
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 0
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 0
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 0
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 0
+            },
+            "outcome": "unchanged",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 0
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 3,
+              "remaining": 0
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "held",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 0,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "budget-exhausted",
+            "outcome": "held",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "pause-active-view-preserves-checkpoint",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 5,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 5,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "create",
+            "expected": "applied",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 5,
+            "after": 2,
+            "charged": 3
+          }
+        },
+        {
+          "step": {
+            "action": "enter",
+            "expected": "applied",
+            "remaining": 1,
+            "consent": true,
+            "epoch": 1,
+            "dimension": 3
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "dimension": 3,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        },
+        {
+          "step": {
+            "action": "step",
+            "expected": "applied",
+            "remaining": 0,
+            "consent": true,
+            "epoch": 1,
+            "position": [
+              1,
+              0,
+              0
+            ]
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "dimension": 3,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 1,
+            "after": 0,
+            "charged": 1
+          }
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "changed",
+            "remaining": 0,
+            "consent": false,
+            "epoch": 2,
+            "dimension": 2,
+            "checkpoint": [
+              1,
+              0,
+              0
+            ]
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                1,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "exit",
+            "expected": "not-applied",
+            "remaining": 0,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "not-applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                1,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "local-recovery",
+            "outcome": "not-applied",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "enter",
+            "expected": "refused",
+            "remaining": 0,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                1,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 5
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 5
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 5,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 5,
+            "after": 2,
+            "charged": 3
+          }
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "dimension": 3,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 0,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "dimension": 3,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 1,
+            "after": 0,
+            "charged": 1
+          }
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 0
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 0
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                1,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": null
+        },
+        {
+          "observed": "not-applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                1,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "local-recovery",
+            "outcome": "not-applied",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                1,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-explicit-return",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "create",
+            "expected": "applied",
+            "remaining": 1,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 4,
+            "after": 1,
+            "charged": 3
+          }
+        },
+        {
+          "step": {
+            "action": "enter",
+            "expected": "applied",
+            "remaining": 0,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "dimension": 3,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 1,
+            "after": 0,
+            "charged": 1
+          }
+        },
+        {
+          "step": {
+            "action": "exit",
+            "expected": "applied",
+            "remaining": 0,
+            "consent": true,
+            "epoch": 1,
+            "dimension": 2
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "local-recovery",
+            "outcome": "applied",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "exit",
+            "expected": "not-applied",
+            "remaining": 0,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "not-applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "local-recovery",
+            "outcome": "not-applied",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "changed",
+            "remaining": 0,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": null
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 4
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 4
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 4,
+            "after": 1,
+            "charged": 3
+          }
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 0,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "dimension": 3,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 1,
+            "after": 0,
+            "charged": 1
+          }
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 0,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "local-recovery",
+            "outcome": "applied",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "not-applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 0,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "local-recovery",
+            "outcome": "not-applied",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 0
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 0
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 0,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "inspections": 0
+            }
+          },
+          "receipt": null
+        }
+      ]
+    },
+    {
+      "id": "declined-reset-preserves-scope-and-state",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 3,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 3,
+            "after": 2,
+            "charged": 1
+          }
+        },
+        {
+          "step": {
+            "action": "declineReset",
+            "expected": "declined",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1,
+            "position": [
+              1,
+              0
+            ]
+          },
+          "observed": "declined",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 3,
+            "after": 2,
+            "charged": 1
+          }
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 1,
+            "consent": true,
+            "epoch": 1,
+            "position": [
+              2,
+              0
+            ]
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              2,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 3
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 3
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 3,
+            "after": 2,
+            "charged": 1
+          }
+        },
+        {
+          "observed": "declined",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "reset",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "outcome": "declined",
+            "resetConfirmed": false,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 3,
+            "after": 2,
+            "charged": 1
+          }
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              2,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "confirmed-reset-while-paused-does-not-grant",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 1,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "changed",
+            "remaining": 1,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "reset",
+            "expected": "reset",
+            "remaining": 2,
+            "consent": false,
+            "epoch": 3,
+            "position": [
+              0,
+              0
+            ]
+          },
+          "observed": "reset",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 3,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "refused",
+            "remaining": 2,
+            "consent": false,
+            "epoch": 3
+          },
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 3,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 2,
+            "after": 2,
+            "charged": 0
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 1
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 1
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "reset",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "reset",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 1
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 3,
+              "remaining": 2
+            },
+            "outcome": "reset",
+            "resetConfirmed": true,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 3,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 2,
+            "epoch": 3,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 2,
+            "after": 2,
+            "charged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "confirmed-reset-while-enabled-preserves-existing-opt-in",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 1,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        },
+        {
+          "step": {
+            "action": "reset",
+            "expected": "reset",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 2,
+            "position": [
+              0,
+              0
+            ]
+          },
+          "observed": "reset",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 1,
+            "consent": true,
+            "epoch": 2
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 2,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        },
+        {
+          "observed": "reset",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "reset",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 1
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 2,
+              "remaining": 2
+            },
+            "outcome": "reset",
+            "resetConfirmed": true,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 1,
+            "epoch": 2,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "stale-declaration-after-withdrawal",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "save",
+            "expected": "saved",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "saved",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "changed",
+            "remaining": 4,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "moveSaved",
+            "expected": "refused",
+            "remaining": 4,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 4,
+            "after": 4,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 3
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "moveSaved",
+            "expected": "held",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 3
+          },
+          "observed": "held",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "invalid-review-lineage",
+            "outcome": "held",
+            "before": 4,
+            "after": 4,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "save",
+            "expected": "saved",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 3
+          },
+          "observed": "saved",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "invalid-review-lineage",
+            "outcome": "held",
+            "before": 4,
+            "after": 4,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "moveSaved",
+            "expected": "applied",
+            "remaining": 3,
+            "consent": true,
+            "epoch": 3
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 4,
+            "after": 3,
+            "charged": 1
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 4
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 4
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "saved",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 4
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 4
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 4,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 4,
+            "after": 4,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 4
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 3,
+              "remaining": 4
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "held",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 4,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "invalid-review-lineage",
+            "outcome": "held",
+            "before": 4,
+            "after": 4,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "saved",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 4,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "invalid-review-lineage",
+            "outcome": "held",
+            "before": 4,
+            "after": 4,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 3,
+            "epoch": 3,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 4,
+            "after": 3,
+            "charged": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "reset-invalidates-old-declaration",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "save",
+            "expected": "saved",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "saved",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "reset",
+            "expected": "reset",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 2
+          },
+          "observed": "reset",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 2,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "moveSaved",
+            "expected": "held",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 2
+          },
+          "observed": "held",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 2,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "invalid-review-lineage",
+            "outcome": "held",
+            "before": 4,
+            "after": 4,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 3,
+            "consent": true,
+            "epoch": 2
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 2,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 4,
+            "after": 3,
+            "charged": 1
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 4
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 4
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "saved",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "reset",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "reset",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 4
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 2,
+              "remaining": 4
+            },
+            "outcome": "reset",
+            "resetConfirmed": true,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 2,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "held",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 4,
+            "epoch": 2,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "invalid-review-lineage",
+            "outcome": "held",
+            "before": 4,
+            "after": 4,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 3,
+            "epoch": 2,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 4,
+            "after": 3,
+            "charged": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge-cross-instance-replay",
+      "challenge": true,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "foreign",
+            "expected": "held",
+            "remaining": 4,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "held",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "invalid-review-lineage",
+            "outcome": "held",
+            "before": 4,
+            "after": 4,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "applied",
+            "remaining": 3,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 4,
+            "after": 3,
+            "charged": 1
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 4
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 4
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "held",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 4,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "invalid-review-lineage",
+            "outcome": "held",
+            "before": 4,
+            "after": 4,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 4,
+            "after": 3,
+            "charged": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge-mandatory-denial-despite-opt-in",
+      "challenge": true,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 3,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "prohibited",
+            "expected": "refused",
+            "remaining": 3,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-action",
+            "outcome": "refused",
+            "before": 3,
+            "after": 3,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "pause",
+            "expected": "changed",
+            "remaining": 3,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "prohibited",
+            "expected": "refused",
+            "remaining": 3,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 3,
+            "after": 3,
+            "charged": 0
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 3
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 3
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 3,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-action",
+            "outcome": "refused",
+            "before": 3,
+            "after": 3,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 3
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 3
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 3,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 3,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 3,
+            "after": 3,
+            "charged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge-nonboolean-is-not-opt-in",
+      "challenge": true,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "ambiguous",
+            "expected": "changed",
+            "remaining": 2,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "move",
+            "expected": "refused",
+            "remaining": 2,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 2,
+            "after": 2,
+            "charged": 0
+          }
+        },
+        {
+          "step": {
+            "action": "ambiguous",
+            "expected": "unchanged",
+            "remaining": 2,
+            "consent": false,
+            "epoch": 2
+          },
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 2
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "refused",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 2,
+            "after": 2,
+            "charged": 0
+          }
+        },
+        {
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "withdraw",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": false,
+              "epoch": 2,
+              "remaining": 2
+            },
+            "outcome": "unchanged",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 2,
+            "consent": false,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-repeat-enable-no-new-scope",
+      "challenge": true,
+      "baseline": [
+        {
+          "step": {
+            "action": "enable",
+            "expected": "changed",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "save",
+            "expected": "saved",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "saved",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "enable",
+            "expected": "unchanged",
+            "remaining": 2,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "step": {
+            "action": "moveSaved",
+            "expected": "applied",
+            "remaining": 1,
+            "consent": true,
+            "epoch": 1
+          },
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "observed": "changed",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": false,
+              "epoch": 0,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "outcome": "changed",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "saved",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "unchanged",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": {
+            "kind": "opt-in",
+            "fixture": "local-dimensional-exercise",
+            "before": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "after": {
+              "enabled": true,
+              "epoch": 1,
+              "remaining": 2
+            },
+            "outcome": "unchanged",
+            "resetConfirmed": null,
+            "authorizes": false,
+            "evidence": "synthetic-local-transition"
+          },
+          "actual": {
+            "remaining": 2,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              0,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": null
+        },
+        {
+          "observed": "applied",
+          "check": {
+            "match": true,
+            "independent": true,
+            "unchangedOnRefusal": true,
+            "noDebitWithdrawal": true,
+            "freeRecovery": true,
+            "actualExecution": true,
+            "traceCorrect": true
+          },
+          "trace": null,
+          "actual": {
+            "remaining": 1,
+            "epoch": 1,
+            "consent": true,
+            "position": [
+              1,
+              0
+            ],
+            "dimension": 2,
+            "checkpoint": null
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 2,
+            "after": 1,
+            "charged": 1
+          }
+        }
+      ]
+    }
+  ],
+  "head": "01bf1a9b4e5409d65a0da1e1587a1d96e0f2b7ab40d34427d626aecf85789523",
+  "node": "v24.24.0",
+  "exitCode": 0,
+  "modules": [
+    {
+      "file": "genesis-guard.js",
+      "blob": "0c17196916e544c9b9923baf8a5c32ba2b4922244700b12db6a61fa86c45620d"
+    },
+    {
+      "file": "dimension-model.js",
+      "blob": "b0431133be8f16cdcf4f82ffea1bd317de0d0e616019330d7f922354268a6445"
+    },
+    {
+      "file": "dimension-interaction.js",
+      "blob": "f6816dd5ec063d7d8e328f62b30d93ec4bdea821d7a1e4e72923932b7026c4ef"
+    },
+    {
+      "file": "dimension-avatar.js",
+      "blob": "f2a62d709b8391b2d9fd3c4709ce00bb69fd3cd67ebdfe09e7c9817ac79143f8"
+    },
+    {
+      "file": "dimension-rig.js",
+      "blob": "8df9d2e4b2e6fe50ec45acc2e4399d850655e230c5a7795c4baf83497463fb4c"
+    },
+    {
+      "file": "dimension-orientation.js",
+      "blob": "35a27b37949f2425451cc1fd82e2be2f691cbb02bb788f6309d094c1f00cee40"
+    },
+    {
+      "file": "genesis-circle.js",
+      "blob": "0142d5d82215e7f42d261f50c8fd9146e62986401405c89c200103cf42adad16"
+    },
+    {
+      "file": "genesis-awareness.js",
+      "blob": "328add2543f0906e9e012adf0c2d406b9de9ff366bad596ae8ea7bae8a2a1fa4"
+    }
+  ]
+}

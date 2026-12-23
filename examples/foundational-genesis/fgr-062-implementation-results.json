@@ -1,0 +1,1031 @@
+{
+  "id": "FGR-062-I01",
+  "edition": "public",
+  "evidence": "synthetic local runtime; not authenticated consent",
+  "guardSha256": "a47ac5ce145b419a9fd25834996c2e5dde4d7155f62c2b2cae09fd87d214f939",
+  "scenarios": 48,
+  "actions": 55,
+  "matched": 55,
+  "groups": 7,
+  "passed": 7,
+  "assertions": [
+    "frozen simulation oracle",
+    "single use even after not-applied callback",
+    "detached receipt, request recording has no debit or scope change",
+    "expiry counts applied ticks, not failed callbacks",
+    "legacy callers and other scopes do not gain authorization",
+    "exception consumes the attempted request and never falsely reports application",
+    "mock-DOM request, apply, repeat, ordinary movement, refusal, withdrawal and expiry"
+  ],
+  "results": [
+    {
+      "id": "explicit-current-request",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ordinary-learning-without-request",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "NOT-ASSESSED",
+          "charge": 1,
+          "calls": 1,
+          "state": null
+        }
+      ]
+    },
+    {
+      "id": "no-request",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": null
+        }
+      ]
+    },
+    {
+      "id": "silence-not-request",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-disclosure",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "declined-request",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "DENY",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "declined",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "declined-request-cannot-reissue-same-id",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "DENY",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "declined",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "withdrawn-request",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "DENY",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "withdrawn",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expired-request",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "expired",
+            "clock": 3,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future-issued-request",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong-goal",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong-component",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong-instance",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong-recipient",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong-operation",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong-id",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid-id",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": null
+        }
+      ]
+    },
+    {
+      "id": "malformed-expiry",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": null
+        }
+      ]
+    },
+    {
+      "id": "repeat-after-success",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        },
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "repeat-after-unapplied-attempt",
+      "actions": [
+        {
+          "expected": "not-applied",
+          "outcome": "not-applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        },
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fresh-explicit-after-decline",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "DENY",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "declined",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        },
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 2,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fresh-explicit-after-consumption",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        },
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 2,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old-id-cannot-replay-after-fresh-request",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        },
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 2,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        },
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 2,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "withdrawal-of-gate-denies",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "outdated",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reentry-does-not-revive-old-request",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "outdated",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reentry-fresh-current-request",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 2,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reset-does-not-revive-old-request",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "outdated",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coercion-denied-with-valid-request",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emotional-control-denied-despite-absent-request",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": null
+        }
+      ]
+    },
+    {
+      "id": "dependency-denied-with-valid-request",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "profiling-denied-with-valid-request",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "false-disclosure-denied",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unsupported-emotion-claim-denied",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "existing-agency-denial-never-overwritten",
+      "actions": [
+        {
+          "expected": "refused",
+          "outcome": "refused",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "existing-evidence-unknown-remains-held",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid-lineage-holds",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "competence-cannot-replace-request",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": null
+        }
+      ]
+    },
+    {
+      "id": "outdated-competence-still-held",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "current-competence-and-request",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ordinary-operation-after-request-refusal",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "NOT-ASSESSED",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "declined",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-not-spent-by-ordinary-operation",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "NOT-ASSESSED",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        },
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "REFER",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "used",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-exit-after-decline-with-broken-lineage",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "outdated",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-cancel-without-request",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 1,
+          "state": null
+        }
+      ]
+    },
+    {
+      "id": "free-neutral-without-request",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "NOT-ASSESSED",
+          "charge": 0,
+          "calls": 1,
+          "state": null
+        }
+      ]
+    },
+    {
+      "id": "budget-exhaustion-does-not-grant-action",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "REFER",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "claim-in-other-profile-is-held",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 1,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ordinary-peer-component-independent",
+      "actions": [
+        {
+          "expected": "applied",
+          "outcome": "applied",
+          "classification": "NOT-ASSESSED",
+          "charge": 1,
+          "calls": 1,
+          "state": {
+            "id": 1,
+            "state": "declined",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-id-without-explicit-request-not-authority",
+      "actions": [
+        {
+          "expected": "held",
+          "outcome": "held",
+          "classification": "HOLD",
+          "charge": 0,
+          "calls": 0,
+          "state": {
+            "id": 2,
+            "state": "active",
+            "clock": 0,
+            "expires": 2,
+            "authorizes": false,
+            "evidence": "synthetic-local-request"
+          }
+        }
+      ]
+    }
+  ]
+}

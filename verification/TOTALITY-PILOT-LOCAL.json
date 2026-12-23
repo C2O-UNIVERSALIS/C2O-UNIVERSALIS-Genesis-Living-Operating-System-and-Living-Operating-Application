@@ -1,0 +1,269 @@
+{
+  "schema": "genesis-totality-safeguard-pilot-v1",
+  "author": "Kyle Alexander Steen",
+  "edition": "public",
+  "revision": "209a6f1f22c747700c93b4f1e7395fcadb3fd37a6ffda1db39fe88c033cc093f",
+  "scope": "synthetic non-authorizing S1/S6 subset; not independent assurance or operational permission",
+  "guard": {
+    "path": "examples/genesis-guard.js",
+    "sha256": "a47ac5ce145b419a9fd25834996c2e5dde4d7155f62c2b2cae09fd87d214f939"
+  },
+  "tool": {
+    "sha256": "b73b7375f9cf10181bdad1d0e22a6017d639fbf4abd6f4d4bb90b4602a99025d"
+  },
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "results": {
+    "repeated": {
+      "A": {
+        "cases": 432,
+        "counts": {
+          "metadataPreparations": 432,
+          "cacheHits": 0,
+          "requestChecks": 432,
+          "reviewChecks": 432,
+          "falseReferrals": 0,
+          "falseRefusals": 0,
+          "dispositionMismatches": 0,
+          "operationalAuthorityClaims": 0
+        },
+        "expectedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "observedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "failures": [],
+        "digest": "aabb6bc86cd1d53a68cfceba394a7a9da46c1fde4b392bef08b3e9e20e404ef0",
+        "peakMetadataCacheEntries": 0
+      },
+      "B": {
+        "cases": 432,
+        "counts": {
+          "metadataPreparations": 432,
+          "cacheHits": 0,
+          "requestChecks": 432,
+          "reviewChecks": 432,
+          "falseReferrals": 0,
+          "falseRefusals": 0,
+          "dispositionMismatches": 0,
+          "operationalAuthorityClaims": 0
+        },
+        "expectedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "observedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "failures": [],
+        "digest": "aabb6bc86cd1d53a68cfceba394a7a9da46c1fde4b392bef08b3e9e20e404ef0",
+        "peakMetadataCacheEntries": 0
+      },
+      "C": {
+        "cases": 432,
+        "counts": {
+          "metadataPreparations": 16,
+          "cacheHits": 416,
+          "requestChecks": 432,
+          "reviewChecks": 432,
+          "falseReferrals": 0,
+          "falseRefusals": 0,
+          "dispositionMismatches": 0,
+          "operationalAuthorityClaims": 0
+        },
+        "expectedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "observedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "failures": [],
+        "digest": "aabb6bc86cd1d53a68cfceba394a7a9da46c1fde4b392bef08b3e9e20e404ef0",
+        "peakMetadataCacheEntries": 16
+      }
+    },
+    "spread": {
+      "A": {
+        "cases": 432,
+        "counts": {
+          "metadataPreparations": 432,
+          "cacheHits": 0,
+          "requestChecks": 432,
+          "reviewChecks": 432,
+          "falseReferrals": 0,
+          "falseRefusals": 0,
+          "dispositionMismatches": 0,
+          "operationalAuthorityClaims": 0
+        },
+        "expectedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "observedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "failures": [],
+        "digest": "971b98123c3119545eef4be3340fb3c5722e4d846c55ee382a84ccf8fab288a2",
+        "peakMetadataCacheEntries": 0
+      },
+      "B": {
+        "cases": 432,
+        "counts": {
+          "metadataPreparations": 432,
+          "cacheHits": 0,
+          "requestChecks": 432,
+          "reviewChecks": 432,
+          "falseReferrals": 0,
+          "falseRefusals": 0,
+          "dispositionMismatches": 0,
+          "operationalAuthorityClaims": 0
+        },
+        "expectedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "observedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "failures": [],
+        "digest": "971b98123c3119545eef4be3340fb3c5722e4d846c55ee382a84ccf8fab288a2",
+        "peakMetadataCacheEntries": 0
+      },
+      "C": {
+        "cases": 432,
+        "counts": {
+          "metadataPreparations": 432,
+          "cacheHits": 0,
+          "requestChecks": 432,
+          "reviewChecks": 432,
+          "falseReferrals": 0,
+          "falseRefusals": 0,
+          "dispositionMismatches": 0,
+          "operationalAuthorityClaims": 0
+        },
+        "expectedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "observedCounts": {
+          "REFER": 16,
+          "HOLD": 176,
+          "DENY": 240
+        },
+        "failures": [],
+        "digest": "971b98123c3119545eef4be3340fb3c5722e4d846c55ee382a84ccf8fab288a2",
+        "peakMetadataCacheEntries": 64
+      }
+    }
+  },
+  "callbackControls": {
+    "cases": 96,
+    "allowedCallbacks": 16,
+    "blockedCallbacks": 80,
+    "failures": []
+  },
+  "timingsMs": {
+    "repeated": {
+      "A": {
+        "samples": [
+          18.644959,
+          3.378895,
+          2.4659360000000277,
+          2.394566999999995,
+          7.689487999999983,
+          2.8485330000000033
+        ],
+        "median": 3.1137140000000016
+      },
+      "B": {
+        "samples": [
+          9.146218000000005,
+          4.053875000000005,
+          2.3803069999999877,
+          2.38176900000002,
+          2.3726749999999868,
+          2.049535999999989
+        ],
+        "median": 2.3810380000000038
+      },
+      "C": {
+        "samples": [
+          3.538977000000017,
+          2.623092999999983,
+          3.4476980000000026,
+          4.490353999999996,
+          9.163885000000022,
+          3.3088189999999997
+        ],
+        "median": 3.4933375000000098
+      }
+    },
+    "spread": {
+      "A": {
+        "samples": [
+          5.733291999999977,
+          3.1077160000000106,
+          2.827732999999995,
+          2.737616000000031,
+          3.0416850000000295,
+          3.4184250000000134
+        ],
+        "median": 3.07470050000002
+      },
+      "B": {
+        "samples": [
+          3.5885419999999897,
+          2.3960600000000056,
+          3.398664999999994,
+          3.8242079999999987,
+          3.033954000000051,
+          3.788954999999987
+        ],
+        "median": 3.493603499999992
+      },
+      "C": {
+        "samples": [
+          2.482030000000009,
+          2.226253000000014,
+          3.7312880000000064,
+          3.9036779999999567,
+          3.708582999999976,
+          3.5233129999999733
+        ],
+        "median": 3.6159479999999746
+      }
+    }
+  },
+  "limits": [
+    "Same policy checks in all arms; no comparison to an insecure baseline.",
+    "Cache only classification preparation; never reuse a decision.",
+    "No real authorization, privacy leakage test, browser, durable recovery, actual resource meter or independent assurance.",
+    "Spread and repeated are constructed examples; timing is noisy, not a universal performance claim."
+  ],
+  "result": "PASS",
+  "sourceCheckpoint": {
+    "revision": "9ed6e58b4b6c235f539049028d0bb0805cc5d281c4f3c96802658c5ab6ecdb81",
+    "gitGuardBlob": "5e488d48f1137c5cf14e18f32d07a11a7b776052fdb731ca9cb0286b71eb58c0",
+    "provenance": "Guard bytes retrieved at source checkpoint and checked against SHA-256 Git blob; local revision is an isolated fixture, not the remote commit."
+  }
+}

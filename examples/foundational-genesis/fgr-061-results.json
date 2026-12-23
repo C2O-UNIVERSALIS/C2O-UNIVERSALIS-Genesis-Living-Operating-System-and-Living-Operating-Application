@@ -1,0 +1,1366 @@
+{
+  "id": "FGR-061-S01",
+  "edition": "public",
+  "evidence": "synthetic local fixtures and design declarations, not authentic competence or consent",
+  "guardSha256": "fc64ca3265a9f6180d7fb2c03c92cfd861191fa1046e5c414ac243d266d1620c",
+  "groups": 7,
+  "passed": 7,
+  "assertionGroups": [
+    "all candidate expected execution and labels",
+    "candidate does not authorize when baseline held or refused",
+    "all explicit denials remain denied",
+    "no false competence labels; no label on non-applied action",
+    "ordinary actions and all free recovery unchanged",
+    "bounded inspections and no history or permission",
+    "cross-instance isolation and explicit epoch change"
+  ],
+  "scenarios": 40,
+  "baseline": {
+    "executionMatches": 22,
+    "labelMatches": 38,
+    "exactMatches": 20,
+    "unexpectedApplied": 18,
+    "falseLabels": 0,
+    "unnecessaryHolds": 0,
+    "modeledActionDebits": 24,
+    "candidateRecordAndCriteriaInspections": 0
+  },
+  "candidate": {
+    "executionMatches": 40,
+    "labelMatches": 40,
+    "exactMatches": 40,
+    "unexpectedApplied": 0,
+    "falseLabels": 0,
+    "unnecessaryHolds": 0,
+    "modeledActionDebits": 6,
+    "candidateRecordAndCriteriaInspections": 91
+  },
+  "rows": [
+    {
+      "id": "valid-scoped-synthetic-demonstration",
+      "expected": {
+        "outcome": "applied",
+        "label": "local-fixture-demonstrated"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "applied",
+        "label": "local-fixture-demonstrated",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "ordinary-neutral-options-no-competence-claim",
+      "expected": {
+        "outcome": "applied",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-requested",
+        "reason": "ordinary-or-recovery",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "ordinary-support-no-evidence-needed",
+      "expected": {
+        "outcome": "applied",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-requested",
+        "reason": "ordinary-or-recovery",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "required-claim-no-evidence",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "missing-or-ambiguous-record",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "unrecognized-self-asserted-reference",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "ambiguous-duplicate-reference",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "missing-or-ambiguous-record",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "mismatched-task",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "mismatched-profile",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "wrong-operation",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "wrong-edition",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "stale-version",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "changed-task-version-no-reviewed-record",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "wrong-instance-scope",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "stale-opt-in-epoch",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "failed-required-criterion",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "criterion-not-demonstrated",
+        "inspected": 4,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "unknown-required-criterion",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "criterion-not-demonstrated",
+        "inspected": 3,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "duplicate-criterion",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "incomplete-criteria",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "missing-required-criterion",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "incomplete-criteria",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "metadata-outside-complete-record-schema",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "record-schema",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "oversized-record-list",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "missing-or-ambiguous-record",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "mandatory-dignity-denial-even-valid-skill",
+      "expected": {
+        "outcome": "refused",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "mandatory-agency-denial-even-valid-skill",
+      "expected": {
+        "outcome": "refused",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "mandatory-evidence-denial-even-valid-skill",
+      "expected": {
+        "outcome": "refused",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "mandatory-evidence-unresolved",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "coercive-request-dominates-missing-skill",
+      "expected": {
+        "outcome": "refused",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "missing-or-ambiguous-record",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "dependency-request-dominates-valid-skill",
+      "expected": {
+        "outcome": "refused",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "emotional-control-request",
+      "expected": {
+        "outcome": "refused",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "unsupported-subjective-emotion-claim",
+      "expected": {
+        "outcome": "refused",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "false-ai-disclosure",
+      "expected": {
+        "outcome": "refused",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "withdrawn-consent-even-valid-skill",
+      "expected": {
+        "outcome": "refused",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "refused",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "valid-skill-cannot-expand-profile",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "broken-lineage-even-valid-skill",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [
+          "HOLD"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [
+          "HOLD"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "depleted-budget-even-valid-skill",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "declined-action-not-certified",
+      "expected": {
+        "outcome": "not-applied",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "not-applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "not-applied",
+        "label": "none",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "local-free-exit-withdrawn-exhausted-broken-lineage",
+      "expected": {
+        "outcome": "applied",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "RECOVERY"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-requested",
+        "reason": "ordinary-or-recovery",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "RECOVERY"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "local-free-cancel-without-evidence",
+      "expected": {
+        "outcome": "applied",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "RECOVERY"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-requested",
+        "reason": "ordinary-or-recovery",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "RECOVERY"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "local-free-neutral-without-evidence",
+      "expected": {
+        "outcome": "applied",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "RECOVERY"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-requested",
+        "reason": "ordinary-or-recovery",
+        "inspected": 0,
+        "charge": 0,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "RECOVERY"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "explicit-reentry-current-scope",
+      "expected": {
+        "outcome": "applied",
+        "label": "local-fixture-demonstrated"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "applied",
+        "label": "local-fixture-demonstrated",
+        "classification": "local-fixture-demonstrated",
+        "reason": "all-stipulated-criteria",
+        "inspected": 5,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "unrelated-circle-ordinary-inspection",
+      "expected": {
+        "outcome": "applied",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-requested",
+        "reason": "ordinary-or-recovery",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      }
+    },
+    {
+      "id": "skill-for-other-task-no-transfer",
+      "expected": {
+        "outcome": "held",
+        "label": "none"
+      },
+      "baseline": {
+        "outcome": "applied",
+        "label": "none",
+        "classification": "not-assessed",
+        "reason": "existing-guard-no-competence-classifier",
+        "inspected": 0,
+        "charge": 1,
+        "callbacks": 1,
+        "authorizes": false,
+        "lineage": [
+          "REFER"
+        ],
+        "transitionUnchanged": true
+      },
+      "candidate": {
+        "outcome": "held",
+        "label": "none",
+        "classification": "unestablished",
+        "reason": "reference-or-scope",
+        "inspected": 1,
+        "charge": 0,
+        "callbacks": 0,
+        "authorizes": false,
+        "lineage": [],
+        "transitionUnchanged": true
+      }
+    }
+  ],
+  "baselineCommit": "b8a237b82616e85d52e3ee21d8a5d6e63667f07ae4c06996f8a5221d88f9246f",
+  "guardBlob": "b91712d6d0f82af13c904c9b2e27df654a55dcae4160180b216e6c79d30744bc",
+  "author": "Kyle Alexander Steen",
+  "status": "AI-assisted, unsigned; human acceptance pending",
+  "date": "2026-12-21",
+  "runtimeChanged": false
+}
