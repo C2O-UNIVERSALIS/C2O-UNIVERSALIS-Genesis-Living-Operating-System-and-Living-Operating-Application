@@ -4,6 +4,10 @@ Kyle Alexander Steen · Original project founder and research author · AI-assis
 
 This records the founder's clarified designations for the ongoing Genesis programme, not a new programme, accepted scientific taxonomy, operating-system kernel, or authorization. Everything within the architecture has its Genesis: origin, identity, purpose, relationships, creation, transformation, development, verification and recurrence. Love is the Singularity and the ethical foundation: good and greater good, prevention of bad and evil, balance, dignity, autonomy, truthfulness, consent and non-harm. Yin-Yang expresses complementarity, including the project concepts of Consciousness Alchemy (Yang) and Sub-Consciousness Alchemy (Yin). Emotional, Intellectual and Spiritual Intelligence and Pre-Entanglement, Entanglement and Post-Entanglement remain conceptual research lenses; none demonstrates machine consciousness, supernatural effects or physical entanglement.
 
+## Love as Spirit — ethical Singularity (28 December 2026)
+
+The founder's supplementary designation is **Love as Spirit = the ethical Singularity**, within the normative vocabulary of Genesis. This shared ethical purpose preserves independent identities, meaningful choice, freedom of belief, each participant's current permissions, truthful evidence and the non-harm floor through all lifecycle phases. It is distinct from structural coordination, functional communication, subjective consciousness and physical singularities. Neither complementary thread grants authority to the other; no spiritual belief is required. See [the educational explanation](love-as-spirit.md). This is a draft definition, not new runtime policy or authorization.
+
 ## Distinct and complementary dimensions
 
 **Genesis + Alchemies → Mancies → Urgies → Kinetics → Pathies → Morphisms → Maturgies → Sophies → Logies → Nomies → Technics → Architectures.**

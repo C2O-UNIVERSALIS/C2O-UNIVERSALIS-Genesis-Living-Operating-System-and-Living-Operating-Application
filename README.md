@@ -13,7 +13,7 @@ Public educational edition. Founded and authored by **Kyle Alexander Steen**. AI
 C2O-UNIVERSALIS: Genesis is an ongoing research and prototype project exploring origins, relationships, transformation, knowledge, responsible technology and human-centered digital environments.
 
 - **Genesis** is the organizing principle of origination and emergence; **Alchemy** is a cross-cutting transformation methodology, not the entire project.
-- **Love** is the Singularity and an ethical and philosophical commitment to care, dignity, autonomy, truthfulness, benefit and prevention of harm throughout the lifecycle. Yin-Yang remains a complementary symbolic concept, not the current repository name.
+- **Love as Spirit** is the ethical Singularity of Genesis (a project-specific philosophical designation; not a metaphysical or physical claim) and an ethical and philosophical commitment to care, dignity, autonomy, truthfulness, benefit and prevention of harm throughout the lifecycle. Yin-Yang remains a complementary symbolic concept, not the current repository name.
 - The founder’s clarified sequence is **Genesis + Alchemies → Mancies → Urgies → Kinetics → Pathies → Morphisms → Maturgies → Sophies → Logies → Nomies → Technics → Architectures**. Genesis is the overarching foundation, not a family within the twelve. The former Tablets are subjects of knowledge within Genesis; existing historical labels and identifiers remain preserved. The eight advancement levels, eight transformation operators and eight Schools of Magic are distinct research dimensions, not operational authority or proof of physical capabilities. See [Genesis foundational structure and integrated protection](docs/genesis-foundation.md) for the clarified designations, research hypotheses and bounded safeguard pilot.
 - Fictional concepts may inspire bounded mathematical and computational analogues. Distinguish documented sources, hypotheses, simulations, implementations, verified results and human acceptance; no supernatural powers, subjective machine consciousness or universal physical-force claims are established.
 
@@ -58,7 +58,7 @@ GEN-010 remains pending. The proposed Terra Construction Cycle 001 follows compl
 
 ## Foundational Genesis — Love research
 
-[Love, dignity and meaningful choice](docs/love-nature-and-choice.md) · [Love as the Singularity: unity without loss of individuality](docs/love-singularity-and-individuality.md) · [Many ways to understand Love](docs/love-forms-and-classification.md) · [Before, during and after a shared arrangement](docs/love-entanglement-phases.md) · [Biology of Love and responsible digital assistance](docs/love-biology-and-assistance.md) · [Love and complementary kinds of intelligence](docs/love-and-intelligence.md) — public educational principles, not operational qualification.
+[Love, dignity and meaningful choice](docs/love-nature-and-choice.md) · [Love as the Singularity: unity without loss of individuality](docs/love-singularity-and-individuality.md) · [Many ways to understand Love](docs/love-forms-and-classification.md) · [Before, during and after a shared arrangement](docs/love-entanglement-phases.md) · [Biology of Love and responsible digital assistance](docs/love-biology-and-assistance.md) · [Love and complementary kinds of intelligence](docs/love-and-intelligence.md) · [Love as Spirit — shared ethical purpose](docs/love-as-spirit.md) — public educational principles, not operational qualification.
 
 
 | Investigation | Focus | Records |
