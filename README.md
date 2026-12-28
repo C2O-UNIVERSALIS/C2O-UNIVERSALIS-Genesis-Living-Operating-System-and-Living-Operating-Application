@@ -58,6 +58,9 @@ GEN-010 remains pending. The proposed Terra Construction Cycle 001 follows compl
 
 ## Foundational Genesis — Love research
 
+[Love, dignity and meaningful choice](docs/love-nature-and-choice.md) — public educational principles, not operational qualification.
+
+
 | Investigation | Focus | Records |
 |---|---|---|
 | FGR-010 | Ethical lifecycle transformation | [Research](examples/foundational-genesis/fgr-010.md) · [Simulation](examples/foundational-genesis/fgr-010-simulation.md) |
