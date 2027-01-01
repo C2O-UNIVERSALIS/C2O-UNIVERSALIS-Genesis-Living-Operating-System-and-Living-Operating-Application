@@ -20,3 +20,7 @@ These educational principles are informed by [NIST Privacy Framework v1.0](https
 Pre-connection: explain the choice. During connection: respect current scope. After connection: respect withdrawal and preserve unrelated protections. These are governance concepts, not physical entanglement or a scientific demonstration.
 
 Peaceful civilian scope only. No coercion, weapons, military or nuclear development, surveillance, harmful or destructive usage. No operational implementation, release, license grant or signature is created by this educational document; human acceptance and independent review remain pending.
+
+## Applying the principle
+
+[One hint, three choices](../examples/voluntary-support.html) explores refusal, old requests and proposed rule changes. [Review the reasoning](voluntary-support-and-rule-review.md). A completed puzzle shows what happened. Only the learner can say whether they want another hint.

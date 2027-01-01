@@ -58,6 +58,8 @@ GEN-010 remains pending. The proposed Terra Construction Cycle 001 follows compl
 
 ## Foundational Genesis — Love research
 
+[Who decides when help should stop?](docs/voluntary-support-and-rule-review.md) · [Try three choices](examples/voluntary-support.html)
+
 [Love, dignity and meaningful choice](docs/love-nature-and-choice.md) · [Love as the Singularity: unity without loss of individuality](docs/love-singularity-and-individuality.md) · [Many ways to understand Love](docs/love-forms-and-classification.md) · [Before, during and after a shared arrangement](docs/love-entanglement-phases.md) · [Biology of Love and responsible digital assistance](docs/love-biology-and-assistance.md) · [Love and complementary kinds of intelligence](docs/love-and-intelligence.md) · [Love as Spirit — shared ethical purpose](docs/love-as-spirit.md) · [Love, awareness and accountable assistance](docs/love-and-consciousness.md) — public educational principles, not operational qualification.
 
 

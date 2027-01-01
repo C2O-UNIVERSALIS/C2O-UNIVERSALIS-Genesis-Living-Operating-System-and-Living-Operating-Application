@@ -15,3 +15,7 @@ Intelligence can help people care more thoughtfully, but skill is not proof of c
 These perspectives can inform ethical assistance without being combined into a score. People should be able to skip reflection, correct a suggestion, choose a different option, or leave without losing unrelated support. A considerate or persuasive response is not permission to act; a recommendation and a person's explicit, current authorization are different things.
 
 Love, as a proposed ethical principle of this project, means that intelligent assistance should respect dignity, truthful inquiry, privacy and meaningful choice. It does not mean software can feel Love, infer private emotions or beliefs, or exercise spiritual authority. Unsigned educational draft; no new operational capability, rights grant or release.
+
+## Reviewing the rule
+
+When a suggested improvement changes who can choose, review its effects on the person. [Try the voluntary-support example](voluntary-support-and-rule-review.md) and compare what a helper can suggest with what the learner has requested.
