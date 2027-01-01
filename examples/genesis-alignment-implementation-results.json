@@ -1,0 +1,123 @@
+{
+  "baselineHead": "a4302ee8fc4aee509407b553ea2daab2ac5281d63c939f1f21e20c95b24cc158",
+  "node": "v24.24.0",
+  "testCommand": "node examples/verify_genesis_alignment.cjs",
+  "red": {
+    "exitCode": 1,
+    "edition": "public",
+    "groups": 10,
+    "passed": 0,
+    "outcomes": [
+      {
+        "id": "paired rotation refuses aggregate insufficient budget without charging or mutating",
+        "pass": false,
+        "error": "missing runtime execution receipt"
+      },
+      {
+        "id": "successful paired rotation applies both yaws and exact aggregate debit",
+        "pass": false,
+        "error": "missing runtime execution receipt"
+      },
+      {
+        "id": "paired rotation invalid arguments, wrong edition and pause refuse without debit",
+        "pass": false,
+        "error": "missing runtime execution receipt"
+      },
+      {
+        "id": "guarded UI distinguishes permitted boundary refusal and successful movement",
+        "pass": false,
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'PERMIT'\n"
+      },
+      {
+        "id": "reset decline preserves pose, records and budget; confirmation clears",
+        "pass": false,
+        "error": "Expected values to be strictly equal:\n\n0 !== 1\n"
+      },
+      {
+        "id": "local recovery is free and outcome is recorded after budget runs out",
+        "pass": false,
+        "error": "missing runtime execution receipt"
+      },
+      {
+        "id": "invalid controller request records fresh refusal, not previous success",
+        "pass": false,
+        "error": "missing runtime execution receipt"
+      },
+      {
+        "id": "origin UI attributes the actual synthetic observation and failure",
+        "pass": false,
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'applied'\n"
+      },
+      {
+        "id": "paused UI refuses operation without state mutation or stale success",
+        "pass": false,
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'refused'\n"
+      },
+      {
+        "id": "receipt snapshot has no raw argument data and cannot mutate gate state",
+        "pass": false,
+        "error": "missing runtime execution receipt"
+      }
+    ]
+  },
+  "green": {
+    "exitCode": 0,
+    "edition": "public",
+    "groups": 10,
+    "passed": 10,
+    "outcomes": [
+      {
+        "id": "paired rotation refuses aggregate insufficient budget without charging or mutating",
+        "pass": true
+      },
+      {
+        "id": "successful paired rotation applies both yaws and exact aggregate debit",
+        "pass": true
+      },
+      {
+        "id": "paired rotation invalid arguments, wrong edition and pause refuse without debit",
+        "pass": true
+      },
+      {
+        "id": "guarded UI distinguishes permitted boundary refusal and successful movement",
+        "pass": true
+      },
+      {
+        "id": "reset decline preserves pose, records and budget; confirmation clears",
+        "pass": true
+      },
+      {
+        "id": "local recovery is free and outcome is recorded after budget runs out",
+        "pass": true
+      },
+      {
+        "id": "invalid controller request records fresh refusal, not previous success",
+        "pass": true
+      },
+      {
+        "id": "origin UI attributes the actual synthetic observation and failure",
+        "pass": true
+      },
+      {
+        "id": "paused UI refuses operation without state mutation or stale success",
+        "pass": true
+      },
+      {
+        "id": "receipt snapshot has no raw argument data and cannot mutate gate state",
+        "pass": true
+      }
+    ]
+  },
+  "regression": [
+    "examples/verify_genesis_point.cjs exit=0 Genesis point education: embeddings, denied views, invalid dimensions, copy independence, guard budget and mock DOM behavior passed",
+    "examples/verify_dimension_view.cjs exit=0 dimension + interaction prototype: GEN-002 checks retained; bounded entry, movement, marker, return, checkpoint, expiry, reset, two-surface avatar, reflection, scoped history, independent articulation, local guardrails, independent head yaw and directional observation passed",
+    "examples/genesis-005-simulation.cjs exit=0 15/15",
+    "examples/genesis-006-simulation.cjs exit=0 16/16",
+    "examples/genesis-guardrail-simulation.cjs exit=0 23/23"
+  ],
+  "nativeBrowser": {
+    "status": "not verified",
+    "reason": "Python alias inaccessible; no installed Playwright Node module; Edge native browser process launched, but local DevTools connection failed with EACCES 127.0.0.1. No native browser assertion results."
+  },
+  "scope": "Local synthetic exercise, native Node execution and mocked DOM/canvas. No operational approval."
+}

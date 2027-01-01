@@ -1,0 +1,6 @@
+# Educational example: combining compatible work
+Kyle Alexander Steen — original project author. AI-assisted unsigned demonstration.
+
+Three fictional inspirations: [Synergy Detection](https://powerlisting.fandom.com/wiki/Synergy_Detection), [Synergy Empowerment](https://powerlisting.fandom.com/wiki/Synergy_Empowerment), [Synergy Manipulation](https://powerlisting.fandom.com/wiki/Synergy_Manipulation). They respectively concern recognizing useful combinations, gaining benefits from them, and adjusting combinations. They are not evidence of supernatural powers.
+
+Imagine three learners working with the same public worksheet. One counts its items, one checks the title, and one needs both observations. Compare preparing separate copies with cooperating on one shared worksheet. If each learner needs a different version, separate work may be simpler. Coordination itself takes time. Check that every requested answer is correct, that all learners consent and that no restricted information is shared. Compare results and time, including time spent coordinating. This is an educational exercise, not an implemented permission mechanism or evidence of actual AI usage savings. No personal data, military, nuclear, harmful or medical application.

@@ -1,0 +1,6 @@
+# Local educational guardrails
+Kyle Alexander Steen — original project founder and research author. AI-assisted unsigned example.
+
+The public point and dimensional exploration pages now use a shared local fixture policy. Opt in before creating or observing a representation; each page has a separate 64-unit modeled budget. Admitted operations consume modeled units even if the subsequent local state check refuses them. Pause returns to the surface; reset discards history and restores the dimensional budget. Bounded recovery remains available if the budget is exhausted. Reload the point page to start again. The avatar bridge is a local compatibility interface, not an actual security boundary.
+
+The [expanded simulation](genesis-guardrail-implementation-results.json) passed 23/23 groups, with new UI-only operation scope refusal. Focused point and dimensional mock interface tests also passed, including opt-in, pause, exhaustion and recovery. No real permissions, globally unique identity, trusted consent, security boundary, actual resource metering, durable persistence, biological or physical capability, native browser/accessibility acceptance, production approval or complete regression demonstrated. Earlier simulation results remain historical.

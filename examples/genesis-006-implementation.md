@@ -1,0 +1,6 @@
+# Educational head and chest orientation integration
+Kyle Alexander Steen — original project founder and research author. AI-assisted unsigned educational example.
+
+The existing public dimensional avatar interface now has independent head/chest yaw, equal-step coordinated rotation, relative and committed readouts, cancellation, neutral recovery and explicit directional inspection of four invented planar markers. The prior chest rig and public guardrail policy are reused. One local modeled exercise budget applies to all operations; paired rotation reserves both costs before changing either component (first reservation can be charged if the second is held). Local pause/exit/expiry/re-entry/reset clear stale articulation or observation.
+
+The runtime controller passed 16/16 GEN-006 cases, prior GEN-005 15/15 and GEN-GR-02 23/23 cases; [implementation results](genesis-006-implementation-results.json). Focused mocked interface tests passed, including shared budget refusal of a paired turn without partial pose changes. This is a synthetic yaw-only diagram, not biological, mechanical, collision or real-world perception. No actual authorization, real resource measurement, native browser or accessibility test, full regression, independent review or production approval. No prior simulation evidence deleted.

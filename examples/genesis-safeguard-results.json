@@ -1,0 +1,68 @@
+{
+  "edition": "public",
+  "guardChecks": 7,
+  "limitationChecks": 5,
+  "confirmed": 12,
+  "results": [
+    {
+      "id": "G01-observation-consent",
+      "kind": "guard",
+      "confirmed": true
+    },
+    {
+      "id": "G01-example-label-not-global",
+      "kind": "limitation",
+      "confirmed": true
+    },
+    {
+      "id": "G02-bounds-and-cap",
+      "kind": "guard",
+      "confirmed": true
+    },
+    {
+      "id": "G02-expiry-not-secure-deletion",
+      "kind": "limitation",
+      "confirmed": true
+    },
+    {
+      "id": "G03-denial-and-failure-atomicity",
+      "kind": "guard",
+      "confirmed": true
+    },
+    {
+      "id": "G03-expired-interaction-denied",
+      "kind": "guard",
+      "confirmed": true
+    },
+    {
+      "id": "G04-scope-and-identity-continuity",
+      "kind": "guard",
+      "confirmed": true
+    },
+    {
+      "id": "G04-fixture-not-security-boundary",
+      "kind": "limitation",
+      "confirmed": true
+    },
+    {
+      "id": "G04-session-identity-not-global",
+      "kind": "limitation",
+      "confirmed": true
+    },
+    {
+      "id": "G05-invalid-rotation-and-recovery",
+      "kind": "guard",
+      "confirmed": true
+    },
+    {
+      "id": "G05-reentry-invalidates-old-preview",
+      "kind": "guard",
+      "confirmed": true
+    },
+    {
+      "id": "G05-articulation-not-collision-bound",
+      "kind": "limitation",
+      "confirmed": true
+    }
+  ]
+}

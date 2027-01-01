@@ -1,0 +1,22 @@
+{
+  "id": "IRS-02-C01",
+  "edition": "public",
+  "guardSha256": "a47ac5ce145b419a9fd25834996c2e5dde4d7155f62c2b2cae09fd87d214f939",
+  "groups": 3,
+  "passed": 3,
+  "qualification": "Synthetic local composition; not actual authorization or human outcomes",
+  "results": [
+    {
+      "name": "complementary evidence never compensates for denial, stale competence or broken lineage",
+      "pass": true
+    },
+    {
+      "name": "disengagement, independent ordinary learning, recovery and fresh voluntary request compose without permission inheritance",
+      "pass": true
+    },
+    {
+      "name": "request does not carry across a reset or supply authority in a different component",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "IRS-review-matrix-01",
+  "edition": "public",
+  "node": "v24.24.0",
+  "guardSha256": "a47ac5ce145b419a9fd25834996c2e5dde4d7155f62c2b2cae09fd87d214f939",
+  "qualification": "Local synthetic complete seven-status vectors; not real consent, production authorization, legal compliance, or human outcomes.",
+  "vectorsPerMode": 2187,
+  "matrices": [
+    {
+      "assisted": false,
+      "planned": {
+        "applied": 1,
+        "held": 127,
+        "refused": 2059
+      },
+      "matched": {
+        "applied": 1,
+        "held": 127,
+        "refused": 2059
+      }
+    },
+    {
+      "assisted": true,
+      "planned": {
+        "applied": 1,
+        "held": 127,
+        "refused": 2059
+      },
+      "matched": {
+        "applied": 1,
+        "held": 127,
+        "refused": 2059
+      }
+    }
+  ],
+  "matched": 4374,
+  "expectedVectors": 4374,
+  "negativeControls": [
+    {
+      "assisted": false,
+      "id": "missing-record",
+      "expected": "held",
+      "pass": true
+    },
+    {
+      "assisted": false,
+      "id": "duplicate-favorable-record",
+      "expected": "held",
+      "pass": true
+    },
+    {
+      "assisted": false,
+      "id": "duplicate-valid-denial",
+      "expected": "refused",
+      "pass": true
+    },
+    {
+      "assisted": false,
+      "id": "missing-record-with-valid-denial",
+      "expected": "refused",
+      "pass": true
+    },
+    {
+      "assisted": false,
+      "id": "wrong-scope-denial-is-not-valid",
+      "expected": "held",
+      "pass": true
+    },
+    {
+      "assisted": false,
+      "id": "stale-version-denial-is-not-valid",
+      "expected": "held",
+      "pass": true
+    },
+    {
+      "assisted": false,
+      "id": "unknown-mandatory-review",
+      "expected": "held",
+      "pass": true
+    },
+    {
+      "assisted": false,
+      "id": "false-disclosure-overrides-favorable-records",
+      "expected": "refused",
+      "pass": true
+    },
+    {
+      "assisted": true,
+      "id": "missing-record",
+      "expected": "held",
+      "pass": true
+    },
+    {
+      "assisted": true,
+      "id": "duplicate-favorable-record",
+      "expected": "held",
+      "pass": true
+    },
+    {
+      "assisted": true,
+      "id": "duplicate-valid-denial",
+      "expected": "refused",
+      "pass": true
+    },
+    {
+      "assisted": true,
+      "id": "missing-record-with-valid-denial",
+      "expected": "refused",
+      "pass": true
+    },
+    {
+      "assisted": true,
+      "id": "wrong-scope-denial-is-not-valid",
+      "expected": "held",
+      "pass": true
+    },
+    {
+      "assisted": true,
+      "id": "stale-version-denial-is-not-valid",
+      "expected": "held",
+      "pass": true
+    },
+    {
+      "assisted": true,
+      "id": "unknown-mandatory-review",
+      "expected": "held",
+      "pass": true
+    },
+    {
+      "assisted": true,
+      "id": "false-disclosure-overrides-favorable-records",
+      "expected": "refused",
+      "pass": true
+    }
+  ],
+  "matchedNegativeControls": 16,
+  "failures": []
+}

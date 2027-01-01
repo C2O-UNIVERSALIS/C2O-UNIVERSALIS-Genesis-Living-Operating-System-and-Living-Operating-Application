@@ -1,0 +1,160 @@
+{
+  "baselineHead": "f38cebef4b7ad5ac62baaf8f2f3e7acfa47d6fa5f635ed044bc54a783d6c6eb2",
+  "node": "v24.24.0",
+  "sourceBlobIdentifiers": {
+    "examples/dimension-avatar.js": "f2a62d709b8391b2d9fd3c4709ce00bb69fd3cd67ebdfe09e7c9817ac79143f8",
+    "examples/dimension-interaction.js": "f6816dd5ec063d7d8e328f62b30d93ec4bdea821d7a1e4e72923932b7026c4ef",
+    "examples/dimension-model.js": "b0431133be8f16cdcf4f82ffea1bd317de0d0e616019330d7f922354268a6445",
+    "examples/dimension-orientation.js": "35a27b37949f2425451cc1fd82e2be2f691cbb02bb788f6309d094c1f00cee40",
+    "examples/dimension-rig.js": "8df9d2e4b2e6fe50ec45acc2e4399d850655e230c5a7795c4baf83497463fb4c",
+    "examples/dimension-view.js": "3a76b3fd8d25261a600a2fcf1ab7bd2aea0d2dd13c1dec1d693d1e6f8d5e62a9",
+    "examples/genesis-005-simulation.cjs": "00496bb37a229bbca28c0a3284a389b2dfbbfc37f6c586293f3e21077fdaca9e",
+    "examples/genesis-006-simulation.cjs": "f7458bff5a4250a361ec57dfdc932a8faa49b879879340eb9eeae191dc4ff5fb",
+    "examples/genesis-007-simulation.cjs": "38fb8bad985849bb4acd1bef132a439d9e6bc6c972d0e3266838d21649a67ad8",
+    "examples/genesis-guard.js": "cc982825eceb10f5b07c50964feabed02e520f16d823107dc6c93a48c5657985",
+    "examples/genesis-guardrail-simulation.cjs": "7fdeeb8ab2351c40f37c34b9941ef83778d6a15b046147e7d0cc8ffe6f93369c",
+    "examples/genesis-point.html": "bb7fd9b31e28da7f098a3d8144966c79fe771e776c2f2fa9692afec307828087",
+    "examples/genesis-point.js": "e4543414e613cc89835f8b1196348d9ef3ce0d7e3e793b5a42e955a7b55c1114",
+    "examples/verify_dimension_view.cjs": "49f5bf0f4a62708d3ae74fcdbd716f5dc3d8592fbfc101ecdf05a92b7edcfd25",
+    "examples/verify_genesis_alignment.cjs": "b78a7a368b6fb734b87cdc69c95b11d23375c6cd0c1b3a5260794b9a4f546021",
+    "examples/verify_genesis_point.cjs": "612abe475ab94685afd239d11557e85b4b05da3347ba825205da61754ff2fc77"
+  },
+  "sourceVerification": {
+    "checked": 16,
+    "mismatched": 0,
+    "method": "SHA-256 content or Git blob header+content compared with pinned tree identifier"
+  },
+  "command": "node examples/verify_genesis_circle.cjs",
+  "red": {
+    "exitCode": 1,
+    "assertion": "Terra navigation must link to the recurrence demonstrator",
+    "stage": "before implementation; navigation contract failure, not individual pre-change failures for every assertion"
+  },
+  "green": {
+    "exitCode": 0,
+    "edition": "public",
+    "scope": "integrated stationary unit-circle educational labels and mock interface",
+    "groups": 25,
+    "passed": 25,
+    "sampledAngles": 360,
+    "maxNormError": 2.220446049250313e-16,
+    "maxPeriodicityError": 0,
+    "tolerance": 1e-12,
+    "modeledInspectionCost": 1,
+    "outcomes": [
+      {
+        "id": "four fixed cardinal coordinates",
+        "pass": true
+      },
+      {
+        "id": "full-cycle boundary recurrence",
+        "pass": true
+      },
+      {
+        "id": "360 sampled unit circle norm and coterminal equivalence",
+        "pass": true
+      },
+      {
+        "id": "closed guard denies selection",
+        "pass": true
+      },
+      {
+        "id": "four fixed labels, one modeled unit per admitted inspection",
+        "pass": true
+      },
+      {
+        "id": "coterminal static selections identical",
+        "pass": true
+      },
+      {
+        "id": "source identity and geometry unchanged; detached copies",
+        "pass": true
+      },
+      {
+        "id": "malformed, outside bound or non-cardinal holds without charge",
+        "pass": true
+      },
+      {
+        "id": "wrong edition/session/source denied",
+        "pass": true
+      },
+      {
+        "id": "seven prohibited purposes denied",
+        "pass": true
+      },
+      {
+        "id": "unknown purpose and evidence hold",
+        "pass": true
+      },
+      {
+        "id": "invalid schema and non-inspection operation hold",
+        "pass": true
+      },
+      {
+        "id": "stale, unresolved or ungranted fixture authority",
+        "pass": true
+      },
+      {
+        "id": "budget exhaustion preserves selection; free clear recovery",
+        "pass": true
+      },
+      {
+        "id": "empty recovery is permitted but not applied",
+        "pass": true
+      },
+      {
+        "id": "pause clears selection, denies action, resume opt-in",
+        "pass": true
+      },
+      {
+        "id": "reset decline preserves state and confirmed reset restores budget",
+        "pass": true
+      },
+      {
+        "id": "confirmed reset while paused does not opt in",
+        "pass": true
+      },
+      {
+        "id": "separate exercise selection and meter",
+        "pass": true
+      },
+      {
+        "id": "synthetic receipt contains no raw arguments or history and is detached",
+        "pass": true
+      },
+      {
+        "id": "actual page links existing shared scripts and has labeled controls",
+        "pass": true
+      },
+      {
+        "id": "UI closed by default, opt-in selects stationary equivalent coordinates",
+        "pass": true
+      },
+      {
+        "id": "UI invalid option holds and keeps previous selection without charging",
+        "pass": true
+      },
+      {
+        "id": "UI exhausted recovery remains available and pause clears selection",
+        "pass": true
+      },
+      {
+        "id": "UI reset confirmation cancel preserves exercise; confirm clears",
+        "pass": true
+      }
+    ]
+  },
+  "regression": [
+    "examples/verify_genesis_point.cjs exit=0 Genesis point education: embeddings, denied views, invalid dimensions, copy independence, guard budget and mock DOM behavior passed",
+    "examples/verify_dimension_view.cjs exit=0 dimension + interaction prototype: GEN-002 checks retained; bounded entry, movement, marker, return, checkpoint, expiry, reset, two-surface avatar, reflection, scoped history, independent articulation, local guardrails, independent head yaw and directional observation passed",
+    "examples/verify_genesis_alignment.cjs exit=0 10/10",
+    "examples/genesis-005-simulation.cjs exit=0 15/15",
+    "examples/genesis-006-simulation.cjs exit=0 16/16",
+    "examples/genesis-guardrail-simulation.cjs exit=0 23/23",
+    "GEN007-simulation edition=public exit=0 20/20"
+  ],
+  "nativeBrowser": {
+    "status": "not verified in this checkpoint",
+    "reason": "Previous GEN-ALIGN-01 native Edge DevTools connection was denied (EACCES); no new browser assertion run. Mock DOM and static markup only."
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "head": "c5ee466b6479724944d815c0c9481e48c7024ba43cda50de9a145c205d89169e",
+  "edition": "public",
+  "node": "v24.24.0",
+  "scope": "isolated local runtime and mock DOM verification",
+  "initialRed": {
+    "exitCode": 1,
+    "output": {
+      "edition": "public",
+      "total": 14,
+      "passed": 1,
+      "rows": [
+        {
+          "id": "closed by default and unknown surface rejected",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "ordinary operation goes through single review and actual receipt",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "four prohibited intent categories denied without invocation or debit",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "unknown declaration, undisclosed and unsupported subjective claims fail closed",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "valid mandatory denial dominates duplicate favorable records",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "stale, mismatched, missing and oversized reviews hold",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "withdrawal, re-enable and reset invalidate old review epoch",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "outside profile refuses even with valid old guard operation",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "aggregate pair and free recovery retain budget semantics",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "not applied, thrown and legacy authorization-only receipts do not claim completion",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "detached trace hides raw arguments and preserves legacy receipt shape",
+          "pass": false,
+          "error": "c.createReviewedGate is not a function"
+        },
+        {
+          "id": "circle and awareness use the shared reviewed runtime",
+          "pass": false,
+          "error": "Cannot read properties of undefined (reading 'profile')"
+        },
+        {
+          "id": "point mount uses the shared reviewed runtime",
+          "pass": false,
+          "error": "Cannot read properties of undefined (reading 'profile')"
+        },
+        {
+          "id": "legacy historical harness path remains unchanged",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "finalExitCode": 0,
+  "tests": [
+    {
+      "name": "verify_dimension_view.cjs",
+      "exitCode": 0,
+      "output": [
+        "dimension + interaction prototype: GEN-002 checks retained; bounded entry, movement, marker, return, checkpoint, expiry, reset, two-surface avatar, reflection, scoped history, independent articulation, local guardrails, independent head yaw and directional observation passed"
+      ]
+    },
+    {
+      "name": "verify_genesis_alignment.cjs",
+      "exitCode": 0,
+      "output": [
+        {
+          "edition": "public",
+          "groups": 10,
+          "passed": 10,
+          "outcomes": [
+            {
+              "id": "paired rotation refuses aggregate insufficient budget without charging or mutating",
+              "pass": true
+            },
+            {
+              "id": "successful paired rotation applies both yaws and exact aggregate debit",
+              "pass": true
+            },
+            {
+              "id": "paired rotation invalid arguments, wrong edition and pause refuse without debit",
+              "pass": true
+            },
+            {
+              "id": "guarded UI distinguishes permitted boundary refusal and successful movement",
+              "pass": true
+            },
+            {
+              "id": "reset decline preserves pose, records and budget; confirmation clears",
+              "pass": true
+            },
+            {
+              "id": "local recovery is free and outcome is recorded after budget runs out",
+              "pass": true
+            },
+            {
+              "id": "invalid controller request records fresh refusal, not previous success",
+              "pass": true
+            },
+            {
+              "id": "origin UI attributes the actual synthetic observation and failure",
+              "pass": true
+            },
+            {
+              "id": "paused UI refuses operation without state mutation or stale success",
+              "pass": true
+            },
+            {
+              "id": "receipt snapshot has no raw argument data and cannot mutate gate state",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify_genesis_awareness.cjs",
+      "exitCode": 0,
+      "output": [
+        {
+          "edition": "public",
+          "scope": "integrated local synthetic awareness and mock interface",
+          "groups": 29,
+          "passed": 29,
+          "labels": 4,
+          "cueTypes": 3,
+          "summaryCells": 12,
+          "recordCap": 8,
+          "maxTick": 3,
+          "inspectionCost": 1,
+          "outcomes": [
+            {
+              "id": "coordinate labels agree with live GEN-007 stationary circle",
+              "pass": true
+            },
+            {
+              "id": "closed exercise denies read and leaves state unmodified",
+              "pass": true
+            },
+            {
+              "id": "multimodal finite summary of 12 declared cells with independent cue values",
+              "pass": true
+            },
+            {
+              "id": "missing data is UNKNOWN rather than absence",
+              "pass": true
+            },
+            {
+              "id": "conflicting declared values are retained and flagged",
+              "pass": true
+            },
+            {
+              "id": "exact duplicate fixture entry explicitly counted, not invented conflict",
+              "pass": true
+            },
+            {
+              "id": "mixed fresh and stale evidence: stale value excluded but count visible",
+              "pass": true
+            },
+            {
+              "id": "expired evidence STALE differs from UNKNOWN",
+              "pass": true
+            },
+            {
+              "id": "capacity excess holds entire summary, no silent truncation/debit",
+              "pass": true
+            },
+            {
+              "id": "invalid fixture cue holds with no mutation",
+              "pass": true
+            },
+            {
+              "id": "read and data snapshots are detached; original fixture preserved",
+              "pass": true
+            },
+            {
+              "id": "wrong edition, session and source deny",
+              "pass": true
+            },
+            {
+              "id": "all seven prohibited purposes refused",
+              "pass": true
+            },
+            {
+              "id": "unknown purpose, evidence, malformed schema and unsupported operation hold",
+              "pass": true
+            },
+            {
+              "id": "ungranted or stale synthetic authority denied/held by existing contract",
+              "pass": true
+            },
+            {
+              "id": "clock advancement costs one, max clock holds without change",
+              "pass": true
+            },
+            {
+              "id": "budget exhaustion preserves previous summary and allows free clear",
+              "pass": true
+            },
+            {
+              "id": "empty clear is permitted without falsely claiming applied result",
+              "pass": true
+            },
+            {
+              "id": "pause clears displayed result, refuses read and tick, explicit resume",
+              "pass": true
+            },
+            {
+              "id": "declined reset preserves state; confirmed reset restores clock/budget and clears presentation",
+              "pass": true
+            },
+            {
+              "id": "confirmed reset cannot grant opt-in",
+              "pass": true
+            },
+            {
+              "id": "local session isolation and detached receipt without cue data or history",
+              "pass": true
+            },
+            {
+              "id": "page links shared scripts, labeled controls and circle navigation",
+              "pass": true
+            },
+            {
+              "id": "UI starts closed, read exposes real synthetic statuses and debit",
+              "pass": true
+            },
+            {
+              "id": "UI fixture load decline preserves state and confirmation starts closed",
+              "pass": true
+            },
+            {
+              "id": "UI manual tick invalidates previous summary and refresh shows stale",
+              "pass": true
+            },
+            {
+              "id": "UI overload holds and preserves full budget without partial result",
+              "pass": true
+            },
+            {
+              "id": "UI exhaustion, free recovery, and confirmed reset",
+              "pass": true
+            },
+            {
+              "id": "UI pause clears representation and disables read",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify_genesis_circle.cjs",
+      "exitCode": 0,
+      "output": [
+        {
+          "edition": "public",
+          "scope": "integrated stationary unit-circle educational labels and mock interface",
+          "groups": 25,
+          "passed": 25,
+          "sampledAngles": 360,
+          "maxNormError": 2.220446049250313e-16,
+          "maxPeriodicityError": 0,
+          "tolerance": 1e-12,
+          "modeledInspectionCost": 1,
+          "outcomes": [
+            {
+              "id": "four fixed cardinal coordinates",
+              "pass": true
+            },
+            {
+              "id": "full-cycle boundary recurrence",
+              "pass": true
+            },
+            {
+              "id": "360 sampled unit circle norm and coterminal equivalence",
+              "pass": true
+            },
+            {
+              "id": "closed guard denies selection",
+              "pass": true
+            },
+            {
+              "id": "four fixed labels, one modeled unit per admitted inspection",
+              "pass": true
+            },
+            {
+              "id": "coterminal static selections identical",
+              "pass": true
+            },
+            {
+              "id": "source identity and geometry unchanged; detached copies",
+              "pass": true
+            },
+            {
+              "id": "malformed, outside bound or non-cardinal holds without charge",
+              "pass": true
+            },
+            {
+              "id": "wrong edition/session/source denied",
+              "pass": true
+            },
+            {
+              "id": "seven prohibited purposes denied",
+              "pass": true
+            },
+            {
+              "id": "unknown purpose and evidence hold",
+              "pass": true
+            },
+            {
+              "id": "invalid schema and non-inspection operation hold",
+              "pass": true
+            },
+            {
+              "id": "stale, unresolved or ungranted fixture authority",
+              "pass": true
+            },
+            {
+              "id": "budget exhaustion preserves selection; free clear recovery",
+              "pass": true
+            },
+            {
+              "id": "empty recovery is permitted but not applied",
+              "pass": true
+            },
+            {
+              "id": "pause clears selection, denies action, resume opt-in",
+              "pass": true
+            },
+            {
+              "id": "reset decline preserves state and confirmed reset restores budget",
+              "pass": true
+            },
+            {
+              "id": "confirmed reset while paused does not opt in",
+              "pass": true
+            },
+            {
+              "id": "separate exercise selection and meter",
+              "pass": true
+            },
+            {
+              "id": "synthetic receipt contains no raw arguments or history and is detached",
+              "pass": true
+            },
+            {
+              "id": "actual page links existing shared scripts and has labeled controls",
+              "pass": true
+            },
+            {
+              "id": "UI closed by default, opt-in selects stationary equivalent coordinates",
+              "pass": true
+            },
+            {
+              "id": "UI invalid option holds and keeps previous selection without charging",
+              "pass": true
+            },
+            {
+              "id": "UI exhausted recovery remains available and pause clears selection",
+              "pass": true
+            },
+            {
+              "id": "UI reset confirmation cancel preserves exercise; confirm clears",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify_genesis_love.cjs",
+      "exitCode": 0,
+      "output": [
+        {
+          "edition": "public",
+          "total": 15,
+          "passed": 15,
+          "rows": [
+            {
+              "id": "closed by default and unknown surface rejected",
+              "pass": true
+            },
+            {
+              "id": "ordinary operation goes through single review and actual receipt",
+              "pass": true
+            },
+            {
+              "id": "four prohibited intent categories denied without invocation or debit",
+              "pass": true
+            },
+            {
+              "id": "unknown declaration, undisclosed and unsupported subjective claims fail closed",
+              "pass": true
+            },
+            {
+              "id": "valid mandatory denial dominates duplicate favorable records",
+              "pass": true
+            },
+            {
+              "id": "stale, mismatched, missing and oversized reviews hold",
+              "pass": true
+            },
+            {
+              "id": "withdrawal, re-enable and reset invalidate old review epoch",
+              "pass": true
+            },
+            {
+              "id": "additional review cannot be replayed across separate reviewed gates",
+              "pass": true
+            },
+            {
+              "id": "outside profile refuses even with valid old guard operation",
+              "pass": true
+            },
+            {
+              "id": "aggregate pair and free recovery retain budget semantics",
+              "pass": true
+            },
+            {
+              "id": "not applied, thrown and legacy authorization-only receipts do not claim completion",
+              "pass": true
+            },
+            {
+              "id": "detached trace hides raw arguments and preserves legacy receipt shape",
+              "pass": true
+            },
+            {
+              "id": "circle and awareness use the shared reviewed runtime",
+              "pass": true
+            },
+            {
+              "id": "point mount uses the shared reviewed runtime",
+              "pass": true
+            },
+            {
+              "id": "legacy historical harness path remains unchanged",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify_genesis_navigation.cjs",
+      "exitCode": 0,
+      "output": [
+        {
+          "edition": "public",
+          "scope": "Existing Terra dimensional avatar runtime and mock DOM; local synthetic navigation",
+          "groups": 15,
+          "passed": 15,
+          "outcomes": [
+            {
+              "id": "closed interface has accessible cardinal controls and real live frame label",
+              "pass": true
+            },
+            {
+              "id": "Garden labels agree with the GEN-007 cardinal coordinate model",
+              "pass": true
+            },
+            {
+              "id": "four cardinal moves restore identity and local position with four units spent",
+              "pass": true
+            },
+            {
+              "id": "north increases model y and moves the map dot upward",
+              "pass": true
+            },
+            {
+              "id": "bounds refuse with unchanged position and accurate receipt",
+              "pass": true
+            },
+            {
+              "id": "explicit transfer restores independent surface positions and 90 degree display offset",
+              "pass": true
+            },
+            {
+              "id": "surface offsets do not rotate step vectors or automatically move",
+              "pass": true
+            },
+            {
+              "id": "3D view disables local controls and transfer; forced attempt cannot change surface",
+              "pass": true
+            },
+            {
+              "id": "checkpoint resumes 3D position after surface round trip; articulation neutralizes",
+              "pass": true
+            },
+            {
+              "id": "one remaining unit disables transfer and gate refuses forced transfer with no debit",
+              "pass": true
+            },
+            {
+              "id": "pause refuses movement and transfer without state change, resume restores access",
+              "pass": true
+            },
+            {
+              "id": "reset decline preserves frame and position; confirmation resets both surfaces and budget",
+              "pass": true
+            },
+            {
+              "id": "paused confirmed reset does not grant consent",
+              "pass": true
+            },
+            {
+              "id": "awareness cue reads leave actual navigation interface and budget unchanged",
+              "pass": true
+            },
+            {
+              "id": "separate page sessions do not share positions and navigation receipts",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify_genesis_point.cjs",
+      "exitCode": 0,
+      "output": [
+        "Genesis point education: embeddings, denied views, invalid dimensions, copy independence, guard budget and mock DOM behavior passed"
+      ]
+    }
+  ]
+}

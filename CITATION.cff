@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the original project and exact version used; recognize verified contributors and their contributions."
+title: "C2O-UNIVERSALIS Yin-Yang Living Operating System and Living Operating Application"
+type: software
+authors:
+  - given-names: "Kyle Alexander"
+    family-names: "Steen"
+repository-code: "https://github.com/C2O-UNIVERSALIS/C2O-UNIVERSALIS-Yin-Yang-Living-Operating-System-and-Living-Operating-Application"
+# Original project founder attribution; AI-assisted unsigned draft.
+# No license grant or exclusive claim to individual contributions.

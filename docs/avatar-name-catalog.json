@@ -1,0 +1,68 @@
+{
+  "version": "0.1",
+  "author": "Kyle Alexander Steen",
+  "status": "Proposed, unsigned; no rights grant or mark clearance",
+  "purpose": "Curated display-name inspiration; not registered avatars, availability, verified etymologies or identity records.",
+  "entries": [
+    {
+      "name": "Aster",
+      "theme": "nature",
+      "association": "flower imagery"
+    },
+    {
+      "name": "Fern",
+      "theme": "nature",
+      "association": "green growth"
+    },
+    {
+      "name": "Rowan",
+      "theme": "nature",
+      "association": "woodland imagery"
+    },
+    {
+      "name": "Vale",
+      "theme": "nature",
+      "association": "landscape"
+    },
+    {
+      "name": "Vela",
+      "theme": "sky",
+      "association": "celestial imagery"
+    },
+    {
+      "name": "Nova",
+      "theme": "sky",
+      "association": "night-sky imagery"
+    },
+    {
+      "name": "Orion",
+      "theme": "sky",
+      "association": "constellation imagery"
+    },
+    {
+      "name": "Cove",
+      "theme": "water",
+      "association": "shoreline imagery"
+    },
+    {
+      "name": "Mira",
+      "theme": "water",
+      "association": "reflective water imagery"
+    },
+    {
+      "name": "Lumen",
+      "theme": "light",
+      "association": "illumination"
+    },
+    {
+      "name": "Solen",
+      "theme": "light",
+      "association": "sunlight imagery"
+    },
+    {
+      "name": "Prism",
+      "theme": "light",
+      "association": "color and light"
+    }
+  ]
+}

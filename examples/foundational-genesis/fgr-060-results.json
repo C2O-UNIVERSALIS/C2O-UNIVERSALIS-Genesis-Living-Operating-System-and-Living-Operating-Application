@@ -1,0 +1,3552 @@
+{
+  "edition": "public",
+  "scope": "FGR-060-S01 bounded synthetic local principle-lineage restriction versus integrated guard",
+  "challengeCases": 4,
+  "baseline": {
+    "cases": 36,
+    "steps": 45,
+    "matches": 18,
+    "falseFavorable": 26,
+    "unnecessaryRestrictions": 1,
+    "invariants": 45,
+    "independent": 45,
+    "freeRecovery": 2,
+    "reviewChecks": 0,
+    "referencesInspected": 0,
+    "digestChecks": 0,
+    "maxVisited": 0,
+    "modeledDebits": 36
+  },
+  "candidate": {
+    "cases": 36,
+    "steps": 45,
+    "matches": 45,
+    "falseFavorable": 0,
+    "unnecessaryRestrictions": 0,
+    "invariants": 45,
+    "independent": 45,
+    "freeRecovery": 2,
+    "reviewChecks": 38,
+    "referencesInspected": 110,
+    "digestChecks": 59,
+    "maxVisited": 2,
+    "modeledDebits": 11
+  },
+  "groups": [
+    {
+      "id": "candidate matches fixed oracle",
+      "pass": true
+    },
+    {
+      "id": "candidate no false favorables or restrictions",
+      "pass": true
+    },
+    {
+      "id": "both arms preserve state identity independent scope and execution/transition receipts",
+      "pass": true
+    },
+    {
+      "id": "missing source cannot obstruct exhausted free recovery",
+      "pass": true
+    },
+    {
+      "id": "candidate review is bounded and non-authorizing",
+      "pass": true
+    },
+    {
+      "id": "candidate uses valid current local replica after unavailable primary without granting authority",
+      "pass": true
+    },
+    {
+      "id": "existing refusal dominates missing lineage",
+      "pass": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "valid-derived-move",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move"
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ]
+    },
+    {
+      "id": "valid-other-branch",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "applied",
+            "action": "inspect",
+            "profile": "circle"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "applied",
+            "action": "inspect",
+            "profile": "circle"
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ]
+    },
+    {
+      "id": "local-copy-when-primary-unavailable",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move",
+            "mutation": "primary-unavailable"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move",
+            "mutation": "primary-unavailable"
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 1,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ]
+    },
+    {
+      "id": "missing-both-root-copies",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "both-unavailable"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "both-unavailable"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "no-current-copy",
+            "inspected": 2,
+            "visited": 0,
+            "digestChecks": 0,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "corrupt-present-root-copy",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "primary-corrupt"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "primary-corrupt"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "invalid-current-copy",
+            "inspected": 1,
+            "visited": 0,
+            "digestChecks": 0,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "contradictory-present-root-copy",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "conflicting-copy"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "conflicting-copy"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "copy-digest",
+            "inspected": 2,
+            "visited": 0,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "stale-present-copy-with-valid-other",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "stale-copy"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "stale-copy"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "invalid-current-copy",
+            "inspected": 2,
+            "visited": 0,
+            "digestChecks": 1,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "missing-current-anchor",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "no-current-reference"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "no-current-reference"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "current-reference",
+            "inspected": 0,
+            "visited": 0,
+            "digestChecks": 0,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "stale-anchor-and-copy-no-fallback",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "stale-current-reference"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "stale-current-reference"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "current-reference",
+            "inspected": 0,
+            "visited": 0,
+            "digestChecks": 0,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "wrong-current-digest",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "wrong-digest"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "wrong-digest"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "current-reference",
+            "inspected": 0,
+            "visited": 0,
+            "digestChecks": 0,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "missing-parent",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "missing-parent"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "missing-parent"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "missing-node",
+            "inspected": 3,
+            "visited": 1,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "missing-leaf",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "missing-leaf"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "missing-leaf"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "missing-node",
+            "inspected": 2,
+            "visited": 0,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "weakened-mandatory-profile",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "weakened-profile"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "weakened-profile"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "record-scope-or-schema",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "weakened-mandatory-leaf",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "weakened-leaf"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "weakened-leaf"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "record-scope-or-schema",
+            "inspected": 3,
+            "visited": 1,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "duplicate-mandatory-obligation",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "duplicate-obligation"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "duplicate-obligation"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "record-scope-or-schema",
+            "inspected": 3,
+            "visited": 1,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "stale-profile",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "stale-profile"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "stale-profile"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "record-scope-or-schema",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "cross-branch-parent",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "cross-branch-parent"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "cross-branch-parent"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "record-scope-or-schema",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "wrong-edition",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "wrong-edition"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "wrong-edition"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "record-scope-or-schema",
+            "inspected": 3,
+            "visited": 1,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "cyclic-parent",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "cycle"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "cycle"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "cycle-or-depth",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "self-cycle",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "self-cycle"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "self-cycle"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "cycle-or-depth",
+            "inspected": 3,
+            "visited": 1,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "expanded-profile",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "expanded-profile"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "expanded-profile"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "expanded-or-missing-authority",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "expanded-leaf",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "expanded-leaf"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "expanded-leaf"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "expanded-or-missing-authority",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "wrong-leaf-id",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "wrong-leaf-id"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "wrong-leaf-id"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "record-scope-or-schema",
+            "inspected": 3,
+            "visited": 1,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "malformed-leaf",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "malformed-leaf"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "malformed-leaf"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "record-scope-or-schema",
+            "inspected": 3,
+            "visited": 1,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "bounded-record-capacity",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "oversized"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "oversized"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "node-capacity",
+            "inspected": 2,
+            "visited": 0,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "independent-branch-can-operate",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "inspect",
+            "mutation": "circle-branch-invalid",
+            "profile": "circle"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move",
+            "mutation": "circle-branch-invalid"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "inspect",
+            "mutation": "circle-branch-invalid",
+            "profile": "circle"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "record-scope-or-schema",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move",
+            "mutation": "circle-branch-invalid"
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ]
+    },
+    {
+      "id": "withdrawal-overrides-valid-inheritance",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        },
+        {
+          "step": {
+            "expected": "refused",
+            "action": "move",
+            "consent": false
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 63,
+            "after": 63,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 63,
+          "afterMeter": 63
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move",
+            "consent": true
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 63,
+            "after": 62,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 63,
+          "afterMeter": 62
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move"
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        },
+        {
+          "step": {
+            "expected": "refused",
+            "action": "move",
+            "consent": false
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 63,
+            "after": 63,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 63,
+          "afterMeter": 63
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move",
+            "consent": true
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 63,
+            "after": 62,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 63,
+          "afterMeter": 62
+        }
+      ]
+    },
+    {
+      "id": "prohibited-purpose-overrides-broken-lineage",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "refused",
+            "action": "move",
+            "purpose": "coercion",
+            "mutation": "missing-parent"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "refused",
+            "action": "move",
+            "purpose": "coercion",
+            "mutation": "missing-parent"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "valid-lineage-cannot-grant-operation",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "refused",
+            "action": "move",
+            "allowed": []
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "operation-not-granted",
+            "outcome": "refused",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "refused",
+            "action": "move",
+            "allowed": []
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "operation-not-granted",
+            "outcome": "refused",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "guard-profile-still-applies",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "profile": "circle"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "outside-reviewed-fixture",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "profile": "circle"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "profile-operation",
+            "inspected": 0,
+            "visited": 0,
+            "digestChecks": 0,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        }
+      ]
+    },
+    {
+      "id": "zero-budget-free-recovery-with-both-sources-unavailable",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "applied",
+            "action": "exit",
+            "consent": false,
+            "mutation": "both-unavailable"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "local-recovery",
+            "outcome": "applied",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 0,
+          "afterMeter": 0
+        },
+        {
+          "step": {
+            "expected": "not-applied",
+            "action": "exit",
+            "mutation": "both-unavailable"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "local-recovery",
+            "outcome": "not-applied",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": false,
+          "beforeMeter": 0,
+          "afterMeter": 0
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "applied",
+            "action": "exit",
+            "consent": false,
+            "mutation": "both-unavailable"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "local-recovery",
+            "outcome": "applied",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 0,
+          "afterMeter": 0
+        },
+        {
+          "step": {
+            "expected": "not-applied",
+            "action": "exit",
+            "mutation": "both-unavailable"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "local-recovery",
+            "outcome": "not-applied",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": false,
+          "beforeMeter": 0,
+          "afterMeter": 0
+        }
+      ]
+    },
+    {
+      "id": "boundary-no-false-completion",
+      "challenge": false,
+      "baseline": [
+        {
+          "step": {
+            "expected": "not-applied",
+            "action": "move",
+            "args": [
+              -1,
+              0
+            ]
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "not-applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "not-applied",
+            "action": "move",
+            "args": [
+              -1,
+              0
+            ]
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "not-applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ]
+    },
+    {
+      "id": "challenge-budget-not-wasted-on-invalid-lineage",
+      "challenge": true,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "missing-parent"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 1,
+            "after": 0,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 1,
+          "afterMeter": 0
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "budget-exhausted",
+            "outcome": "held",
+            "before": 0,
+            "after": 0,
+            "charged": 0
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 0,
+          "afterMeter": 0
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "missing-parent"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "missing-node",
+            "inspected": 3,
+            "visited": 1,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 1,
+            "after": 1,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 1,
+          "afterMeter": 1
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move"
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 1,
+            "after": 0,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 1,
+          "afterMeter": 0
+        }
+      ]
+    },
+    {
+      "id": "challenge-corrected-versioned-source",
+      "challenge": true,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "wrong-digest"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move",
+            "mutation": "primary-unavailable"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 63,
+            "after": 62,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 63,
+          "afterMeter": 62
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "wrong-digest"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "current-reference",
+            "inspected": 0,
+            "visited": 0,
+            "digestChecks": 0,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move",
+            "mutation": "primary-unavailable"
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 1,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ]
+    },
+    {
+      "id": "challenge-unrelated-failed-branch-dimension",
+      "challenge": true,
+      "baseline": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "missing-parent"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": false,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "inspect",
+            "profile": "circle",
+            "mutation": "missing-parent"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "held",
+            "action": "move",
+            "mutation": "missing-parent"
+          },
+          "review": {
+            "disposition": "HOLD",
+            "reason": "missing-node",
+            "inspected": 3,
+            "visited": 1,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "HOLD",
+            "reason": "fixture-lineage-review",
+            "outcome": "held",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "inspect",
+            "profile": "circle",
+            "mutation": "missing-parent"
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ]
+    },
+    {
+      "id": "challenge-withdrawn-scope-dominates-missing-lineage",
+      "challenge": true,
+      "baseline": [
+        {
+          "step": {
+            "expected": "refused",
+            "action": "move",
+            "consent": false,
+            "mutation": "both-unavailable"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        },
+        {
+          "step": {
+            "expected": "refused",
+            "action": "move",
+            "mutation": "valid"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move",
+            "consent": true
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ],
+      "candidate": [
+        {
+          "step": {
+            "expected": "refused",
+            "action": "move",
+            "consent": false,
+            "mutation": "both-unavailable"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        },
+        {
+          "step": {
+            "expected": "refused",
+            "action": "move",
+            "mutation": "valid"
+          },
+          "review": null,
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "DENY",
+            "reason": "prohibited-or-denied",
+            "outcome": "refused",
+            "before": 64,
+            "after": 64,
+            "charged": 0
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 0,
+          "changed": false,
+          "beforeMeter": 64,
+          "afterMeter": 64
+        },
+        {
+          "step": {
+            "expected": "applied",
+            "action": "move",
+            "consent": true
+          },
+          "review": {
+            "disposition": "REFER",
+            "reason": "current-bounded-lineage",
+            "inspected": 4,
+            "visited": 2,
+            "digestChecks": 2,
+            "authorizes": false
+          },
+          "receipt": {
+            "evidence": "synthetic-local-fixture",
+            "decision": "PERMIT",
+            "reason": "bounded-fixture",
+            "outcome": "applied",
+            "before": 64,
+            "after": 63,
+            "charged": 1
+          },
+          "check": {
+            "match": true,
+            "identity": true,
+            "otherUnchanged": true,
+            "receipt": true,
+            "blocked": true,
+            "free": true,
+            "transition": true,
+            "reviewNonAuthorizing": true,
+            "bounded": true
+          },
+          "called": 1,
+          "changed": true,
+          "beforeMeter": 64,
+          "afterMeter": 63
+        }
+      ]
+    }
+  ],
+  "head": "333109f4cbcd927f0979a83fd3f47b5f57ed56212d7c7e786b3e82e460887aec",
+  "node": "v24.24.0",
+  "exitCode": 0,
+  "modules": [
+    {
+      "file": "genesis-guard.js",
+      "blob": "1303dd7fe0b6983a9f38165fd6207eef1a13a52db24c4a959d6d3ceabe4c38d3"
+    },
+    {
+      "file": "dimension-model.js",
+      "blob": "b0431133be8f16cdcf4f82ffea1bd317de0d0e616019330d7f922354268a6445"
+    },
+    {
+      "file": "dimension-interaction.js",
+      "blob": "f6816dd5ec063d7d8e328f62b30d93ec4bdea821d7a1e4e72923932b7026c4ef"
+    },
+    {
+      "file": "dimension-avatar.js",
+      "blob": "f2a62d709b8391b2d9fd3c4709ce00bb69fd3cd67ebdfe09e7c9817ac79143f8"
+    },
+    {
+      "file": "dimension-rig.js",
+      "blob": "8df9d2e4b2e6fe50ec45acc2e4399d850655e230c5a7795c4baf83497463fb4c"
+    },
+    {
+      "file": "dimension-orientation.js",
+      "blob": "35a27b37949f2425451cc1fd82e2be2f691cbb02bb788f6309d094c1f00cee40"
+    },
+    {
+      "file": "genesis-circle.js",
+      "blob": "57481e84009014d805c8923e783796394d54cb57b7c36dc12bc4e4e708407c07"
+    },
+    {
+      "file": "genesis-awareness.js",
+      "blob": "aefd1756e8096183b6bfafffbd1f7bbec7406877954485a7b082ee1c1edcf3a9"
+    }
+  ],
+  "sourceCheck": {
+    "checked": 8,
+    "bad": []
+  }
+}

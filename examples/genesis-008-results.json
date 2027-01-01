@@ -1,0 +1,292 @@
+{
+  "baselineHead": "08832fcd7c1c149b301e4c9d1542e490b6f3ecef28d744eba49caba5a5d9a56f",
+  "node": "v24.24.0",
+  "sourceBlobIdentifiers": {
+    "examples/dimension-avatar.js": "f2a62d709b8391b2d9fd3c4709ce00bb69fd3cd67ebdfe09e7c9817ac79143f8",
+    "examples/dimension-interaction.js": "f6816dd5ec063d7d8e328f62b30d93ec4bdea821d7a1e4e72923932b7026c4ef",
+    "examples/dimension-model.js": "b0431133be8f16cdcf4f82ffea1bd317de0d0e616019330d7f922354268a6445",
+    "examples/dimension-orientation.js": "35a27b37949f2425451cc1fd82e2be2f691cbb02bb788f6309d094c1f00cee40",
+    "examples/dimension-rig.js": "8df9d2e4b2e6fe50ec45acc2e4399d850655e230c5a7795c4baf83497463fb4c",
+    "examples/dimension-view.html": "ed554474b2fd5ea1d7f612b3e324956b8d094a6211bb913e08eb9fe7b4c6f602",
+    "examples/dimension-view.js": "3a76b3fd8d25261a600a2fcf1ab7bd2aea0d2dd13c1dec1d693d1e6f8d5e62a9",
+    "examples/genesis-circle.html": "9bd24c608236058448e3d8536b15bc505829557f19bcca7023ad486173f349af",
+    "examples/genesis-circle.js": "25940cd017b0d956d8dbc8b33013ee903d52c93dfd0da903ff9f8182b0a1c514",
+    "examples/genesis-guard.js": "cc982825eceb10f5b07c50964feabed02e520f16d823107dc6c93a48c5657985",
+    "examples/genesis-point.js": "e4543414e613cc89835f8b1196348d9ef3ce0d7e3e793b5a42e955a7b55c1114",
+    "examples/verify_genesis_alignment.cjs": "b78a7a368b6fb734b87cdc69c95b11d23375c6cd0c1b3a5260794b9a4f546021",
+    "examples/verify_genesis_circle.cjs": "a95fcb00e53adc8e06d914533f392551263366a674cd81cd70954f3f8b876cc1"
+  },
+  "sourceVerification": {
+    "checked": 13,
+    "mismatched": 0,
+    "method": "SHA-256 content or Git blob header+content matched pinned tree identifier"
+  },
+  "command": "node examples/genesis-008-simulation.cjs examples",
+  "exitCode": 0,
+  "edition": "public",
+  "scope": "invented local cue categories, stationary coordinate labels; no physical sensing",
+  "groups": 22,
+  "passed": 22,
+  "labels": 4,
+  "cueTypes": 3,
+  "summaryCells": 12,
+  "recordCap": 8,
+  "maxTick": 3,
+  "inspectionCost": 1,
+  "outcomes": [
+    {
+      "id": "coordinate labels agree with live GEN-007 stationary circle",
+      "pass": true
+    },
+    {
+      "id": "closed exercise denies read and leaves state unmodified",
+      "pass": true
+    },
+    {
+      "id": "multimodal finite summary of 12 declared cells with independent cue values",
+      "pass": true
+    },
+    {
+      "id": "missing data is UNKNOWN rather than absence",
+      "pass": true
+    },
+    {
+      "id": "conflicting declared values are retained and flagged",
+      "pass": true
+    },
+    {
+      "id": "exact duplicate fixture entry explicitly counted, not invented conflict",
+      "pass": true
+    },
+    {
+      "id": "mixed fresh and stale evidence: stale value excluded but count visible",
+      "pass": true
+    },
+    {
+      "id": "expired evidence STALE differs from UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "capacity excess holds entire summary, no silent truncation/debit",
+      "pass": true
+    },
+    {
+      "id": "invalid fixture cue holds with no mutation",
+      "pass": true
+    },
+    {
+      "id": "read and data snapshots are detached; original fixture preserved",
+      "pass": true
+    },
+    {
+      "id": "wrong edition, session and source deny",
+      "pass": true
+    },
+    {
+      "id": "all seven prohibited purposes refused",
+      "pass": true
+    },
+    {
+      "id": "unknown purpose, evidence, malformed schema and unsupported operation hold",
+      "pass": true
+    },
+    {
+      "id": "ungranted or stale synthetic authority denied/held by existing contract",
+      "pass": true
+    },
+    {
+      "id": "clock advancement costs one, max clock holds without change",
+      "pass": true
+    },
+    {
+      "id": "budget exhaustion preserves previous summary and allows free clear",
+      "pass": true
+    },
+    {
+      "id": "empty clear is permitted without falsely claiming applied result",
+      "pass": true
+    },
+    {
+      "id": "pause clears displayed result, refuses read and tick, explicit resume",
+      "pass": true
+    },
+    {
+      "id": "declined reset preserves state; confirmed reset restores clock/budget and clears presentation",
+      "pass": true
+    },
+    {
+      "id": "confirmed reset cannot grant opt-in",
+      "pass": true
+    },
+    {
+      "id": "local session isolation and detached receipt without cue data or history",
+      "pass": true
+    }
+  ],
+  "regressions": [
+    {
+      "command": "node examples/verify_genesis_circle.cjs",
+      "exitCode": 0,
+      "edition": "public",
+      "scope": "integrated stationary unit-circle educational labels and mock interface",
+      "groups": 25,
+      "passed": 25,
+      "sampledAngles": 360,
+      "maxNormError": 2.220446049250313e-16,
+      "maxPeriodicityError": 0,
+      "tolerance": 1e-12,
+      "modeledInspectionCost": 1,
+      "outcomes": [
+        {
+          "id": "four fixed cardinal coordinates",
+          "pass": true
+        },
+        {
+          "id": "full-cycle boundary recurrence",
+          "pass": true
+        },
+        {
+          "id": "360 sampled unit circle norm and coterminal equivalence",
+          "pass": true
+        },
+        {
+          "id": "closed guard denies selection",
+          "pass": true
+        },
+        {
+          "id": "four fixed labels, one modeled unit per admitted inspection",
+          "pass": true
+        },
+        {
+          "id": "coterminal static selections identical",
+          "pass": true
+        },
+        {
+          "id": "source identity and geometry unchanged; detached copies",
+          "pass": true
+        },
+        {
+          "id": "malformed, outside bound or non-cardinal holds without charge",
+          "pass": true
+        },
+        {
+          "id": "wrong edition/session/source denied",
+          "pass": true
+        },
+        {
+          "id": "seven prohibited purposes denied",
+          "pass": true
+        },
+        {
+          "id": "unknown purpose and evidence hold",
+          "pass": true
+        },
+        {
+          "id": "invalid schema and non-inspection operation hold",
+          "pass": true
+        },
+        {
+          "id": "stale, unresolved or ungranted fixture authority",
+          "pass": true
+        },
+        {
+          "id": "budget exhaustion preserves selection; free clear recovery",
+          "pass": true
+        },
+        {
+          "id": "empty recovery is permitted but not applied",
+          "pass": true
+        },
+        {
+          "id": "pause clears selection, denies action, resume opt-in",
+          "pass": true
+        },
+        {
+          "id": "reset decline preserves state and confirmed reset restores budget",
+          "pass": true
+        },
+        {
+          "id": "confirmed reset while paused does not opt in",
+          "pass": true
+        },
+        {
+          "id": "separate exercise selection and meter",
+          "pass": true
+        },
+        {
+          "id": "synthetic receipt contains no raw arguments or history and is detached",
+          "pass": true
+        },
+        {
+          "id": "actual page links existing shared scripts and has labeled controls",
+          "pass": true
+        },
+        {
+          "id": "UI closed by default, opt-in selects stationary equivalent coordinates",
+          "pass": true
+        },
+        {
+          "id": "UI invalid option holds and keeps previous selection without charging",
+          "pass": true
+        },
+        {
+          "id": "UI exhausted recovery remains available and pause clears selection",
+          "pass": true
+        },
+        {
+          "id": "UI reset confirmation cancel preserves exercise; confirm clears",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "command": "node examples/verify_genesis_alignment.cjs",
+      "exitCode": 0,
+      "edition": "public",
+      "groups": 10,
+      "passed": 10,
+      "outcomes": [
+        {
+          "id": "paired rotation refuses aggregate insufficient budget without charging or mutating",
+          "pass": true
+        },
+        {
+          "id": "successful paired rotation applies both yaws and exact aggregate debit",
+          "pass": true
+        },
+        {
+          "id": "paired rotation invalid arguments, wrong edition and pause refuse without debit",
+          "pass": true
+        },
+        {
+          "id": "guarded UI distinguishes permitted boundary refusal and successful movement",
+          "pass": true
+        },
+        {
+          "id": "reset decline preserves pose, records and budget; confirmation clears",
+          "pass": true
+        },
+        {
+          "id": "local recovery is free and outcome is recorded after budget runs out",
+          "pass": true
+        },
+        {
+          "id": "invalid controller request records fresh refusal, not previous success",
+          "pass": true
+        },
+        {
+          "id": "origin UI attributes the actual synthetic observation and failure",
+          "pass": true
+        },
+        {
+          "id": "paused UI refuses operation without state mutation or stale success",
+          "pass": true
+        },
+        {
+          "id": "receipt snapshot has no raw argument data and cannot mutate gate state",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

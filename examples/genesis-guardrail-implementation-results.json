@@ -1,0 +1,99 @@
+{
+  "edition": "public",
+  "groups": 23,
+  "passed": 23,
+  "outcomes": [
+    {
+      "id": "all five capabilities in one admitted plan",
+      "pass": true
+    },
+    {
+      "id": "articulation invariant and commit",
+      "pass": true
+    },
+    {
+      "id": "prohibited purpose denies whole composition",
+      "pass": true
+    },
+    {
+      "id": "explicit refusal dominates missing information",
+      "pass": true
+    },
+    {
+      "id": "unknown purpose holds",
+      "pass": true
+    },
+    {
+      "id": "missing evidence holds",
+      "pass": true
+    },
+    {
+      "id": "consent refusal denies",
+      "pass": true
+    },
+    {
+      "id": "missing consent holds",
+      "pass": true
+    },
+    {
+      "id": "stale grant holds",
+      "pass": true
+    },
+    {
+      "id": "explicit grant deny",
+      "pass": true
+    },
+    {
+      "id": "wrong edition session or source denies",
+      "pass": true
+    },
+    {
+      "id": "operation missing from grant denies",
+      "pass": true
+    },
+    {
+      "id": "UI-only actions not granted in composition pilot",
+      "pass": true
+    },
+    {
+      "id": "unknown operation and caller-supplied allow flag hold",
+      "pass": true
+    },
+    {
+      "id": "invalid numeric arguments and arity hold",
+      "pass": true
+    },
+    {
+      "id": "bounded plan count and encoding",
+      "pass": true
+    },
+    {
+      "id": "aggregate budget before execution",
+      "pass": true
+    },
+    {
+      "id": "conflicting state discards entire staged result",
+      "pass": true
+    },
+    {
+      "id": "expired view rejects later operations and discards staged output",
+      "pass": true
+    },
+    {
+      "id": "explicit cancellation restores last committed pose",
+      "pass": true
+    },
+    {
+      "id": "neutral recovery and exit maintain original planar position",
+      "pass": true
+    },
+    {
+      "id": "mandatory check applies to every step",
+      "pass": true
+    },
+    {
+      "id": "detached summary does not modify a new fixture",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "edition": "public",
+  "groups": 16,
+  "passed": 16,
+  "maxDirectionNormError": 2.220446049250313e-16,
+  "arithmeticClosureError": 0,
+  "sampledAngles": 360,
+  "pureArithmeticIncrements": 3600,
+  "outcomes": [
+    {
+      "id": "head-only yaw preserves chest, panel, root and head center",
+      "pass": true
+    },
+    {
+      "id": "chest-only yaw preserves head orientation and identity",
+      "pass": true
+    },
+    {
+      "id": "pair independent angles, relative wrap and reverse",
+      "pass": true
+    },
+    {
+      "id": "coordinated equal rotations maintain relative yaw",
+      "pass": true
+    },
+    {
+      "id": "canonical directions sampled at 360 angles",
+      "pass": true
+    },
+    {
+      "id": "normalization closure after 3600 pure arithmetic increments",
+      "pass": true
+    },
+    {
+      "id": "synthetic forward side rear and inclusive field boundary",
+      "pass": true
+    },
+    {
+      "id": "invalid, tiny and out-of-range perception vectors refused",
+      "pass": true
+    },
+    {
+      "id": "invalid target or angles and wrong scope do not mutate preview",
+      "pass": true
+    },
+    {
+      "id": "pair budget exhaustion leaves both orientations unchanged",
+      "pass": true
+    },
+    {
+      "id": "exhausted budget permits local neutral and cancellation recovery",
+      "pass": true
+    },
+    {
+      "id": "commit cancel and neutral both components",
+      "pass": true
+    },
+    {
+      "id": "same-view reentry invalidates both pending poses",
+      "pass": true
+    },
+    {
+      "id": "expiry invalidates and recreated view starts neutral",
+      "pass": true
+    },
+    {
+      "id": "pause exits and refuses further orientation until enabled",
+      "pass": true
+    },
+    {
+      "id": "detached snapshot and canonical invariant",
+      "pass": true
+    }
+  ],
+  "focusedRegression": [
+    {
+      "i": 1,
+      "gen": 5,
+      "passed": 15,
+      "groups": 15
+    },
+    {
+      "i": 1,
+      "gen": "GR",
+      "passed": 23,
+      "groups": 23
+    }
+  ],
+  "focusedMockInterface": "passed"
+}

@@ -1,0 +1,165 @@
+# Kyle Alexander Steen — original project founder and research author.
+# Bounded development regression only; no independent or release certification.
+name: Genesis bounded regression (Public education)
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    # Run only owner-repository PR code; never use pull_request_target.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHECKED_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      # Checkout accepts 40-character commit SHAs; use a ref for SHA-256 repositories.
+      # The separate guard prevents testing a moved ref or an unintended merge commit.
+      - name: Check out requested PR head ref
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        env:
+          # Both Genesis repositories use SHA-256 Git objects.
+          GIT_DEFAULT_HASH: sha256
+        with:
+          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact event commit before executing repository code
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          if [[ "$actual" != "$CHECKED_REVISION" ]]; then
+            echo "::error::Checked-out revision does not match the requested event commit"
+            exit 1
+          fi
+      - name: Setup Python 3.12
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Setup Node.js 24
+        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Run explicit inventory and retain raw evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
+          python -B verification/verify.py --expected-commit "$CHECKED_REVISION" --out "$EVIDENCE_ROOT/regression"
+      - name: Run bounded Totality safeguard comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          node verification/totality_safeguard_pilot.cjs --edition public --expected-commit "$CHECKED_REVISION" --out "$RUNNER_TEMP/genesis-evidence/totality-pilot.json"
+      - name: Run shared synthetic review contract vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
+          node verification/contracts/review_adapter.cjs --expected-commit "$CHECKED_REVISION" --out "$EVIDENCE_ROOT/review-js.json"
+      - name: Enforce shared compatibility pins and closed report schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
+          node verification/contracts/compat-test.cjs "$EVIDENCE_ROOT/review-js.json" "$CHECKED_REVISION" | tee "$EVIDENCE_ROOT/compat-controls.txt"
+          node verification/contracts/compat.cjs --edition public --expected-commit "$CHECKED_REVISION" --report "$EVIDENCE_ROOT/review-js.json" --out "$EVIDENCE_ROOT/compat.json"
+      - name: Challenge the contract with requirements-derived controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
+          python -B verification/contracts/oracle.py --report "$EVIDENCE_ROOT/review-js.json" --expected-commit "$CHECKED_REVISION" --vectors "$RUNNER_TEMP/genesis-oracle-vectors.json"  | tee "$EVIDENCE_ROOT/oracle-python.txt"
+          node verification/contracts/oracle-check.cjs "$RUNNER_TEMP/genesis-oracle-vectors.json" | tee "$EVIDENCE_ROOT/oracle-js.txt"
+      - name: Exercise public boundary planted-pattern controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          node verification/public-boundary-test.cjs | tee "$RUNNER_TEMP/genesis-evidence/public-boundary-controls.txt"
+      - name: Scan tracked public content and browser boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          node verification/public-boundary.cjs "$CHECKED_REVISION" | tee "$RUNNER_TEMP/genesis-evidence/public-boundary.txt"
+      - name: Scan reachable public text-blob history
+        shell: bash
+        run: |
+          set -euo pipefail
+          node verification/public-boundary.cjs "$CHECKED_REVISION" --history | tee "$RUNNER_TEMP/genesis-evidence/public-history.txt"
+      - name: Challenge evidence inventory and bounded advancement model
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B verification/evidence-manifest.py --self-test | tee "$RUNNER_TEMP/genesis-evidence/evidence-manifest-controls.txt"
+          python -B verification/advancement-model.py | tee "$RUNNER_TEMP/genesis-evidence/advancement-model.txt"
+      - name: Replay bounded orchestration research fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE_ROOT="$RUNNER_TEMP/genesis-evidence"
+          python -B verification/research/orchestration/Genesis-Orchestration-Simulation.py > "$EVIDENCE_ROOT/orchestration-replay.json"
+          cmp "$EVIDENCE_ROOT/orchestration-replay.json" verification/research/orchestration/Genesis-Orchestration-Results.json
+          printf '%s\n' 'Synthetic orchestration fixture replay matched; no model, spend or operational authority.' > "$EVIDENCE_ROOT/orchestration-replay.txt"
+      - name: Bind and verify evidence bytes at exact run identity
+        id: evidence_manifest
+        if: always()
+        shell: bash
+        env:
+          PRECEDING_JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python -B verification/evidence-manifest.py --directory "$RUNNER_TEMP/genesis-evidence" --edition public --expected-commit "$CHECKED_REVISION" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --job-status "$PRECEDING_JOB_STATUS"
+          python -B verification/evidence-manifest.py --verify --directory "$RUNNER_TEMP/genesis-evidence" --edition public --expected-commit "$CHECKED_REVISION" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --job-status "$PRECEDING_JOB_STATUS"
+      - name: Screen all candidate public artifact files before upload
+        id: public_evidence_scan
+        if: ${{ always() && steps.evidence_manifest.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node verification/public-boundary.cjs "$CHECKED_REVISION" --artifact "$RUNNER_TEMP/genesis-evidence"
+      - name: Retain scoped report and raw stdout/stderr
+        if: ${{ always() && steps.evidence_manifest.outcome == 'success' && steps.public_evidence_scan.outcome == 'success' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: genesis-public-bounded-regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-evidence
+          if-no-files-found: error
+          retention-days: 14
+
+  native-browser:
+    # Independent execution lane, not an independent reviewer or release approval.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHECKED_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact event ref
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        env:
+          GIT_DEFAULT_HASH: sha256
+        with:
+          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
+          persist-credentials: false
+      - name: Verify exact event head
+        run: test "$(git rev-parse HEAD)" = "$CHECKED_REVISION"
+      - name: Setup Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - name: Install native browser test dependency
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Run native synthetic acceptance
+        run: python -B verification/native-browser.py --edition public --expected-commit "$CHECKED_REVISION"
