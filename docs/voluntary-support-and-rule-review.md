@@ -18,3 +18,9 @@ A rule reviewer may suggest a clearer explanation. A separate person responsible
 The exercise concerns voluntary, peaceful educational support. It has no external effects and collects no responses. It cannot establish that someone understood the choice or that help improved an outcome. Those questions require voluntary, accessible evaluation.
 
 Further reading: [NIST AI RMF Appendix C](https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction/) on human roles and [W3C guidance on reviewing and correcting submissions](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html). The review pattern is an analogy. No compliance claim.
+
+## What if the helper has limited resources?
+
+Imagine a library helper has enough time to check the catalog but misses a change to the accessible edition. A faster answer can leave the learner without a usable copy. Explain the missing check, keep ordinary borrowing and correction available, and pause an optional recommendation until someone can verify it.
+
+An old catalog entry might still be useful. Check its source, edition, purpose and freshness. A saved request for assistance cannot renew permission. Ask which parts of the answer were checked, whose needs could have been missed and how someone can correct the record without accepting further help.
